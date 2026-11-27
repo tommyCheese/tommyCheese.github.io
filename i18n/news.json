@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-11-20",
+  "updated_at": "2026-11-27",
   "items": [
+    {
+      "id": "shirudo-linux-temporary-shields",
+      "category": "security",
+      "published_at": "2026-11-23",
+      "collected_at": "2026-11-27",
+      "source": "OpenAI / Cisco Isovalent / The Register",
+      "url": "https://openai.com/index/introducing-shirudo/"
+    },
     {
       "id": "anthropic-ipo-final-pricing",
       "category": "ai",

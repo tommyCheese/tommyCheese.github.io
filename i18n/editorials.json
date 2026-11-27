@@ -43113,6 +43113,200 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "shirudo-linux-temporary-shields",
+      "written_at": "2026-11-27",
+      "sources": [
+        {
+          "label": "OpenAI announcement",
+          "url": "https://openai.com/index/introducing-shirudo/"
+        },
+        {
+          "label": "Isovalent technical demonstration",
+          "url": "https://isovalent.com/blog/post/cisco-openai-shirudo/"
+        },
+        {
+          "label": "Shirudo repository and license",
+          "url": "https://github.com/shirudo-dev/shirudo"
+        },
+        {
+          "label": "Shirudo system requirements",
+          "url": "https://docs.shirudo.dev/operate/plan/system-requirements.html"
+        },
+        {
+          "label": "The Register reporting",
+          "url": "https://www.theregister.com/security/2026/11/24/cisco-and-openai-pitch-ebpf-kernel-plugins-as-the-way-to-tame-the-patchpocalypse/5311795"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "OpenAI 与 Cisco 于 11 月 23 日公开 Shirudo，目标是在正式补丁完成测试和部署之前，为仍需运行的 Linux 服务提供有针对性的临时防护。项目代码已经公开，但仓库明确标为预发布版本；这次发布不等于所有 Linux 主机都能直接获得通用防护。",
+          "sections": [
+            {
+              "heading": "为补丁部署争取时间",
+              "paragraphs": [
+                "管理员面对新漏洞时，往往需要先确认影响、测试补丁并安排维护窗口。直接关闭某项系统操作可能同时阻断正常请求。Shirudo 的思路是让工程师或代理编写小型防护程序，只限制漏洞利用所需的行为；团队先观察影响，再由安全人员决定是否启用。",
+                "eBPF 允许小程序在 Linux 内核的指定位置执行，适合监测活动和阻断部分危险路径。防护程序加载前需要签名核验；内核验证器检查程序是否符合其安全规则，TPM 则为防护加载或移除留下可核验的状态证据。这些机制分别处理来源、执行约束和状态证明，不能据此推断防护逻辑一定正确。"
+              ]
+            },
+            {
+              "heading": "受控测试到底证明了什么",
+              "paragraphs": [
+                "Isovalent 报告了一次针对 Elasticsearch 9.5.5 的 Java4Shell 受控测试：Codex 生成的防护为 Java 的 Base64 解码过程增加输入检查，攻击尝试被阻断，服务继续运行。该示例使用 Java 字节码修改，不能把它误写为单靠内核 eBPF 就修复了 Java 漏洞。结果由项目参与方报告，不能外推为对所有攻击和业务负载的保证。"
+              ]
+            },
+            {
+              "heading": "代码开放与部署边界",
+              "paragraphs": [
+                "主项目采用 BSD 2-Clause 许可，BPF 程序使用 BSD/GPL 双重许可。仓库说明，生产目标需要带签名加载接口及项目补丁的 Linux 内核，还需要 TPM 2.0；演示虚拟机使用软件 TPM。对运维团队而言，实质变化是多了一条可检查的临时缓解路径，仍需逐项验证兼容性、误拦截和性能影响，并继续部署永久补丁。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：临时防护须经过验证和人工部署决策，不代表实验测量结果。",
+            "steps": [
+              "确认漏洞及受影响行为",
+              "编写并测试针对性防护",
+              "人工决定部署并核验状态",
+              "继续部署永久补丁"
+            ]
+          }
+        },
+        "en": {
+          "lead": "OpenAI and Cisco released Shirudo on November 23 to provide targeted temporary protection for Linux services while permanent patches are tested and deployed. Its code is public, but the repository labels it pre-release. This announcement does not mean that every Linux host can immediately obtain general protection.",
+          "sections": [
+            {
+              "heading": "Buying time for patch deployment",
+              "paragraphs": [
+                "Administrators need time to identify affected systems, test fixes and schedule maintenance. Blocking a whole operating-system action may also block legitimate requests. Shirudo instead lets engineers or agents write small protections aimed at behavior an exploit needs. Teams can observe their effects before security staff decide what to enforce.",
+                "eBPF runs small programs at selected points inside the Linux kernel, supporting observation and targeted blocking. Signatures authenticate protections before loading, the kernel verifier checks compliance with its safety rules, and a TPM supplies evidence of protections being loaded or removed. These mechanisms address origin, execution constraints and state evidence; they do not establish that a shield’s application logic is correct."
+              ]
+            },
+            {
+              "heading": "What the controlled test demonstrated",
+              "paragraphs": [
+                "Isovalent reports a controlled Java4Shell test against Elasticsearch 9.5.5. A Codex-generated shield added an input check to Java’s Base64 decoding; the exploit attempt failed while the service kept running. That example used Java bytecode modification. It should not be described as a Java vulnerability fixed solely through kernel eBPF. This is a project-participant report, not proof of protection against every attack or workload."
+              ]
+            },
+            {
+              "heading": "Open code and deployment conditions",
+              "paragraphs": [
+                "The main project uses BSD 2-Clause licensing, while BPF programs are dual-licensed BSD/GPL. The repository says production targets need a Linux kernel with the signed-loader interface and project patches, plus TPM 2.0. The demonstration VM uses a software TPM. Operators gain an inspectable temporary mitigation path, but still need compatibility, false-blocking and performance validation, followed by permanent patch deployment."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial explanatory redraw: validation and human deployment decisions remain part of temporary protection.",
+            "steps": [
+              "Identify the vulnerability and affected behavior",
+              "Write and test targeted protection",
+              "Approve deployment and verify state",
+              "Continue permanent patch deployment"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "OpenAI と Cisco は11月23日、正式パッチの検証・展開を待つ Linux サービスを一時的に保護する Shirudo を公開した。コードは閲覧できるが、リポジトリ上はプレリリースである。すべての Linux ホストに汎用防御が直ちに提供されるという意味ではない。",
+          "sections": [
+            {
+              "heading": "パッチ展開までの時間を確保",
+              "paragraphs": [
+                "管理者には影響範囲の確認、修正の試験、保守時間の調整が必要だ。システム操作を一律に禁止すると正常な要求まで止まり得る。Shirudo は技術者やエージェントが小さな防御を作り、攻撃に必要な挙動を狙って制限する。影響を観察したうえで、適用の判断はセキュリティ担当者が行う。",
+                "eBPF は Linux カーネル内の指定箇所で小さなプログラムを動かし、監視や特定経路の遮断を可能にする。読み込み前の署名確認、カーネル検証器による安全規則の確認、TPM による防御の追加・削除状態の証明を組み合わせる。それぞれ出所、実行上の制約、状態の証拠を扱う仕組みであり、防御ロジック自体の正しさを保証するものではない。"
+              ]
+            },
+            {
+              "heading": "実証例が示した範囲",
+              "paragraphs": [
+                "Isovalent は Elasticsearch 9.5.5 を対象とする Java4Shell の管理された試験を報告した。Codex が作成した防御は Java の Base64 デコードに入力確認を追加し、サービスを稼働させたまま攻撃の試みを阻止した。この例は Java バイトコードの変更を用いており、カーネルの eBPF だけで Java の欠陥を修正したと表現すべきではない。報告者はプロジェクト参加者で、あらゆる攻撃や負荷への保証ではない。"
+              ]
+            },
+            {
+              "heading": "ライセンスと導入条件",
+              "paragraphs": [
+                "本体のライセンスは BSD 2-Clause、BPF プログラムは BSD/GPL のデュアルライセンス。リポジトリによれば、本番対象には署名付きローダーのインターフェースと専用パッチを備えた Linux カーネル、および TPM 2.0 が必要だ。試験用 VM はソフトウェア TPM を使う。運用者には検証可能な一時緩和手段が増えるが、互換性、誤遮断、性能への影響を調べ、恒久パッチの適用も進める必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "編集部による解説用の再描画。検証と人による展開判断を示し、実測結果を表すものではない。",
+            "steps": [
+              "脆弱性と対象動作を特定",
+              "防御を作成して試験",
+              "人が展開を判断し状態を検証",
+              "恒久パッチの展開を継続"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "23 ноября OpenAI и Cisco представили Shirudo для временной адресной защиты работающих служб Linux, пока постоянные исправления проходят проверку и развёртывание. Код опубликован, однако репозиторий обозначает проект как предварительный выпуск. Это не означает немедленную универсальную защиту любого хоста Linux.",
+          "sections": [
+            {
+              "heading": "Время для установки исправления",
+              "paragraphs": [
+                "Администраторам нужно определить затронутые системы, проверить исправление и выбрать окно обслуживания. Полный запрет системной операции может остановить и нормальные запросы. Shirudo позволяет инженерам или агентам создавать небольшие защиты, ограничивающие поведение, необходимое для эксплуатации уязвимости. Сначала команда наблюдает последствия, а решение о применении остаётся за специалистами безопасности.",
+                "eBPF выполняет небольшие программы в определённых точках ядра Linux для наблюдения и адресного блокирования. Подписи удостоверяют происхождение защиты перед загрузкой; верификатор ядра проверяет правила безопасности выполнения; TPM предоставляет свидетельства загрузки и удаления защит. Это разные механизмы проверки происхождения, ограничений исполнения и состояния. Они сами по себе не доказывают правильность логики защиты."
+              ]
+            },
+            {
+              "heading": "Что показал контролируемый тест",
+              "paragraphs": [
+                "Isovalent сообщает о контролируемом тесте Java4Shell против Elasticsearch 9.5.5. Созданная Codex защита добавила проверку входа при декодировании Base64 в Java. Попытка эксплуатации не удалась, служба продолжала работать. В этом примере изменялся байткод Java: его нельзя описывать как исправление Java только средствами eBPF в ядре. Результат сообщил участник проекта; он не гарантирует защиту от всех атак и при любых нагрузках."
+              ]
+            },
+            {
+              "heading": "Лицензия и условия развёртывания",
+              "paragraphs": [
+                "Основной проект распространяется по BSD 2-Clause, программы BPF — по двойной лицензии BSD/GPL. Согласно репозиторию, производственным целевым системам нужны ядро Linux с интерфейсом подписанного загрузчика и патчами проекта, а также TPM 2.0. Демонстрационная виртуальная машина использует программный TPM. Операторы получают проверяемый путь временного смягчения риска, но должны оценить совместимость, ложные блокировки и влияние на производительность, продолжая установку постоянного исправления."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема редакции: проверка защиты и решение человека о развёртывании; это не результаты измерений.",
+            "steps": [
+              "Определить уязвимость и нужное атаке поведение",
+              "Создать и проверить адресную защиту",
+              "Одобрить развёртывание и проверить состояние",
+              "Продолжить установку постоянного исправления"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "OpenAI 與 Cisco 於 11 月 23 日公開 Shirudo，目標是在正式修補完成測試與部署之前，為仍需運作的 Linux 服務提供針對性的暫時防護。專案程式碼已公開，但儲存庫明確標為預先發行版本；這次發布不代表所有 Linux 主機都能直接取得通用防護。",
+          "sections": [
+            {
+              "heading": "為修補部署爭取時間",
+              "paragraphs": [
+                "管理員面對新漏洞時，通常需要先確認影響、測試修補並安排維護時段。直接關閉某項系統操作可能同時阻斷正常請求。Shirudo 的思路是讓工程師或代理撰寫小型防護程式，只限制漏洞利用所需的行為；團隊先觀察影響，再由資安人員決定是否啟用。",
+                "eBPF 允許小程式在 Linux 核心的指定位置執行，適合監測活動與阻斷部分危險路徑。防護程式載入前需要簽章驗證；核心驗證器檢查程式是否符合其安全規則，TPM 則為防護載入或移除留下可驗證的狀態證據。這些機制分別處理來源、執行限制與狀態證明，不能據此推斷防護邏輯一定正確。"
+              ]
+            },
+            {
+              "heading": "受控測試證明了什麼",
+              "paragraphs": [
+                "Isovalent 報告了一次針對 Elasticsearch 9.5.5 的 Java4Shell 受控測試：Codex 產生的防護為 Java 的 Base64 解碼增加輸入檢查，攻擊嘗試被阻斷，服務持續運作。該範例使用 Java 位元組碼修改，不能誤寫為單靠核心 eBPF 就修復了 Java 漏洞。結果由專案參與方報告，不能延伸為對所有攻擊與業務負載的保證。"
+              ]
+            },
+            {
+              "heading": "程式碼開放與部署邊界",
+              "paragraphs": [
+                "主專案採 BSD 2-Clause 授權，BPF 程式使用 BSD/GPL 雙重授權。儲存庫說明，正式環境的目標系統需要帶簽章載入介面及專案修補的 Linux 核心，還需要 TPM 2.0；示範虛擬機使用軟體 TPM。對維運團隊而言，實質變化是多了一條可檢查的暫時緩解路徑，仍需逐項驗證相容性、誤攔截與效能影響，並繼續部署永久修補。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：暫時防護須經過驗證與人工部署決策，不代表實驗量測結果。",
+            "steps": [
+              "確認漏洞與受影響行為",
+              "撰寫並測試針對性防護",
+              "人工決定部署並驗證狀態",
+              "繼續部署永久修補"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
