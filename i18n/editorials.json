@@ -43307,6 +43307,213 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "geoserver-kev-exploitation-confirmed",
+      "written_at": "2026-11-29",
+      "sources": [
+        {
+          "label": "CISA official KEV data",
+          "url": "https://raw.githubusercontent.com/cisagov/kev-data/main/known_exploited_vulnerabilities.json"
+        },
+        {
+          "label": "GeoServer security update",
+          "url": "https://geoserver.org/vulnerability/2026/11/23/cve-update.html"
+        },
+        {
+          "label": "GeoServer XML injection advisory",
+          "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-39mw-5chv-jh47"
+        },
+        {
+          "label": "GeoServer authorization advisory",
+          "url": "https://github.com/geoserver/geoserver/security/advisories/GHSA-rv5g-g2r9-58rj"
+        },
+        {
+          "label": "Canadian Cyber Centre update",
+          "url": "https://www.cyber.gc.ca/en/alerts-advisories/geoserver-security-advisory-av26-1207"
+        },
+        {
+          "label": "The Hacker News reporting",
+          "url": "https://thehackernews.com/2026/11/hackers-exploit-two-geoserver-flaws-as.html"
+        },
+        {
+          "label": "GeoServer project background",
+          "url": "https://geoserver.org/about/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "CISA 于 11 月 27 日将 CVE-2026-120705 和 CVE-2026-129243 两项 GeoServer 漏洞加入已知被利用漏洞目录。GeoServer 是用于发布、查看和编辑地理空间数据的开源 Java 服务器。此次新增的是官方利用状态确认，而不是当天才有修复；加拿大网络安全中心同日更新公告，交叉确认了这次目录收录。",
+          "sections": [
+            {
+              "heading": "从漏洞披露到利用确认",
+              "paragraphs": [
+                "GeoServer 项目在 11 月 23 日公开安全说明，指出相关修复已包含于此前发布的版本中，并解释先修复、后披露细节的协调披露做法。The Hacker News 于 11 月 25 日报道研究人员观察到利用活动。11 月 27 日 CISA 目录更新进一步确认两项漏洞已被利用，因此它们不再只是等待验证的理论风险。",
+                "CISA 目录并未给出受害者总数或证明每个公开实例都遭到入侵。两项记录中的勒索软件使用情况均标为未知；未知不能解释为没有攻击，也不能写成已确认的大规模勒索活动。"
+              ]
+            },
+            {
+              "heading": "两个缺陷与漏洞链的关系",
+              "paragraphs": [
+                "CVE-2026-120705 是 XML 注入问题，可使未经身份验证的远程请求触发服务器读取 GeoServer 进程有权访问的本地文本，或访问请求者指定的网址。另一项 CVE-2026-129243 则涉及服务名称解析与权限检查不一致，使仅依靠服务级规则限制的操作绕过角色检查。维护者明确说明，图层和数据级安全规则仍然适用，不能把它概括为所有权限控制失效。",
+                "这些问题还可与其他已披露缺陷串联，形成未经身份验证的远程代码执行链。单独的文件读取或服务权限绕过，与整条链最后取得代码执行能力，是不同的影响层次；本文不将每个单独漏洞都称为直接远程代码执行。"
+              ]
+            },
+            {
+              "heading": "修复版本及仍需核查的范围",
+              "paragraphs": [
+                "维护者列出的 GeoServer 修复版本为 3.0.2、2.28.6 和 2.27.7，分别对应不同版本分支，并非要求依次安装三次。本站对这次更新的判断是：运营者应将已确认利用状态纳入修复优先级，核对部署版本、外部可达性与相关服务配置，并依据项目公告完成修复。升级解决漏洞代码，并不能单凭这一动作证明此前未被入侵，已有异常仍需单独调查。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：展示披露、利用确认与修复核查的关系，不是攻击实测图。",
+            "steps": [
+              "维护者发布修复与安全说明",
+              "CISA 确认两项漏洞已被利用",
+              "核查版本及服务暴露范围",
+              "修复并调查既有异常"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On November 27, CISA added GeoServer vulnerabilities CVE-2026-120705 and CVE-2026-129243 to its Known Exploited Vulnerabilities catalog. GeoServer is an open-source Java server for publishing, viewing and editing geospatial data. The new development is official confirmation of exploitation, not the first availability of fixes. The Canadian Cyber Centre updated its advisory that day to corroborate the additions.",
+          "sections": [
+            {
+              "heading": "From disclosure to exploitation confirmation",
+              "paragraphs": [
+                "GeoServer published its security explanation on November 23, stating that fixes had shipped in earlier releases and describing coordinated disclosure after remediation became available. The Hacker News reported researchers’ observations of exploitation on November 25. CISA’s November 27 update confirms exploitation of both vulnerabilities, moving them beyond merely theoretical risks awaiting validation.",
+                "The catalog does not provide a total victim count or establish that every public instance was compromised. Both entries mark use in ransomware campaigns as unknown. Unknown means neither an absence of attacks nor a confirmed large ransomware campaign."
+              ]
+            },
+            {
+              "heading": "Two flaws within a wider chain",
+              "paragraphs": [
+                "CVE-2026-120705 is XML injection that can make an unauthenticated remote request trigger reads of local text accessible to the GeoServer process, or requests to attacker-selected URLs. CVE-2026-129243 involves inconsistent service-name resolution and authorization checks, bypassing role checks for operations protected solely by service-level rules. The maintainer says layer and data security rules still apply; this is not the failure of all access controls.",
+                "The flaws can also be combined with other disclosed weaknesses in an unauthenticated remote-code-execution chain. File disclosure, service authorization bypass and code execution at the end of a complete chain are different impact levels. Neither individual flaw should automatically be described as direct remote code execution."
+              ]
+            },
+            {
+              "heading": "Fixed versions and remaining checks",
+              "paragraphs": [
+                "The maintainer lists GeoServer 3.0.2, 2.28.6 and 2.27.7 as fixed versions for their respective branches, not three updates to install sequentially. Our reading is that operators should incorporate confirmed exploitation into remediation priority, check deployed versions, external exposure and service settings, and follow the project’s remediation guidance. Upgrading fixes vulnerable code; it alone cannot establish that an earlier intrusion did not occur. Existing anomalies still require separate investigation."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial explanatory redraw of disclosure, exploitation confirmation and remediation checks; not attack-test results.",
+            "steps": [
+              "Maintainers publish fixes and advisories",
+              "CISA confirms exploitation of two flaws",
+              "Check versions and service exposure",
+              "Remediate and investigate existing anomalies"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "CISA は11月27日、GeoServer の CVE-2026-120705 と CVE-2026-129243 を既知の悪用済み脆弱性カタログに追加した。GeoServer は地理空間データの公開・閲覧・編集に使うオープンソースの Java サーバーだ。今回の新事実は公的な悪用状況の確認であり、修正版が初めて出たという意味ではない。カナダのサイバーセンターも同日、追加を確認する更新を公表した。",
+          "sections": [
+            {
+              "heading": "脆弱性の公開から悪用確認へ",
+              "paragraphs": [
+                "GeoServer は11月23日に安全性の説明を公開し、修正がそれ以前のリリースに含まれていたと述べた。修正を提供してから詳細を開示する協調的な手順も説明している。The Hacker News は11月25日、研究者が悪用を観測したと報じた。11月27日の CISA 更新により、両件は検証待ちの理論的リスクにとどまらず、悪用が確認された問題となった。",
+                "カタログは被害者の総数を示しておらず、公開インスタンスがすべて侵害されたことも証明しない。両件のランサムウェア利用欄は不明である。不明を「攻撃なし」と読んだり、大規模なランサムウェア活動が確認されたと書いたりすべきではない。"
+              ]
+            },
+            {
+              "heading": "二つの欠陥と攻撃チェーン",
+              "paragraphs": [
+                "CVE-2026-120705 は XML インジェクションで、認証されていない遠隔要求により、GeoServer プロセスが読めるローカルのテキストを読み込ませたり、指定先への通信を起こしたりできる。CVE-2026-129243 はサービス名の解決と認可確認の不一致により、サービス単位の規則だけで制限していた操作の役割確認を迂回する。管理者の説明では、レイヤーとデータの安全規則は引き続き適用される。すべてのアクセス制御が失われるという意味ではない。",
+                "他の公開済み欠陥と組み合わせると、認証なしの遠隔コード実行チェーンにもなり得る。ファイル開示、サービス認可の迂回、チェーン全体によるコード実行は異なる影響段階だ。個々の欠陥をそれぞれ直接の遠隔コード実行と呼ぶのは正確ではない。"
+              ]
+            },
+            {
+              "heading": "修正版と残る確認事項",
+              "paragraphs": [
+                "修正版は各系列の GeoServer 3.0.2、2.28.6、2.27.7 であり、三つを順に適用する意味ではない。編集部の解釈では、運用者は悪用確認を修正優先度に反映し、導入版、外部からの到達性、サービス設定を確認してプロジェクトの対処方針に従う必要がある。更新で脆弱なコードを修正しても、過去に侵害がなかったとは証明できない。既存の異常は別途調査が必要だ。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "編集部による解説用の再描画。公開、悪用確認、修正確認の関係を示し、攻撃の実測結果ではない。",
+            "steps": [
+              "修正版と安全性情報を公開",
+              "CISA が二件の悪用を確認",
+              "版とサービス公開範囲を確認",
+              "修正と既存異常の調査"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "27 ноября CISA включило CVE-2026-120705 и CVE-2026-129243 в GeoServer в каталог известных эксплуатируемых уязвимостей. GeoServer — открытый Java-сервер для публикации, просмотра и редактирования геопространственных данных. Новость заключается в официальном подтверждении эксплуатации, а не в первом появлении исправлений. Канадский киберцентр в тот же день обновил уведомление, подтвердив включение.",
+          "sections": [
+            {
+              "heading": "От раскрытия к подтверждённой эксплуатации",
+              "paragraphs": [
+                "23 ноября проект GeoServer опубликовал описание проблем и сообщил, что исправления уже вошли в более ранние выпуски. Это согласованное раскрытие: сначала предоставить исправление, затем раскрыть подробности. 25 ноября The Hacker News сообщило о наблюдениях исследователей за эксплуатацией. Обновление CISA от 27 ноября подтверждает эксплуатацию обеих ошибок: риск уже не только теоретический.",
+                "Каталог не приводит общее число жертв и не доказывает компрометацию каждого доступного извне экземпляра. Для обеих записей использование в кампаниях вымогателей обозначено как неизвестное. Это не означает ни отсутствия атак, ни подтверждённой массовой кампании вымогательства."
+              ]
+            },
+            {
+              "heading": "Две ошибки в более длинной цепочке",
+              "paragraphs": [
+                "CVE-2026-120705 — XML-инъекция: удалённый запрос без аутентификации может вызвать чтение локального текста, доступного процессу GeoServer, или обращение к указанному атакующим URL. CVE-2026-129243 связана с несогласованностью разрешения имени службы и проверки доступа. Она обходит проверку ролей для операций, защищённых только правилами уровня службы. По объяснению разработчиков, правила защиты слоёв и данных продолжают действовать; речь не об исчезновении всего контроля доступа.",
+                "Ошибки также можно объединить с другими раскрытыми слабостями в цепочку удалённого выполнения кода без аутентификации. Раскрытие файлов, обход авторизации службы и выполнение кода в конце полной цепочки — разные уровни последствий. Нельзя автоматически называть каждую отдельную ошибку прямым удалённым выполнением кода."
+              ]
+            },
+            {
+              "heading": "Исправленные версии и дальнейшие проверки",
+              "paragraphs": [
+                "Разработчики указывают исправленные GeoServer 3.0.2, 2.28.6 и 2.27.7 для соответствующих веток, а не три последовательных обновления. По оценке редакции, подтверждённую эксплуатацию нужно учитывать при выборе приоритета: проверить развёрнутые версии, внешнюю доступность и настройки служб, затем следовать рекомендациям проекта. Обновление исправляет уязвимый код, но само по себе не доказывает отсутствие прежнего проникновения. Уже обнаруженные аномалии требуют отдельного расследования."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема редакции: раскрытие, подтверждение эксплуатации и проверка исправления; не результаты испытаний атаки.",
+            "steps": [
+              "Разработчики публикуют исправления и уведомления",
+              "CISA подтверждает эксплуатацию двух ошибок",
+              "Проверить версии и доступность служб",
+              "Устранить ошибки и расследовать аномалии"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "CISA 於 11 月 27 日將 CVE-2026-120705 和 CVE-2026-129243 兩項 GeoServer 漏洞加入已知遭利用漏洞目錄。GeoServer 是用於發布、檢視與編輯地理空間資料的開源 Java 伺服器。此次新增的是官方利用狀態確認，而不是當天才有修補；加拿大網路安全中心同日更新公告，交叉確認了這次目錄收錄。",
+          "sections": [
+            {
+              "heading": "從漏洞揭露到利用確認",
+              "paragraphs": [
+                "GeoServer 專案在 11 月 23 日公開安全說明，指出相關修補已包含於先前發布的版本，並解釋先修補、後揭露細節的協調揭露做法。The Hacker News 於 11 月 25 日報導研究人員觀察到利用活動。11 月 27 日 CISA 目錄更新進一步確認兩項漏洞已遭利用，因此它們不再只是等待驗證的理論風險。",
+                "CISA 目錄未提供受害者總數，也未證明每個公開執行個體都遭入侵。兩項紀錄中的勒索軟體使用情況均標為未知；未知不能解釋為沒有攻擊，也不能寫成已確認的大規模勒索活動。"
+              ]
+            },
+            {
+              "heading": "兩個缺陷與漏洞鏈的關係",
+              "paragraphs": [
+                "CVE-2026-120705 是 XML 注入問題，可讓未經身分驗證的遠端請求觸發伺服器讀取 GeoServer 處理程序有權存取的本機文字，或存取請求者指定的網址。另一項 CVE-2026-129243 涉及服務名稱解析與權限檢查不一致，讓僅依靠服務層級規則限制的操作繞過角色檢查。維護者明確說明，圖層與資料層級安全規則仍然適用，不能概括為所有權限控制失效。",
+                "這些問題還可與其他已揭露缺陷串聯，形成未經身分驗證的遠端程式碼執行鏈。單獨的檔案讀取或服務權限繞過，與整條鏈最後取得程式碼執行能力，是不同的影響層次；本文不將每個單獨漏洞都稱為直接遠端程式碼執行。"
+              ]
+            },
+            {
+              "heading": "修補版本與仍需查核的範圍",
+              "paragraphs": [
+                "維護者列出的 GeoServer 修補版本為 3.0.2、2.28.6 和 2.27.7，分別對應不同版本分支，並非要求依序安裝三次。本站對這次更新的判斷是：維運者應將已確認利用狀態納入修補優先順序，核對部署版本、外部可達性與相關服務設定，並依據專案公告完成修補。升級解決漏洞程式碼，不能僅憑這個動作證明先前未遭入侵，既有異常仍須個別調查。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：呈現揭露、利用確認與修補查核的關係，不是攻擊實測圖。",
+            "steps": [
+              "維護者發布修補與安全說明",
+              "CISA 確認兩項漏洞已遭利用",
+              "查核版本與服務暴露範圍",
+              "修補並調查既有異常"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

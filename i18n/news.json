@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-11-27",
+  "updated_at": "2026-11-29",
   "items": [
+    {
+      "id": "geoserver-kev-exploitation-confirmed",
+      "category": "security",
+      "published_at": "2026-11-27",
+      "collected_at": "2026-11-29",
+      "source": "CISA / GeoServer / Canadian Cyber Centre / The Hacker News",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/11/27/cisa-adds-three-known-exploited-vulnerabilities-catalog"
+    },
     {
       "id": "shirudo-linux-temporary-shields",
       "category": "security",
