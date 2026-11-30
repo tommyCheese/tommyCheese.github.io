@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-01",
   "items": [
+    {
+      "id": "aws-glue-61-lineage-graviton",
+      "category": "software",
+      "published_at": "2026-11-29",
+      "collected_at": "2026-12-01",
+      "source": "AWS / my2cents.ai",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/"
+    },
     {
       "id": "geoserver-kev-exploitation-confirmed",
       "category": "security",

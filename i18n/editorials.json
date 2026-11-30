@@ -43514,6 +43514,205 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "aws-glue-61-lineage-graviton",
+      "written_at": "2026-12-01",
+      "sources": [
+        {
+          "label": "AWS Glue 6.1 announcement",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-glue-61-lower-costs-lineage-iceberg/"
+        },
+        {
+          "label": "AWS Glue 6.1 migration guide",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/migrating-version-61.html"
+        },
+        {
+          "label": "AWS Glue Data Catalog lineage",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/catalog-lineage-what-is.html"
+        },
+        {
+          "label": "AWS Glue system tables",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-system-tables.html"
+        },
+        {
+          "label": "my2cents.ai release review",
+          "url": "https://www.my2cents.ai/deep-dive/aws-reinvent-week-23-11-2026/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "AWS 于 11 月 29 日宣布 Glue 6.1 正式可用。Glue 是托管的数据集成服务，Spark 作业用于读取、转换和写入数据。此次变化不只是执行速度：新版本调整默认计算架构，并把数据来源追踪和作业历史查询纳入平台能力。现有任务仍需明确选择升级，不能理解为所有任务已自动迁移。",
+          "sections": [
+            {
+              "heading": "运行时与默认工作节点",
+              "paragraphs": [
+                "Glue 6.1 使用 Apache Spark 4.1.3 和 Python 3.14。专门迁移文档说明，选择 6.1 后，新建 Spark 作业如果没有指定工作节点类型，会默认采用基于 Arm64 的 Graviton；已有任务升级时保留已配置的节点类型。使用预编译 x86 原生依赖的任务，仍需验证 Arm64 兼容性或明确选择 x86 节点。"
+              ]
+            },
+            {
+              "heading": "血缘与运行历史分别解决什么",
+              "paragraphs": [
+                "数据血缘描述某张表或某一列由哪些输入和处理步骤产生。6.1 的 Spark 作业默认发送 OpenLineage 事件至 Glue Data Catalog，适用于支持的来源，作业角色仍需具备发布事件的权限。工程师可据此追踪异常数据的上游来源，或评估修改字段会影响哪些下游使用者；默认采集不意味着任意系统的完整依赖关系都能自动获得。",
+                "系统表是另一项需要主动启用的功能：作业或交互会话结束后，平台将其历史写入只读的 Apache Iceberg 表，供 Athena 等兼容引擎查询。它适合运行分析和审计，不能代替查看正在执行的任务状态。AWS 还扩大了 Iceberg 物化视图的增量刷新范围，可只处理变化的数据，而非每次重新计算全部结果。"
+              ]
+            },
+            {
+              "heading": "升级前需要验证的边界",
+              "paragraphs": [
+                "迁移文档指出，托管自动扩缩配置默认用于 Spark 作业，但交互会话不支持该模式。Python 依赖和 Spark SQL 结果需要回归验证；部分 SQL 修正可能让旧任务得到不同输出。使用 S3 保存 shuffle 中间数据的任务还必须检查新的存储位置配置，否则旧配置可能导致启动失败。",
+                "本站的判断是，此次更新把执行、溯源和审计连接得更紧密，但自动记录依赖并不证明源数据正确，也不会替团队完成权限治理。AWS 的性能与成本数字属于特定对比条件下的厂商自报，本篇未将其作为所有任务的保证；实际迁移效果仍应由具体负载验证。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：区分作业执行、血缘事件与结束后的历史表，不表示性能测试结果。",
+            "steps": [
+              "选择运行时并核查依赖",
+              "执行数据转换与表写入",
+              "记录受支持的数据血缘",
+              "任务结束后查询历史表"
+            ]
+          }
+        },
+        "en": {
+          "lead": "AWS announced general availability of Glue 6.1 on November 29. Glue is a managed data-integration service whose Spark jobs read, transform and write data. This release changes more than execution speed: it adjusts the default compute architecture and integrates provenance tracking and queryable job history. Existing jobs still require an explicit upgrade; the announcement does not mean all jobs have migrated automatically.",
+          "sections": [
+            {
+              "heading": "Runtime and worker defaults",
+              "paragraphs": [
+                "Glue 6.1 uses Apache Spark 4.1.3 and Python 3.14. Its dedicated migration guide says a new Spark job on 6.1 defaults to Arm64 Graviton workers when no worker type is specified. Existing jobs retain their configured worker type when upgraded. Jobs with prebuilt x86 native dependencies need Arm64 compatibility checks or an explicit x86 worker choice."
+              ]
+            },
+            {
+              "heading": "Lineage and history serve different purposes",
+              "paragraphs": [
+                "Data lineage describes the inputs and processing steps behind a table or column. Spark jobs on 6.1 emit OpenLineage events to Glue Data Catalog by default for supported sources, with permission to publish events still required on the job role. Engineers can trace an incorrect value upstream or assess downstream effects before changing a column. Default collection does not imply automatic, complete coverage of arbitrary systems.",
+                "System tables are a separate opt-in capability. After a job or interactive session finishes, its history is delivered to read-only Apache Iceberg tables queryable through compatible engines such as Athena. They support analysis and auditing rather than live monitoring of running work. AWS also expands incremental refresh for Iceberg materialized views, allowing changed data to be processed instead of recomputing the full result."
+              ]
+            },
+            {
+              "heading": "What migration still requires",
+              "paragraphs": [
+                "The migration guide says managed scaling is enabled by default for Spark jobs, but interactive sessions do not support that mode. Python dependencies and Spark SQL outputs need regression checks: correctness fixes can change results from older jobs. Jobs storing shuffle intermediate data in S3 must also review the changed storage-location configuration, because an old configuration alone can fail at launch.",
+                "Our interpretation is that execution, provenance and auditing are becoming more connected. Recording dependencies does not prove source-data quality or complete an organization’s access governance. AWS’s speed and cost figures are vendor-reported comparisons under particular conditions; this article does not treat them as guarantees for every job. Migration outcomes still require workload-specific validation."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial explanatory redraw separating execution, lineage events and completed-run history; not benchmark results.",
+            "steps": [
+              "Choose the runtime and check dependencies",
+              "Transform data and write tables",
+              "Record supported lineage",
+              "Query history after completion"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "AWS は11月29日、Glue 6.1 の一般提供を発表した。Glue はデータ統合のマネージドサービスで、Spark ジョブがデータの読み込み、変換、書き込みを行う。今回の変更は速度だけではなく、標準の計算アーキテクチャ、データの来歴追跡、実行履歴の検索に及ぶ。既存ジョブには明示的な更新が必要で、すべてが自動移行済みという意味ではない。",
+          "sections": [
+            {
+              "heading": "ランタイムとワーカーの初期設定",
+              "paragraphs": [
+                "Glue 6.1 は Apache Spark 4.1.3 と Python 3.14 を使う。専用の移行文書によると、6.1 を選んだ新規 Spark ジョブでワーカー種別を指定しなければ、Arm64 の Graviton が標準となる。一方、既存ジョブは更新しても設定済みの種別を保持する。事前ビルド済みの x86 ネイティブ依存物がある場合、Arm64 互換性の検証か x86 の明示指定が必要だ。"
+              ]
+            },
+            {
+              "heading": "来歴と実行履歴の役割",
+              "paragraphs": [
+                "データリネージは、表や列がどの入力と処理から生まれたかを示す。6.1 の Spark ジョブは、対応するデータソースについて OpenLineage イベントを Glue Data Catalog へ標準で送る。ただしジョブのロールにはイベント発行権限が必要だ。異常値を上流へ追跡したり、列変更の下流への影響を調べたりできるが、任意のシステムの全依存関係が自動で分かるわけではない。",
+                "システムテーブルは別のオプトイン機能だ。ジョブや対話セッションの終了後、履歴が読み取り専用の Apache Iceberg テーブルに届き、Athena などの対応エンジンで検索できる。分析・監査向けであり、実行中の状態監視の代わりにはならない。Iceberg マテリアライズドビューの増分更新範囲も広がり、全体の再計算ではなく変更分を処理できる。"
+              ]
+            },
+            {
+              "heading": "移行時に確認すべき範囲",
+              "paragraphs": [
+                "移行文書では、管理型スケーリングは Spark ジョブで標準有効だが、対話セッションは対象外としている。Python 依存物と Spark SQL の結果も回帰確認が必要だ。正しさの修正によって以前と異なる出力が生じ得る。shuffle の中間データを S3 に保存するジョブは保存先設定の変更も確認すべきで、旧設定だけでは起動に失敗する場合がある。",
+                "編集部は、実行、来歴、監査がより密接につながる更新と捉える。ただし依存関係の記録は元データの正しさを証明せず、アクセス統制も代行しない。AWS の速度・コスト数値は特定条件での自社比較であり、本稿では全ジョブの保証として扱わない。移行効果は実際の負荷で検証する必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "編集部による解説用の再描画。実行、来歴イベント、終了後の履歴を区別し、性能実測値は示さない。",
+            "steps": [
+              "ランタイムと依存物を確認",
+              "変換処理と表への書き込み",
+              "対応する来歴を記録",
+              "終了後に履歴を検索"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "29 ноября AWS объявила об общей доступности Glue 6.1. Glue — управляемый сервис интеграции данных: задания Spark читают, преобразуют и записывают данные. Обновление меняет не только скорость, но и архитектуру вычислений по умолчанию, отслеживание происхождения данных и доступ к истории заданий. Существующие задания требуют явного обновления; автоматическая миграция всех заданий из объявления не следует.",
+          "sections": [
+            {
+              "heading": "Среда выполнения и типы узлов",
+              "paragraphs": [
+                "Glue 6.1 использует Apache Spark 4.1.3 и Python 3.14. Согласно отдельному руководству по миграции, новое задание Spark на версии 6.1 без явно заданного типа узла получает Graviton на Arm64. Существующие задания при обновлении сохраняют настроенный тип узлов. Для готовых нативных зависимостей x86 нужна проверка совместимости с Arm64 либо явный выбор x86."
+              ]
+            },
+            {
+              "heading": "Происхождение данных и история работы",
+              "paragraphs": [
+                "Линия происхождения данных показывает, из каких входов и преобразований получена таблица или колонка. Задания Spark на 6.1 по умолчанию передают события OpenLineage в Glue Data Catalog для поддерживаемых источников; роли задания всё равно требуется разрешение на публикацию событий. Это помогает проследить неверное значение к источнику или оценить последствия изменения колонки. Автоматический сбор не означает полное покрытие любых систем.",
+                "Системные таблицы — отдельная включаемая функция. После завершения задания или интерактивного сеанса история поступает в таблицы Apache Iceberg только для чтения. Их можно анализировать в Athena и других совместимых движках. Это средство анализа и аудита, а не замена наблюдения за ещё работающим заданием. AWS также расширила инкрементальное обновление материализованных представлений Iceberg, чтобы обрабатывать изменения вместо полного пересчёта."
+              ]
+            },
+            {
+              "heading": "Что необходимо проверить при миграции",
+              "paragraphs": [
+                "Руководство указывает, что управляемое масштабирование включено по умолчанию для заданий Spark, но не поддерживается интерактивными сеансами. Нужны регрессионные проверки зависимостей Python и результатов Spark SQL: исправления корректности могут менять прежние ответы. Задания, сохраняющие промежуточные данные shuffle в S3, должны учитывать изменение настройки места хранения; одной старой настройки может быть недостаточно для запуска.",
+                "По оценке редакции, выполнение, происхождение данных и аудит стали теснее связаны. Запись зависимостей не доказывает качество исходных данных и не заменяет управление доступом. Заявленные AWS показатели скорости и затрат — сравнения поставщика при определённых условиях, а не гарантия для каждого задания. Результат миграции следует проверять на конкретной нагрузке."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема редакции: выполнение, события происхождения и история завершённых заданий; не результаты теста производительности.",
+            "steps": [
+              "Выбрать среду и проверить зависимости",
+              "Преобразовать данные и записать таблицы",
+              "Записать поддерживаемые связи происхождения",
+              "После завершения исследовать историю"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "AWS 於 11 月 29 日宣布 Glue 6.1 正式可用。Glue 是受管資料整合服務，Spark 工作負責讀取、轉換與寫入資料。此次變化不只是執行速度：新版本調整預設運算架構，並將資料來源追蹤與工作歷史查詢納入平台能力。既有工作仍須明確選擇升級，不能理解為所有工作都已自動遷移。",
+          "sections": [
+            {
+              "heading": "執行環境與預設工作節點",
+              "paragraphs": [
+                "Glue 6.1 使用 Apache Spark 4.1.3 與 Python 3.14。專門遷移文件說明，選擇 6.1 後，新建 Spark 工作若未指定節點類型，會預設採用基於 Arm64 的 Graviton；既有工作升級時保留已設定的節點類型。使用預先編譯 x86 原生相依套件的工作，仍須驗證 Arm64 相容性，或明確選擇 x86 節點。"
+              ]
+            },
+            {
+              "heading": "資料血緣與執行歷史的不同用途",
+              "paragraphs": [
+                "資料血緣描述某張表或某個欄位由哪些輸入與處理步驟產生。6.1 的 Spark 工作預設將 OpenLineage 事件送至 Glue Data Catalog，適用於支援的來源，工作角色仍須具備發布事件的權限。工程師可追蹤異常資料的上游來源，或評估修改欄位會影響哪些下游使用者；預設蒐集不代表任意系統的完整相依關係都能自動取得。",
+                "系統表是另一項需要主動啟用的功能：工作或互動工作階段結束後，平台將歷史寫入唯讀的 Apache Iceberg 表，供 Athena 等相容引擎查詢。它適合執行分析與稽核，不能取代查看尚在執行的工作狀態。AWS 也擴大了 Iceberg 實體化檢視的增量更新範圍，可只處理改變的資料，而非每次重新計算全部結果。"
+              ]
+            },
+            {
+              "heading": "升級前需要驗證的邊界",
+              "paragraphs": [
+                "遷移文件指出，受管自動擴縮設定預設用於 Spark 工作，但互動工作階段不支援此模式。Python 相依套件與 Spark SQL 結果需要回歸驗證；部分正確性修正可能讓舊工作得到不同輸出。使用 S3 儲存 shuffle 中間資料的工作也須檢查新的儲存位置設定，否則舊設定可能導致啟動失敗。",
+                "本站的判斷是，此次更新將執行、溯源與稽核連接得更緊密，但自動記錄相依關係不證明來源資料正確，也不會替團隊完成權限治理。AWS 的效能與成本數字屬於特定比較條件下的廠商自報，本篇未將其視為所有工作的保證；實際遷移效果仍應由具體負載驗證。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：區分工作執行、血緣事件與結束後的歷史表，不代表效能測試結果。",
+            "steps": [
+              "選擇執行環境並查核相依套件",
+              "執行資料轉換與表寫入",
+              "記錄支援的資料血緣",
+              "工作結束後查詢歷史表"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
