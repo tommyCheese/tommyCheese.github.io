@@ -43713,6 +43713,205 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "dots-plus-global-privacy-controls",
+      "written_at": "2026-12-03",
+      "sources": [
+        {
+          "label": "OpenAI: Dots availability update",
+          "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/"
+        },
+        {
+          "label": "OpenAI: Plus expansion system card",
+          "url": "https://deploymentsafety.openai.com/expanding-dots-to-chatgpt-plus"
+        },
+        {
+          "label": "OpenAI: Dots Privacy Center",
+          "url": "https://openai.com/security-and-privacy/dots-privacy/"
+        },
+        {
+          "label": "OpenAI: Dots safety and privacy architecture",
+          "url": "https://openai.com/index/how-we-build-safety-security-and-privacy-into-dots/"
+        },
+        {
+          "label": "TechCrunch: Dots rollout report",
+          "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "OpenAI 于 12 月 2 日宣布，将持续工作的智能体 Dots 扩展至全球 ChatGPT Plus 用户，并把跨套餐可用地区扩展到欧洲经济区、英国和瑞士。Dots 在 9 月已经推出，因此这次新闻的重点是可用范围扩大，以及针对消费场景公布的安全评测和隐私控制，并非首次出现一种会调用工具的助手。",
+          "sections": [
+            {
+              "heading": "扩大的是使用范围，部分能力仍待上线",
+              "paragraphs": [
+                "公告列出的全球可用套餐包括 Plus、Pro、Business Standard 和 Business Premium，Enterprise 工作区默认启用。配套系统卡说明，Plus 版本初期主要由 GPT-6.2 Sol 驱动；这不意味着每个套餐、每一步任务都固定使用同一个模型。Dots 可在自己的云端计算机上结合获准连接的应用处理持续任务，区别于只回答当前问题的对话。",
+                "本次还公布任务进展查看和移动端入口调整。公告把 Dots 自有邮箱列为即将提供的能力，会议中的实时协助仍在开发，不能写成已经全面上线。消息渠道也存在资格限制，不能因为 Plus 获得 Dots 就推断所有用户都能通过短信联系它。"
+              ]
+            },
+            {
+              "heading": "连接权限、后台研究与对外行动是不同边界",
+              "paragraphs": [
+                "隐私中心说明，Dots 可以使用用户已经连接到 ChatGPT 的应用，并受既有授权范围约束；新增应用或设备由用户选择。云端计算机不等于自动取得个人设备的访问权，连接个人电脑需要另行操作，屏幕、相机和麦克风仍需要设备权限。用户可以查看工作进展、改变指示或要求停止。",
+                "官方把主动后台研究限定为获取信息：它不能直接发送邮件、修改应用内容或控制电脑与浏览器。后续执行动作需要遵守相应授权和安全检查。断开应用会停止该连接的新信息共享，但已经进入助手上下文的信息不会因此自动消失；同样，关闭记忆共享不等于清除 Dots 已知的一切。对个人套餐，相关对话与工作是否用于模型改进取决于数据控制设置；后台研究笔记本身不直接用于训练，但被带入符合条件的对话后仍可能适用该设置。"
+              ]
+            },
+            {
+              "heading": "评测显示改进，也明确保留失败风险",
+              "paragraphs": [
+                "12 月 2 日系统卡覆盖约 120 种现实消费应用中的智能体风险，并另设具有歧义指令、相似资源和复杂权限的对抗性工作场景。在后者中，GPT-6.2 Sol 的严重不当行动占运行次数的 0.41%。这里的分母是该评测中的运行次数，不是线上用户数，也不是现实事故概率；系统卡没有给出这一比例对应的绝对运行数。结果由 OpenAI 自报，本站没有独立复现。",
+                "消费场景中的对抗性请求比基础评测更容易诱发严重不当行动，官方也明确这些比例不代表生产环境。本站认为，本次扩展让更多人接触持续智能体，也让权限管理成为实际使用的一部分。应用能否读取信息、能否对外行动、信息是否用于模型改进，应分别判断；模型表现改善不能替代对重要结果和敏感操作的复核。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘：连接授权、后台研究与执行动作的边界，不是产品截图或安全测量图。",
+            "steps": [
+              "选择应用与设备的连接权限",
+              "后台获取信息并形成待办",
+              "执行动作前遵守授权与安全检查"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 2, OpenAI expanded its persistent Dots agents to ChatGPT Plus worldwide and extended availability across plans to the European Economic Area, the UK and Switzerland. Dots launched in September. The change is broader access accompanied by consumer-focused safety evidence and privacy controls, rather than the first introduction of a tool-using assistant.",
+          "sections": [
+            {
+              "heading": "Broader access does not make every announced feature available",
+              "paragraphs": [
+                "The announcement lists global availability on Plus, Pro, Business Standard and Business Premium, with Dots enabled by default in Enterprise workspaces. The accompanying system card says Plus initially uses predominantly GPT-6.2 Sol. That does not establish a single fixed model for every plan or every task step. A dot can work on its own cloud computer and use permitted app connections to continue tasks between conversations.",
+                "OpenAI also describes progress views and changes to mobile navigation. A dedicated email address is described as coming soon, while live assistance during meetings remains in development. Neither should be presented as universally available today. Messaging channels retain eligibility conditions: access through Plus does not imply that every subscriber can contact a dot by text."
+              ]
+            },
+            {
+              "heading": "App access, background research and external actions are separate",
+              "paragraphs": [
+                "The Privacy Center says dots can use existing ChatGPT app connections within their granted permissions; users choose additional apps and devices. A cloud computer does not automatically provide access to a personal device. Connecting a personal computer is a separate choice, and screen, camera and microphone access still requires device permissions. Users can inspect ongoing work, redirect it or ask it to stop.",
+                "OpenAI describes proactive background research as information gathering that cannot directly send emails, modify apps or control a computer or browser. Follow-up actions remain subject to authorization and safety checks. Disconnecting an app stops new sharing through that connection but does not erase information already in a dot’s context. Turning off memory sharing likewise does not remove everything it already knows. On personal plans, model-improvement settings govern eligible conversations and work. Background research notes are not directly used for training, but information brought from them into an eligible conversation may be, depending on those settings."
+              ]
+            },
+            {
+              "heading": "Safety measurements still include failures",
+              "paragraphs": [
+                "The December 2 system card examines agentic risks across roughly 120 realistic consumer applications. It separately tests deliberately adversarial workplace situations involving ambiguous instructions, similar resources and complex permissions. In the latter evaluation, high-severity improper actions occurred in 0.41% of GPT-6.2 Sol rollouts. The denominator is evaluation runs, not online users or real-world incidents; the card does not state the absolute rollout count behind that percentage. These are OpenAI’s results, without independent replication by this site.",
+                "Adversarial consumer requests produced more high-severity improper actions than baseline evaluations, and OpenAI cautions that those rates do not represent production. Our interpretation is that broader access makes permission management part of everyday agent use. Permission to read an app, authority to act externally and eligibility for model-improvement use are different questions. Better model behavior does not replace review of important outcomes or sensitive actions."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site: boundaries between connected access, background research and action; not a product screenshot or safety measurement.",
+            "steps": [
+              "Choose app and device permissions",
+              "Gather information in the background",
+              "Apply authorization and safety checks before acting"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "OpenAI は12月2日、継続的に作業するエージェント Dots を世界の ChatGPT Plus 利用者に広げ、プランをまたぐ提供地域を欧州経済領域、英国、スイスへ拡大すると発表した。Dots 自体は9月に登場している。今回の変化は利用範囲の拡大と、消費者向けの安全評価、プライバシー管理の説明である。",
+          "sections": [
+            {
+              "heading": "利用拡大と機能の予告を分ける",
+              "paragraphs": [
+                "発表では Plus、Pro、Business Standard、Business Premium で世界的に利用可能となり、Enterprise ワークスペースでは標準で有効になるとしている。付属のシステムカードによると、Plus は当初主に GPT-6.2 Sol を使う。全プランの全作業で同じモデルを固定使用するという意味ではない。Dots は自分のクラウドコンピューターと許可されたアプリ接続を使い、会話の合間も作業を続けられる。",
+                "作業状況の表示とモバイル版の導線変更も発表された。一方、専用メールアドレスは「近日」、会議中のリアルタイム支援は開発中とされる。すべて提供済みと扱ってはならない。メッセージ経路にも利用資格があり、Plus への拡大だけで全員がテキストメッセージから利用できるとはいえない。"
+              ]
+            },
+            {
+              "heading": "接続権限、背景調査、外部への操作は別のもの",
+              "paragraphs": [
+                "プライバシーセンターは、Dots が既存の ChatGPT アプリ接続を付与済み権限の範囲で使うと説明する。新しいアプリや端末を接続するかは利用者が選ぶ。クラウド環境があることは個人端末への自動アクセスを意味せず、個人のコンピューターとの接続は別途必要で、画面、カメラ、マイクには端末側の許可も要る。作業を確認し、指示を変更し、停止させることもできる。",
+                "公式説明では、自発的な背景調査は情報収集に限定され、直接メールを送ったり、アプリを変更したり、コンピューターやブラウザーを操作したりできない。その後の実行には権限と安全確認が適用される。アプリの切断は新たな情報共有を止めるが、すでに文脈へ入った情報を消去しない。記憶共有を無効にしても既知の情報がすべて消えるわけではない。個人プランで会話や作業がモデル改善に使われるかはデータ設定による。背景調査のメモは直接学習に使われないが、対象となる会話に取り込まれた情報には設定が適用されうる。"
+              ]
+            },
+            {
+              "heading": "安全評価にも失敗は残る",
+              "paragraphs": [
+                "12月2日のシステムカードは約120の現実的な消費者向けアプリにおけるリスクを評価した。別の職場向け評価では、曖昧な指示、似たリソース、複雑な権限を意図的に組み合わせている。後者で GPT-6.2 Sol の重大な不適切行動は実行回数の0.41%だった。分母は評価中の実行回数で、利用者数や実際の事故確率ではない。この割合の基礎となる絶対実行数は示されていない。OpenAI の自己報告であり、当サイトは独立再現していない。",
+                "消費者向けの対抗的な要求では通常評価より重大な不適切行動が多く、公式も本番環境の割合を表さないと注意している。当サイトの見方では、利用拡大は権限管理を日常的な課題にする。情報を読めるか、外部へ操作できるか、情報がモデル改善に使われるかは別々に確認すべきであり、モデルの改善は重要な結果や機微な操作の確認に代わるものではない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトによる説明用の描き直し：接続権限、背景調査、実行の境界。製品画面や安全性の測定結果ではない。",
+            "steps": [
+              "アプリと端末の権限を選ぶ",
+              "背景で情報を収集する",
+              "実行前に権限と安全確認を適用する"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "2 декабря OpenAI объявила о расширении доступа к постоянно работающим агентам Dots для ChatGPT Plus по всему миру, а также о доступности в Европейской экономической зоне, Великобритании и Швейцарии для разных планов. Dots были представлены в сентябре. Новость состоит в расширении доступа и публикации оценки безопасности потребительских сценариев, а не в первом появлении помощника с инструментами.",
+          "sections": [
+            {
+              "heading": "Доступность и обещанные функции нужно различать",
+              "paragraphs": [
+                "Объявление перечисляет глобальный доступ на Plus, Pro, Business Standard и Business Premium; в рабочих пространствах Enterprise Dots включены по умолчанию. Согласно системной карте, версия для Plus первоначально работает преимущественно на GPT-6.2 Sol. Из этого не следует, что каждый план и каждый шаг задачи используют одну фиксированную модель. Агент может продолжать задачи между разговорами на собственном облачном компьютере, обращаясь к разрешённым подключениям приложений.",
+                "Также объявлены просмотр хода работы и изменения мобильной навигации. Собственный адрес электронной почты обещан в ближайшем будущем, а помощь непосредственно во время встреч ещё разрабатывается. Эти возможности нельзя считать полностью доступными. Для каналов связи сохраняются условия доступа: появление Dots на Plus не означает, что любой подписчик может написать агенту обычное текстовое сообщение."
+              ]
+            },
+            {
+              "heading": "Подключения, фоновое исследование и действия имеют разные границы",
+              "paragraphs": [
+                "Центр приватности объясняет, что Dots могут использовать существующие подключения ChatGPT в рамках выданных разрешений; новые приложения и устройства выбирает пользователь. Облачный компьютер не предоставляет автоматического доступа к личному устройству. Подключение личного компьютера — отдельный выбор, а экран, камера и микрофон требуют разрешений устройства. Пользователь может посмотреть текущую работу, изменить указания или остановить её.",
+                "По описанию OpenAI, инициативное фоновое исследование собирает информацию, но не может напрямую отправлять письма, менять приложения или управлять компьютером и браузером. Последующие действия подчиняются авторизации и проверкам безопасности. Отключение приложения прекращает новую передачу через него, но не стирает сведения, уже попавшие в контекст агента. Отключение обмена памятью также не удаляет всё известное Dots. Для личных планов использование подходящих разговоров и работы для улучшения моделей зависит от настроек данных. Фоновые заметки напрямую не используются для обучения, однако внесённые из них в подходящий разговор сведения могут использоваться в соответствии с настройками."
+              ]
+            },
+            {
+              "heading": "В оценке безопасности остаются ошибки",
+              "paragraphs": [
+                "Системная карта от 2 декабря рассматривает риски примерно в 120 реалистичных потребительских приложениях. Отдельная оценка рабочих сценариев намеренно включает неоднозначные указания, похожие ресурсы и сложные разрешения. В ней серьёзные ненадлежащие действия возникали в 0,41% запусков GPT-6.2 Sol. Знаменатель — запуски в этой оценке, а не число пользователей или вероятность реального инцидента. Абсолютное число запусков, на котором основана доля, не приведено. Это результаты OpenAI; сайт не проводил независимое воспроизведение.",
+                "Провокационные потребительские запросы вызывали больше серьёзных ненадлежащих действий, чем базовые проверки; OpenAI предупреждает, что эти доли не отражают эксплуатацию сервиса. По нашей оценке, расширение доступа делает управление разрешениями повседневной частью работы с агентами. Право читать приложение, полномочия действовать вовне и использование данных для улучшения моделей — разные вопросы. Улучшение поведения не заменяет проверку важных результатов и чувствительных действий."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта: границы подключений, фонового исследования и действий; не снимок продукта и не измерение безопасности.",
+            "steps": [
+              "Выбрать разрешения приложений и устройств",
+              "Собрать сведения в фоне",
+              "Проверить авторизацию и безопасность перед действием"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "OpenAI 於 12 月 2 日宣布，將持續工作的智慧代理 Dots 擴展至全球 ChatGPT Plus 使用者，並把跨方案可用地區擴展到歐洲經濟區、英國和瑞士。Dots 在 9 月已經推出，因此這次新聞的重點是可用範圍擴大，以及針對消費場景公布的安全評測和隱私控制，並非首次出現一種會呼叫工具的助理。",
+          "sections": [
+            {
+              "heading": "擴大的是使用範圍，部分能力仍待上線",
+              "paragraphs": [
+                "公告列出的全球可用方案包括 Plus、Pro、Business Standard 和 Business Premium，Enterprise 工作區預設啟用。配套系統卡說明，Plus 版本初期主要由 GPT-6.2 Sol 驅動；這不代表每個方案、每一步任務都固定使用同一個模型。Dots 可在自己的雲端電腦上結合獲准連接的應用程式處理持續任務，區別於只回答目前問題的對話。",
+                "本次還公布任務進度查看和行動版入口調整。公告把 Dots 自有信箱列為即將提供的能力，會議中的即時協助仍在開發，不能寫成已經全面上線。訊息管道也存在資格限制，不能因為 Plus 獲得 Dots 就推斷所有使用者都能透過簡訊聯絡它。"
+              ]
+            },
+            {
+              "heading": "連接權限、背景研究與對外行動是不同邊界",
+              "paragraphs": [
+                "隱私中心說明，Dots 可以使用使用者已經連接到 ChatGPT 的應用程式，並受既有授權範圍約束；新增應用程式或裝置由使用者選擇。雲端電腦不等於自動取得個人裝置的存取權，連接個人電腦需要另行操作，螢幕、相機和麥克風仍需要裝置權限。使用者可以查看工作進度、改變指示或要求停止。",
+                "官方把主動背景研究限定為取得資訊：它不能直接寄送電子郵件、修改應用程式內容或控制電腦與瀏覽器。後續執行動作需要遵守相應授權和安全檢查。中斷應用程式連接會停止該連接的新資訊共享，但已經進入助理上下文的資訊不會因此自動消失；同樣，關閉記憶共享不等於清除 Dots 已知的一切。對個人方案，相關對話與工作是否用於模型改進取決於資料控制設定；背景研究筆記本身不直接用於訓練，但被帶入符合條件的對話後仍可能適用該設定。"
+              ]
+            },
+            {
+              "heading": "評測顯示改進，也明確保留失敗風險",
+              "paragraphs": [
+                "12 月 2 日系統卡涵蓋約 120 種現實消費應用程式中的代理風險，並另設具有歧義指令、相似資源和複雜權限的對抗性工作場景。在後者中，GPT-6.2 Sol 的嚴重不當行動占執行次數的 0.41%。這裡的分母是該評測中的執行次數，不是線上使用者數，也不是現實事故機率；系統卡沒有給出這一比例對應的絕對執行數。結果由 OpenAI 自報，本站沒有獨立重現。",
+                "消費場景中的對抗性請求比基礎評測更容易誘發嚴重不當行動，官方也明確這些比例不代表正式服務環境。本站認為，本次擴展讓更多人接觸持續代理，也讓權限管理成為實際使用的一部分。應用程式能否讀取資訊、能否對外行動、資訊是否用於模型改進，應分別判斷；模型表現改善不能取代對重要結果和敏感操作的複核。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪：連接授權、背景研究與執行動作的邊界，不是產品截圖或安全測量圖。",
+            "steps": [
+              "選擇應用程式與裝置的連接權限",
+              "在背景取得資訊並形成待辦",
+              "執行動作前遵守授權與安全檢查"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
