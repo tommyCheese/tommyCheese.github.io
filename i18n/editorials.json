@@ -43912,6 +43912,204 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "eight-companies-pqc-migration-call",
+      "written_at": "2026-12-04",
+      "sources": [
+        {
+          "label": "Anthropic: joint industry statement",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        },
+        {
+          "label": "OpenAI: joint industry statement",
+          "url": "https://openai.com/index/joint-statement-post-quantum-cryptography/"
+        },
+        {
+          "label": "ONCD, NSA and CISA: joint assessment",
+          "url": "https://www.cisa.gov/news-events/news/joint-statement-recent-advances-cryptographic-and-cybersecurity-capabilities"
+        },
+        {
+          "label": "NSA: National Security Systems migration",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "label": "NIST: first three finalized PQC standards, 2024",
+          "url": "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards"
+        },
+        {
+          "label": "PKI Consortium: migration analysis",
+          "url": "https://pkic.org/2026/12/03/nsa-says-move-to-post-quantum-cryptography-now-what-it-means-for-pki/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "12 月 2 日，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 发布联合声明，支持组织尽快转向 NIST 后量子密码标准中的算法。同日美国机构公布相关风险判断与国家安全系统迁移建议。这是政府与主要技术平台围绕迁移加速的协调信号，不是新的密码算法发布，也不表示各家公司已完成全部系统升级。",
+          "sections": [
+            {
+              "heading": "为什么迁移问题再次被推到前台",
+              "paragraphs": [
+                "美国国家网络总监办公室、NSA 与 CISA 的联合声明称，美国前沿 AI 公司近期披露了影响部分现用密码系统安全的发现，但其当前评估是，这些进展并未构成即时且广泛的威胁。公开声明没有披露具体攻击方法、受影响算法清单或可复现实验，因此无法据此认定 RSA、椭圆曲线密码或所有网络连接已被攻破。八家公司也没有公布统一完成日期或底层发现的细节。"
+              ]
+            },
+            {
+              "heading": "后量子密码改变的是什么",
+              "paragraphs": [
+                "密码系统既保护通信内容，也用数字签名确认软件或消息的来源。后量子密码使用旨在抵抗量子计算攻击的数学方法，并不意味着用户必须拥有量子计算机才能使用。NIST 已于 2024 年 8 月发布首批三项正式标准，覆盖加密和数字签名相关用途；此次联合声明支持采用既有标准，不应把标准最初发布日改为今天。",
+                "NSA 还指出，攻击者可能先收集密文，等未来具备能力后再解密，因此保护期很长的信息不能只按今天是否可破解来判断。另一难点是固件签名和硬件信任根：它们决定设备如何验证可信软件，相关算法在采购后可能很难更换。迁移因而牵涉证书、软件、固件、设备寿命及供应商支持，而不是简单替换一个应用设置。"
+              ]
+            },
+            {
+              "heading": "紧迫性不等于所有系统同日切换",
+              "paragraphs": [
+                "NSA 的直接建议面向美国国家安全系统的所有者、运营者和供应商，要求加速落实 CNSA 2.0、识别易受量子攻击的依赖并制定现代化计划。其新闻稿列出密码依赖清点、采购要求、已部署设备过渡和密码敏捷性等事项；密码敏捷性指系统保留更新算法所需的能力与资源。这些特定范围的要求不能直接写成全球所有网站立即适用同一期限。",
+                "PKI Consortium 的专业复核同样强调，声明并未新增算法或完成日期。本站的判断是，本轮可确认的增量在于多家云、终端、网络与 AI 企业共同支持加速迁移，以及美国机构解释了新的紧迫性。它不能证明某一产品已经安全，也不能证明某项未公开攻击已在现实中大规模成功；具体受影响范围和迁移完成情况仍需后续公开证据。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘：迁移工作的依赖顺序，不是攻击演示、官方路线图或安全测试结果。",
+            "steps": [
+              "清点通信、签名和设备中的密码依赖",
+              "评估长期数据与难升级设备的风险",
+              "验证兼容性并安排分阶段迁移"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 2, Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement supporting a faster move to algorithms in NIST’s post-quantum cryptography standards. US agencies also published a risk assessment and migration advice for National Security Systems. This is a coordination signal from government and major technology platforms, rather than a new algorithm release or confirmation that every signatory has completed its upgrades.",
+          "sections": [
+            {
+              "heading": "Why the migration question has become more urgent",
+              "paragraphs": [
+                "The joint statement from the Office of the National Cyber Director, NSA and CISA says US frontier AI companies recently disclosed findings affecting the security of some cryptography in use. Its current assessment is that the advances do not pose an immediate and widespread threat. The public statement provides no attack method, affected-algorithm list or reproducible experiment. It therefore does not establish that RSA, elliptic-curve cryptography or all network connections have been compromised. The eight companies likewise provide neither a shared completion date nor details of the underlying findings."
+              ]
+            },
+            {
+              "heading": "What post-quantum cryptography changes",
+              "paragraphs": [
+                "Cryptographic systems protect communications and use digital signatures to establish the origin of software or messages. Post-quantum cryptography uses mathematical approaches intended to resist quantum attacks; using it does not require the user to own a quantum computer. NIST released its first three finalized standards in August 2024, covering encryption and signature-related uses. The new statement backs existing standards, whose original publication date should not be confused with this announcement.",
+                "NSA also warns that adversaries may collect ciphertext now and decrypt it when future capabilities become available. Information requiring long protection cannot be assessed solely by whether it can be broken today. Firmware signatures and hardware roots of trust pose another difficulty: they determine how devices verify trusted software, and their algorithms may be hard to replace after purchase. Migration consequently involves certificates, software, firmware, equipment lifetimes and vendor support, rather than a single application setting."
+              ]
+            },
+            {
+              "heading": "Urgency does not mean every system changes on one day",
+              "paragraphs": [
+                "NSA’s direct advice addresses US National Security Systems owners, operators and vendors. It calls for accelerated CNSA 2.0 implementation, identification of quantum-vulnerable dependencies and modernization plans. Its release discusses dependency inventories, procurement requirements, deployed equipment and cryptographic agility: retaining the capacity and resources to update algorithms. Requirements for that specific scope should not be presented as an identical immediate deadline for every website worldwide.",
+                "The PKI Consortium’s professional review also notes that the statements introduce neither a new algorithm nor a completion date. Our interpretation is that the verified change is coordinated backing from cloud, device, network and AI companies, accompanied by the agencies’ explanation of greater urgency. This does not establish that a particular product is safe or that an undisclosed attack has succeeded widely in practice. The affected scope and actual migration progress still require further public evidence."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site: dependencies in migration work, not an attack demonstration, official roadmap or security test.",
+            "steps": [
+              "Inventory cryptography in communications, signatures and devices",
+              "Assess long-lived data and hard-to-upgrade equipment",
+              "Validate compatibility and stage the migration"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "12月2日、Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI、Oracle は、NIST の耐量子暗号標準に含まれるアルゴリズムへの移行加速を支持する共同声明を発表した。米政府機関も同日、リスク評価と国家安全保障システム向けの移行助言を公表した。政府と主要プラットフォームの協調を示す動きであり、新アルゴリズムの発表や全社の移行完了を意味しない。",
+          "sections": [
+            {
+              "heading": "移行の緊急性が再び強調された理由",
+              "paragraphs": [
+                "米国家サイバー長官室、NSA、CISA の共同声明は、米国の先端 AI 企業が一部の現行暗号の安全性に関わる発見を開示したと述べる。一方、現時点では即時かつ広範な脅威ではないという評価も明記している。公開文書には攻撃手法、影響を受けるアルゴリズム一覧、再現可能な実験がなく、RSA、楕円曲線暗号、あらゆる通信が破られたとはいえない。8社も共通の完了日や発見の詳細を示していない。"
+              ]
+            },
+            {
+              "heading": "耐量子暗号が変えるもの",
+              "paragraphs": [
+                "暗号は通信内容を守るだけでなく、電子署名によってソフトウェアやメッセージの出所を確認する。耐量子暗号は量子計算による攻撃への耐性を目指す数学的方法であり、利用者が量子コンピューターを持つ必要はない。NIST は2024年8月に暗号化と電子署名に関する最初の3件の正式標準を公表済みだ。今回の声明は既存標準の採用を支持するもので、標準の初出日を今回の日付に置き換えてはならない。",
+                "NSA は、攻撃者が暗号文を先に集め、将来の能力で復号する可能性にも言及する。長期間保護する情報は、今日破れるかだけでは評価できない。機器が信頼するソフトウェアを検証するファームウェア署名やハードウェアの信頼の起点も、購入後のアルゴリズム変更が難しい場合がある。移行には証明書、ソフトウェア、ファームウェア、機器寿命、ベンダー対応が関わり、アプリ設定一つの変更では済まない。"
+              ]
+            },
+            {
+              "heading": "緊急性と一律の切替日は別",
+              "paragraphs": [
+                "NSA の直接の助言は米国の国家安全保障システムの所有者、運用者、供給者が対象で、CNSA 2.0 の実装加速、量子攻撃に弱い依存関係の特定、近代化計画を求める。発表は暗号依存関係の棚卸し、調達条件、既存機器の移行、暗号アジリティにも触れる。後者はアルゴリズム更新に必要な能力と資源を確保する考え方だ。この範囲の要求を世界の全サイトに共通する即時期限と解釈してはならない。",
+                "PKI Consortium の専門的な解説も、新アルゴリズムや完了日が追加されたわけではないと指摘する。当サイトの見方では、確認できる新情報はクラウド、端末、ネットワーク、AI の企業による共同支持と、政府機関による緊急性の説明である。特定製品の安全性や未公開攻撃の広範な成功を証明するものではなく、具体的な影響範囲と移行実績には今後の公開証拠が必要だ。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトによる説明用の描き直し：移行作業の依存順序。攻撃実演、公式ロードマップ、安全試験結果ではない。",
+            "steps": [
+              "通信・署名・機器の暗号依存を把握",
+              "長期データと更新困難な機器を評価",
+              "互換性を検証して段階的に移行"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "2 декабря Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI и Oracle опубликовали совместное заявление в поддержку ускоренного перехода на алгоритмы постквантовых стандартов NIST. Американские ведомства также представили оценку риска и рекомендации для систем национальной безопасности. Это сигнал координации государства и крупных платформ, а не выпуск нового алгоритма или подтверждение завершённых обновлений у всех участников.",
+          "sections": [
+            {
+              "heading": "Почему срочность миграции снова подчёркивается",
+              "paragraphs": [
+                "Совместное заявление управления национального кибердиректора, NSA и CISA сообщает, что американские разработчики передовых моделей раскрыли открытия, затрагивающие безопасность части используемой криптографии. При этом текущая оценка ведомств не считает эти достижения непосредственной и повсеместной угрозой. Публичный текст не содержит метода атаки, списка затронутых алгоритмов или воспроизводимого эксперимента. Он не доказывает взлом RSA, криптографии на эллиптических кривых или всех сетевых соединений. Восемь компаний также не назвали общий срок завершения и не раскрыли детали открытий."
+              ]
+            },
+            {
+              "heading": "Что меняет постквантовая криптография",
+              "paragraphs": [
+                "Криптография защищает связь и с помощью цифровых подписей подтверждает происхождение программ или сообщений. Постквантовые методы используют математику, рассчитанную на устойчивость к квантовым атакам; пользователю не нужен собственный квантовый компьютер. Первые три окончательных стандарта NIST для шифрования и подписей вышли в августе 2024 года. Новое заявление поддерживает уже существующие стандарты, и дату их первоначального выпуска нельзя подменять датой этой новости.",
+                "NSA также указывает, что противники могут собирать зашифрованные данные сейчас, чтобы расшифровать их при появлении будущих возможностей. Для информации с долгим сроком защиты недостаточно оценивать только сегодняшние атаки. Подписи прошивок и аппаратные корни доверия определяют, как устройство проверяет доверенное ПО, а их алгоритмы порой трудно заменить после покупки. Поэтому миграция затрагивает сертификаты, ПО, прошивки, срок службы оборудования и поддержку поставщиков, а не одну настройку приложения."
+              ]
+            },
+            {
+              "heading": "Срочность не означает одновременное переключение всех систем",
+              "paragraphs": [
+                "Непосредственные рекомендации NSA адресованы владельцам, операторам и поставщикам американских систем национальной безопасности. Они призывают ускорить внедрение CNSA 2.0, выявить уязвимые к квантовым атакам зависимости и составить планы модернизации. В релизе рассматриваются инвентаризация криптографии, требования закупок, действующее оборудование и криптографическая гибкость — наличие возможностей и ресурсов для обновления алгоритмов. Этот конкретный охват нельзя превращать в единый немедленный срок для всех сайтов мира.",
+                "Профессиональный разбор PKI Consortium также отмечает отсутствие нового алгоритма и срока завершения. По нашей оценке, подтверждённое изменение — совместная поддержка ускорения со стороны облачных, аппаратных, сетевых и AI-компаний вместе с объяснением срочности со стороны ведомств. Это не подтверждает безопасность конкретного продукта или массовый практический успех нераскрытой атаки. Точный охват риска и фактическое продвижение миграции требуют новых открытых свидетельств."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта: зависимости работ по миграции; не демонстрация атаки, официальная дорожная карта или тест безопасности.",
+            "steps": [
+              "Учесть криптографию в связи, подписях и устройствах",
+              "Оценить долгоживущие данные и трудно обновляемое оборудование",
+              "Проверить совместимость и переходить поэтапно"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "12 月 2 日，Amazon、Anthropic、Apple、Cloudflare、Google、Microsoft、OpenAI 和 Oracle 發布聯合聲明，支持組織儘快轉向 NIST 後量子密碼標準中的演算法。同日美國機構公布相關風險判斷與國家安全系統遷移建議。這是政府與主要技術平台圍繞遷移加速的協調訊號，不是新的密碼演算法發布，也不表示各家公司已完成全部系統升級。",
+          "sections": [
+            {
+              "heading": "為何遷移問題再次被推到前台",
+              "paragraphs": [
+                "美國國家網路總監辦公室、NSA 與 CISA 的聯合聲明稱，美國前沿 AI 公司近期揭露了影響部分現用密碼系統安全的發現，但其目前評估是，這些進展並未構成即時且廣泛的威脅。公開聲明沒有揭露具體攻擊方法、受影響演算法清單或可重現實驗，因此無法據此認定 RSA、橢圓曲線密碼或所有網路連線已被攻破。八家公司也沒有公布統一完成日期或底層發現的細節。"
+              ]
+            },
+            {
+              "heading": "後量子密碼改變的是什麼",
+              "paragraphs": [
+                "密碼系統既保護通訊內容，也用數位簽章確認軟體或訊息的來源。後量子密碼使用旨在抵抗量子運算攻擊的數學方法，並不表示使用者必須擁有量子電腦才能使用。NIST 已於 2024 年 8 月發布首批三項正式標準，涵蓋加密和數位簽章相關用途；此次聯合聲明支持採用既有標準，不應把標準最初發布日改為今天。",
+                "NSA 還指出，攻擊者可能先蒐集密文，等未來具備能力後再解密，因此保護期很長的資訊不能只按今天是否可破解來判斷。另一難點是韌體簽章和硬體信任根：它們決定裝置如何驗證可信軟體，相關演算法在採購後可能很難更換。遷移因而牽涉憑證、軟體、韌體、裝置壽命及供應商支援，而不是簡單替換一個應用程式設定。"
+              ]
+            },
+            {
+              "heading": "迫切性不等於所有系統同日切換",
+              "paragraphs": [
+                "NSA 的直接建議面向美國國家安全系統的所有者、營運者和供應商，要求加速落實 CNSA 2.0、識別易受量子攻擊的相依性並制定現代化計畫。其新聞稿列出密碼相依性清點、採購要求、已部署裝置過渡和密碼敏捷性等事項；密碼敏捷性指系統保留更新演算法所需的能力與資源。這些特定範圍的要求不能直接寫成全球所有網站立即適用同一期限。",
+                "PKI Consortium 的專業複核同樣強調，聲明並未新增演算法或完成日期。本站的判斷是，本輪可確認的增量在於多家雲端、終端、網路與 AI 企業共同支持加速遷移，以及美國機構解釋了新的迫切性。它不能證明某一產品已經安全，也不能證明某項未公開攻擊已在現實中大規模成功；具體受影響範圍和遷移完成情況仍需後續公開證據。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪：遷移工作的相依順序，不是攻擊展示、官方路線圖或安全測試結果。",
+            "steps": [
+              "清點通訊、簽章和裝置中的密碼相依性",
+              "評估長期資料與難升級裝置的風險",
+              "驗證相容性並安排分階段遷移"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

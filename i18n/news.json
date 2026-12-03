@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-03",
+  "updated_at": "2026-12-04",
   "items": [
+    {
+      "id": "eight-companies-pqc-migration-call",
+      "category": "security",
+      "published_at": "2026-12-02",
+      "collected_at": "2026-12-04",
+      "source": "Anthropic / OpenAI / CISA / NSA / PKI Consortium",
+      "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+    },
     {
       "id": "dots-plus-global-privacy-controls",
       "category": "ai",
