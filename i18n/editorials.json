@@ -44110,6 +44110,209 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "minimax-m4-api-weights-pending",
+      "written_at": "2026-12-05",
+      "sources": [
+        {
+          "label": "MiniMax M4 announcement",
+          "url": "https://www.minimax.io/blog/m4"
+        },
+        {
+          "label": "MiniMax model release notes",
+          "url": "https://platform.minimax.io/docs/release-notes/models"
+        },
+        {
+          "label": "MiniMax API support and reasoning controls",
+          "url": "https://platform.minimax.io/docs/api-reference/text-anthropic-api"
+        },
+        {
+          "label": "MiniMax official release status",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4"
+        },
+        {
+          "label": "MiniMax M4 technical report",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf"
+        },
+        {
+          "label": "Bloomberg via The Star: model launch",
+          "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/minimax-unveils-new-ai-model-built-to-run-on-chinese-chips"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "MiniMax 于 12 月 3 日发布 M4，官方 API 文档已把它列为可调用模型，公告也列出 MiniMax Code 等托管入口。与这些服务不同，下载权重自行部署仍是后续计划：官方仓库写明权重将稍后发布，公告希望在内部及第三方安全评估后数周内完成。不能因为材料使用“开放权重”定位，就把当前状态写成已可下载或已完成开源交付。",
+          "sections": [
+            {
+              "heading": "规模与交付方式要分别理解",
+              "paragraphs": [
+                "官方称 M4 是原生多模态混合专家模型，总参数为 2.74 万亿，每处理一个 token 激活约 660 亿参数，上下文窗口为 100 万 token。混合专家的含义是把不同输入路由到部分专家网络，并非每次都让所有参数参与计算；上下文容量表示可处理的输入范围，也不能直接保证超长材料中的每项细节都被准确使用。模型规格来自厂商，本站没有独立测量。",
+                "API 文档支持图像、视频、工具调用及推理内容，并列出从 low 到 max 的五档推理深度。M4 默认 max，不能关闭推理。更高档位会产生更多推理 token 和延迟，不能把最高档评测成绩等同于任意配置下的日常响应表现。"
+              ]
+            },
+            {
+              "heading": "把注意力计算与缓存存储一起设计",
+              "paragraphs": [
+                "技术报告第 2.1 节描述 MSA2：轻量索引分支先从历史上下文挑选相关数据块，主分支再对选中部分计算注意力，减少每一步扫描全部历史的负担。第 3.3.2 节的 MFlashKV 则将完整历史缓存放在 SSD，把常用数据块和索引留在高带宽显存，并利用提前选块与前层计算重叠读取。报告也说明，读取迟到时注意力仍要等待，不能把设计目标理解为任意存储和负载下都没有开销。",
+                "训练方面，报告采用先扩展再合并的策略：并行训练 28 个领域强化学习专家，再通过多教师在线策略蒸馏整合进单一模型。这里的蒸馏是让最终模型学习多位教师提供的能力，不是部署时让用户同时运行 28 个独立服务。本站的解释是，这次发布值得关注的部分在于模型、显存与存储协同设计，而不只是参数数量增加。"
+              ]
+            },
+            {
+              "heading": "榜单与演示仍有明确边界",
+              "paragraphs": [
+                "报告第 6.5 节说明，主评测表的 M4 使用 Max 推理档位；结果混合内部测试、第三方评测和公开榜单或厂商报告，不同基准的执行框架、计分和汇总方式也不相同。第 7 节承认专业数据覆盖、软件开发能力、推理预算匹配和任务可靠性仍需改进，生成产物与模型对产物的描述也需要更一致。高分尚未稳定转化为高效的真实电脑操作，部分日常任务可能比人工更慢。",
+                "Bloomberg 经 The Star 刊发的独立报道确认此次模型发布与国产加速器适配的产业背景，同时明确无法独立验证厂商的能力主张；它不是性能复现实验。公告还称公开通用版弱化了部分网络安全能力，专用 Cyber 版另行面向合规机构，这不等于后者已经普遍开放。尚待权重、许可及更多可比测试，不能依据演示或自报榜单认定模型在所有任务、硬件上都优于竞争产品。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘：索引选块与缓存读取的简化关系，不是论文原图、性能曲线或实测结果。",
+            "steps": [
+              "索引分支从历史中选择相关数据块",
+              "提前读取 SSD 缓存并保留常用块",
+              "主注意力分支使用已就绪的数据"
+            ]
+          }
+        },
+        "en": {
+          "lead": "MiniMax released M4 on December 3. Its API documentation lists the model as supported, while the announcement also names hosted access through MiniMax Code and other services. Downloading weights for self-hosting remains a different, future step: the official repository says they will be released soon, and the announcement hopes to do so within weeks after internal and third-party safety evaluations. The materials’ open-weight positioning does not establish that downloadable weights have already been delivered.",
+          "sections": [
+            {
+              "heading": "Model size and delivery are different questions",
+              "paragraphs": [
+                "MiniMax describes M4 as a natively multimodal mixture-of-experts model with 2.74 trillion total parameters, about 66 billion active per token and a one-million-token context window. Mixture-of-experts routing sends inputs through selected expert networks rather than activating every parameter each time. Context capacity describes how much material can be handled; it does not guarantee accurate use of every detail in a very long input. These are vendor specifications, without independent measurement by this site.",
+                "The API documents image and video inputs, tool use and reasoning content, with five effort levels from low to max. M4 defaults to max and reasoning cannot be disabled. Higher levels produce more reasoning tokens and latency, so top-effort benchmark results should not be treated as everyday behavior under any configuration."
+              ]
+            },
+            {
+              "heading": "Designing attention and cache storage together",
+              "paragraphs": [
+                "Section 2.1 of the technical report describes MSA2: a lightweight index branch selects relevant historical blocks, and the main branch computes attention over that selection instead of repeatedly scanning all history. MFlashKV, in Section 3.3.2, stores full cache histories on SSDs while keeping hot blocks and indexes in high-bandwidth memory. Early block selection overlaps reads with earlier-layer computation. The report also says attention waits when reads arrive late; the design is not a guarantee of zero overhead for every storage system and workload.",
+                "For training, the report describes a scale-out-then-scale-in strategy: train 28 domain-specialized reinforcement-learning experts in parallel, then consolidate their capabilities into one model using multi-teacher on-policy distillation. Distillation lets the final model learn from multiple teachers; it does not mean users must operate 28 separate services. Our interpretation is that the important engineering development is coordination between model computation, accelerator memory and storage, beyond simply increasing parameter count."
+              ]
+            },
+            {
+              "heading": "Rankings and demonstrations retain limits",
+              "paragraphs": [
+                "Section 6.5 says the main evaluation table reports M4 at Max effort. Results combine internal tests, third-party evaluations and public leaderboard or vendor reports, with different harnesses, scoring and aggregation procedures across benchmarks. Section 7 identifies gaps in specialist data, software-development capability, effort allocation and task reliability, including consistency between generated artifacts and claims about them. Strong benchmark scores do not yet reliably translate into efficient real-world computer use; some routine tasks can be slower than manual operation.",
+                "Bloomberg’s report carried by The Star independently confirms the launch and the industrial context of adaptation to Chinese accelerators, while explicitly saying it could not verify the capability claims. That reporting is not a performance replication. MiniMax also says it attenuated some cybersecurity capabilities in the public general-purpose model and plans a separate Cyber edition for eligible institutions; this does not establish general availability of that edition. Weights, licensing and more comparable tests remain important evidence, and demonstrations or vendor rankings do not prove superiority on every task or hardware platform."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site: simplified block selection and cache reads, not an original paper figure, performance curve or measured result.",
+            "steps": [
+              "Select relevant history blocks with the index branch",
+              "Fetch SSD cache early and retain hot blocks",
+              "Run main attention on data that is ready"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "MiniMax は12月3日に M4 を発表した。公式 API 文書には対応モデルとして掲載され、MiniMax Code などのホスト型サービスも案内されている。一方、自己運用のために重みをダウンロードする段階は今後の予定だ。公式リポジトリは後日公開すると記し、発表は内部・第三者の安全評価後、数週間以内を希望するとしている。「オープンウェイト」という位置付けだけで配布済みとはいえない。",
+          "sections": [
+            {
+              "heading": "モデル規模と提供方法を分ける",
+              "paragraphs": [
+                "公式によると、M4 はネイティブなマルチモーダル混合専門家モデルで、総パラメーター2.74兆、各トークンで有効になるのは約660億、文脈窓は100万トークンである。混合専門家方式は入力を選ばれた専門家ネットワークへ振り分け、毎回全パラメーターを動かすわけではない。文脈容量も超長文の細部をすべて正確に使える保証ではない。仕様は企業の公表値で、当サイトの独立測定ではない。",
+                "API 文書には画像・動画入力、ツール利用、推論内容と、low から max まで5段階の推論深度がある。M4 の標準は max で、推論を無効にできない。高い設定では推論トークンと遅延が増えるため、最大設定の成績をあらゆる構成の日常動作に置き換えてはならない。"
+              ]
+            },
+            {
+              "heading": "注意計算とキャッシュを一緒に設計する",
+              "paragraphs": [
+                "技術報告2.1節の MSA2 は、軽量な索引分岐で履歴の関連ブロックを選び、主分岐で選択部分への注意計算を行う。毎段階で履歴全体を走査する負担を抑える仕組みだ。3.3.2節の MFlashKV は履歴キャッシュを SSD に置き、よく使うブロックと索引を高帯域メモリーに保持する。早期選択で読み込みを前段の計算と重ねるが、遅れた読み込みには注意計算が待機する。どのストレージや負荷でも追加負担がないという保証ではない。",
+                "学習は28分野の強化学習専門家を並列に育て、多教師オンポリシー蒸留で一つのモデルへ統合する方式だ。蒸留は最終モデルが複数の教師から能力を学ぶことで、利用者が28のサービスを同時運用する意味ではない。当サイトの見方では、注目点はパラメーター増加だけでなく、モデル、メモリー、ストレージの協調設計にある。"
+              ]
+            },
+            {
+              "heading": "ランキングや実演の限界",
+              "paragraphs": [
+                "報告6.5節では主評価表の M4 は Max 設定と明記され、内部試験、第三者評価、公開ランキングや企業報告が混在する。基準ごとに実行環境、採点、集計も異なる。7節は専門データ、開発能力、推論資源の配分、実行の信頼性に不足を認め、生成物とその説明の整合性も改善課題とする。高得点が実際の効率的なコンピューター操作に安定してつながるわけではなく、日常作業が人手より遅い場合もある。",
+                "The Star 掲載の Bloomberg 記事は発表と中国製アクセラレーターへの適応という産業背景を確認する一方、能力の主張は独立検証できなかったと明記する。性能再現実験ではない。MiniMax は公開汎用版の一部サイバー能力を弱め、適格機関向け Cyber 版を別途予定するとしているが、一般提供済みとはいえない。重み、利用許諾、比較条件をそろえた試験を待つ必要があり、実演や自己報告の順位だけで全作業・全ハードウェアでの優位を断定できない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトによる説明用の描き直し：ブロック選択とキャッシュ読み込みの簡略図。論文原図や性能測定ではない。",
+            "steps": [
+              "索引分岐で関連する履歴を選ぶ",
+              "SSD を先読みして頻用ブロックを保持",
+              "準備できたデータで主注意計算を行う"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "MiniMax представила M4 3 декабря. Официальная документация API перечисляет его среди поддерживаемых моделей, а объявление называет и сервисы, включая MiniMax Code. Загрузка весов для самостоятельного размещения остаётся будущим этапом: репозиторий обещает выпустить их позже, а компания надеется сделать это через несколько недель после внутренних и сторонних проверок безопасности. Позиционирование как модели с открытыми весами не означает, что они уже доступны.",
+          "sections": [
+            {
+              "heading": "Размер модели и способ поставки — разные вопросы",
+              "paragraphs": [
+                "По данным MiniMax, M4 — нативно мультимодальная модель со смесью экспертов: 2,74 трлн параметров всего, около 66 млрд активных на токен и окно контекста в миллион токенов. Маршрутизация выбирает часть экспертных сетей вместо активации всех параметров каждый раз. Ёмкость контекста также не гарантирует точного использования каждой детали длинного материала. Это спецификации поставщика, без независимых измерений сайта.",
+                "API описывает изображения, видео, инструменты и содержимое рассуждений, а также пять уровней усилия от low до max. У M4 по умолчанию установлен max, отключение рассуждений не поддерживается. Более высокий уровень увеличивает число токенов рассуждения и задержку, поэтому результаты максимального режима нельзя считать обычным поведением при любых настройках."
+              ]
+            },
+            {
+              "heading": "Совместное проектирование внимания и хранения кэша",
+              "paragraphs": [
+                "В разделе 2.1 отчёта MSA2 использует лёгкую индексную ветвь для выбора релевантных блоков истории, а основная ветвь вычисляет внимание по выбранным данным. Это снижает необходимость постоянно просматривать всю историю. MFlashKV в разделе 3.3.2 хранит полные истории кэша на SSD, оставляя часто используемые блоки и индексы в высокоскоростной памяти. Ранний выбор совмещает чтение с вычислениями предыдущих слоёв. При запоздалом чтении внимание всё равно ждёт: нулевые накладные расходы для любого хранилища и нагрузки не гарантируются.",
+                "Для обучения описана стратегия расширения с последующим объединением: 28 специализированных по областям RL-экспертов обучаются параллельно, затем их способности сводятся в одну модель через многопреподавательскую on-policy-дистилляцию. Это обучение итоговой модели у нескольких учителей, а не требование запускать 28 сервисов. По нашей оценке, инженерная новизна заключается в согласовании модели, памяти ускорителя и хранения, а не только в количестве параметров."
+              ]
+            },
+            {
+              "heading": "Ограничения рейтингов и демонстраций",
+              "paragraphs": [
+                "Раздел 6.5 указывает Max для M4 в основной таблице оценок. Результаты объединяют внутренние тесты, сторонние оценки и публичные рейтинги либо отчёты поставщиков; среды выполнения, подсчёт и агрегация различаются. В разделе 7 отмечены пробелы в специальных данных, разработке ПО, выборе бюджета рассуждения и надёжности, включая согласованность результата с его описанием моделью. Высокие баллы пока не обеспечивают стабильно эффективное управление реальным компьютером; обычные задачи иногда выполняются медленнее, чем человеком.",
+                "Материал Bloomberg в The Star подтверждает выпуск и промышленный контекст адаптации к китайским ускорителям, но прямо говорит об отсутствии независимой проверки заявленных возможностей. Это не воспроизведение измерений. MiniMax также сообщает об ослаблении части кибервозможностей публичной универсальной версии и планирует отдельную Cyber-версию для подходящих организаций; её общедоступность из этого не следует. Нужны фактические веса, условия лицензирования и более сопоставимые тесты: демонстрации и рейтинги поставщика не доказывают превосходства во всех задачах и на любом оборудовании."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта: упрощённая связь выбора блоков и чтения кэша; не рисунок из статьи, график скорости или результат измерений.",
+            "steps": [
+              "Выбрать релевантные блоки индексной ветвью",
+              "Заранее прочитать SSD и сохранить горячие блоки",
+              "Выполнить внимание по готовым данным"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "MiniMax 於 12 月 3 日發布 M4，官方 API 文件已把它列為可呼叫模型，公告也列出 MiniMax Code 等代管入口。與這些服務不同，下載權重自行部署仍是後續計畫：官方儲存庫寫明權重將稍後發布，公告希望在內部及第三方安全評估後數週內完成。不能因為資料使用「開放權重」定位，就把目前狀態寫成已可下載或已完成開源交付。",
+          "sections": [
+            {
+              "heading": "規模與交付方式要分別理解",
+              "paragraphs": [
+                "官方稱 M4 是原生多模態混合專家模型，總參數為 2.74 兆，每處理一個 token 啟用約 660 億參數，上下文視窗為 100 萬 token。混合專家的含義是把不同輸入路由到部分專家網路，並非每次都讓所有參數參與運算；上下文容量表示可處理的輸入範圍，也不能直接保證超長資料中的每項細節都被準確使用。模型規格來自廠商，本站沒有獨立測量。",
+                "API 文件支援圖像、影片、工具呼叫及推理內容，並列出從 low 到 max 的五檔推理深度。M4 預設 max，不能關閉推理。更高檔位會產生更多推理 token 和延遲，不能把最高檔評測成績等同於任意設定下的日常回應表現。"
+              ]
+            },
+            {
+              "heading": "把注意力運算與快取儲存一起設計",
+              "paragraphs": [
+                "技術報告第 2.1 節描述 MSA2：輕量索引分支先從歷史上下文挑選相關資料區塊，主分支再對選中部分計算注意力，減少每一步掃描全部歷史的負擔。第 3.3.2 節的 MFlashKV 則將完整歷史快取放在 SSD，把常用資料區塊和索引留在高頻寬顯示記憶體，並利用提前選塊與前層運算重疊讀取。報告也說明，讀取遲到時注意力仍要等待，不能把設計目標理解為任意儲存和負載下都沒有額外負擔。",
+                "訓練方面，報告採用先擴展再合併的策略：並行訓練 28 個領域強化學習專家，再透過多教師線上策略蒸餾整合進單一模型。這裡的蒸餾是讓最終模型學習多位教師提供的能力，不是部署時讓使用者同時執行 28 個獨立服務。本站的解釋是，這次發布值得關注的部分在於模型、顯示記憶體與儲存協同設計，而不只是參數數量增加。"
+              ]
+            },
+            {
+              "heading": "榜單與展示仍有明確邊界",
+              "paragraphs": [
+                "報告第 6.5 節說明，主評測表的 M4 使用 Max 推理檔位；結果混合內部測試、第三方評測和公開榜單或廠商報告，不同基準的執行框架、計分和彙總方式也不相同。第 7 節承認專業資料涵蓋、軟體開發能力、推理預算匹配和任務可靠性仍需改進，生成產物與模型對產物的描述也需要更一致。高分尚未穩定轉化為高效的真實電腦操作，部分日常任務可能比人工更慢。",
+                "Bloomberg 經 The Star 刊發的獨立報導確認此次模型發布與中國製加速器適配的產業背景，同時明確無法獨立驗證廠商的能力主張；它不是效能重現實驗。公告還稱公開通用版弱化了部分網路安全能力，專用 Cyber 版另行面向合規機構，這不等於後者已經普遍開放。尚待權重、授權及更多可比測試，不能依據展示或自報榜單認定模型在所有任務、硬體上都優於競爭產品。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪：索引選塊與快取讀取的簡化關係，不是論文原圖、效能曲線或實測結果。",
+            "steps": [
+              "索引分支從歷史中選擇相關資料區塊",
+              "提前讀取 SSD 快取並保留常用區塊",
+              "主注意力分支使用已就緒的資料"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

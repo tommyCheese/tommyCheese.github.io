@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-04",
+  "updated_at": "2026-12-05",
   "items": [
+    {
+      "id": "minimax-m4-api-weights-pending",
+      "category": "ai",
+      "published_at": "2026-12-03",
+      "collected_at": "2026-12-05",
+      "source": "MiniMax / Bloomberg via The Star",
+      "url": "https://www.minimax.io/blog/m4"
+    },
     {
       "id": "eight-companies-pqc-migration-call",
       "category": "security",
