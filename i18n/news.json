@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-05",
+  "updated_at": "2026-12-06",
   "items": [
+    {
+      "id": "openai-anthropic-pqc-migration-2027",
+      "category": "security",
+      "published_at": "2026-12-05",
+      "collected_at": "2026-12-06",
+      "source": "Anthropic / OpenAI / NSA / Unite.AI",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+    },
+    {
+      "id": "qwen4-35b-a3b-open-weights",
+      "category": "ai",
+      "published_at": "2026-12-04",
+      "collected_at": "2026-12-06",
+      "source": "Qwen / Hugging Face / vLLM",
+      "url": "https://github.com/QwenLM/Qwen4"
+    },
     {
       "id": "minimax-m4-api-weights-pending",
       "category": "ai",

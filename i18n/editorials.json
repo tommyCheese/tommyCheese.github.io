@@ -44313,6 +44313,380 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "openai-anthropic-pqc-migration-2027",
+      "written_at": "2026-12-06",
+      "sources": [
+        {
+          "label": "Anthropic joint statement",
+          "url": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "label": "OpenAI joint statement",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"
+        },
+        {
+          "label": "December 2 industry statement",
+          "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+        },
+        {
+          "label": "NSA migration guidance",
+          "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/"
+        },
+        {
+          "label": "Unite.AI reporting",
+          "url": "https://www.unite.ai/anthropic-and-openai-move-up-post-quantum-migration-after-ai-discoveries/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Anthropic 与 OpenAI 于 12 月 5 日发表同一份声明，确认两家团队分别在测试未发布模型时发现了一些现用密码机制的弱点。两家公司同时更新了各自的后量子密码迁移计划，把原本数年后的目标提前到 2027 年上半年，并为关键系统安排更早的完成时间。",
+          "sections": [
+            {
+              "heading": "两份声明之间新增了什么",
+              "paragraphs": [
+                "12 月 2 日，八家科技公司共同支持美国政府加快迁移的呼吁，当时没有给出各自的完成时间。12 月 5 日的声明由其中两家公司发布，补充了发现来自各自的模型测试、已向美国政府通报，以及各自内部系统的新时间表。美国国家安全局在 12 月 2 日的公告中已经提到企业披露的发现，并向美国国家安全系统的所有者、运营者和供应商提出加速迁移建议。"
+              ]
+            },
+            {
+              "heading": "哪些发现可公开评估",
+              "paragraphs": [
+                "两家公司将弱点归因于原有的数学机制，并称这些发现不影响 NIST 的后量子标准，也没有给公众带来即时威胁。它们还明确将发现与 Anthropic 近期公开的格密码论文区分开。声明没有点名受影响的算法，也没有公开方法或确切发现时间。Unite.AI 的报道核对了公开声明与政府公告的衔接，但公开材料不足以让外部研究者复现结果或估计影响范围。"
+              ]
+            },
+            {
+              "heading": "迁移时间表对使用方意味着什么",
+              "paragraphs": [
+                "后量子密码通过采用不同数学机制，降低某些公钥密码在未来计算能力提升时面临的风险。实际迁移涉及通信所用的密钥建立机制，以及软件、证书或设备所依赖的签名验证。NSA 的公告特别提到固件签名和硬件信任根，因为采购完成后，这些部件可能难以升级。",
+                "2027 年上半年的目标适用于两家公司自己的系统。声明未列出每项客户服务的切换日期，也未公布迁移进度。两家公司表示已限制发现的访问范围，并在加强模型防护。对依赖它们服务的机构而言，具体接口、协议和兼容性变化仍需等各服务的更新说明。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘：从发现通报到公开迁移目标的时间线。",
+            "steps": [
+              "团队分别发现弱点并通报",
+              "12 月 2 日政府发布建议",
+              "12 月 5 日两家公司公布新的迁移目标"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Anthropic and OpenAI published a joint statement on December 5 confirming that their teams separately uncovered weaknesses in some cryptography in use while testing unreleased models. The two companies moved their own post-quantum migration target from several years out to the first half of 2027, with critical systems due to finish earlier.",
+          "sections": [
+            {
+              "heading": "What changed between the two statements",
+              "paragraphs": [
+                "On December 2, eight technology companies backed a US government call for faster migration without giving individual completion dates. The December 5 statement from two of those companies added the separate testing origin, their disclosure to the US government and their own revised schedules. The NSA had already referred to industry disclosures on December 2 and urged owners, operators and vendors of US National Security Systems to accelerate migration."
+              ]
+            },
+            {
+              "heading": "What can be assessed publicly",
+              "paragraphs": [
+                "The companies attribute the weaknesses to the existing mathematics. They say the findings do not affect NIST’s post-quantum standards and pose no immediate threat to the public. They distinguish the findings from Anthropic’s recent public lattice cryptography papers. The statement names no affected algorithm and withholds methods and exact discovery dates. Unite.AI checked how the statements fit together, while the public evidence leaves outside researchers unable to reproduce the results or estimate the affected scope."
+              ]
+            },
+            {
+              "heading": "What the schedule means for users",
+              "paragraphs": [
+                "Post-quantum cryptography uses different mathematical mechanisms to reduce the risk to some public-key cryptography as computing capabilities advance. Migration can involve key establishment for communications and signature verification used by software, certificates or devices. The NSA singles out firmware signatures and hardware roots of trust because they can be hard to update after purchase.",
+                "The first-half 2027 target covers the companies’ own systems. They provided neither service-by-service switchover dates nor a progress report. They say access to the findings has been restricted and model safeguards are being strengthened. Organizations using their services still need individual service notices to identify interface, protocol or compatibility changes."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing the timeline from disclosure to the revised target.",
+            "steps": [
+              "Teams separately discover and disclose weaknesses",
+              "US agencies issue guidance on December 2",
+              "The two companies announce revised targets on December 5"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Anthropic と OpenAI は12月5日の共同声明で、未公開モデルを試験する中で、両社のチームが現行暗号の一部に弱点を別々に見つけたと明らかにした。自社システムの耐量子暗号への移行は数年先の予定から2027年上期へ前倒しし、重要システムはさらに早い完了を目指す。",
+          "sections": [
+            {
+              "heading": "二つの声明で何が加わったか",
+              "paragraphs": [
+                "12月2日には技術企業8社が米政府の移行加速を支持したが、各社の完了時期は示していなかった。5日の声明はそのうち2社によるもので、別々のモデル試験が発見のきっかけだったこと、米政府への報告、自社の新たな日程を加えた。米国家安全保障局は2日の発表で企業からの報告に言及し、米国の国家安全保障システムの所有者、運用者、供給者に移行を急ぐよう求めていた。"
+              ]
+            },
+            {
+              "heading": "公開資料から確認できる範囲",
+              "paragraphs": [
+                "両社は既存の数学的仕組みに弱点があったとし、NIST の耐量子暗号標準には影響せず、公衆への差し迫った脅威もないと述べた。Anthropic が最近公表した格子暗号の論文とは別の発見だとも説明している。影響を受けるアルゴリズム名、手法、正確な発見日は明かしていない。Unite.AI は声明と政府発表の関係を報じたが、外部の研究者が結果を再現し、影響範囲を見積もる資料は公開されていない。"
+              ]
+            },
+            {
+              "heading": "移行時期が利用者に意味すること",
+              "paragraphs": [
+                "耐量子暗号は別の数学的仕組みを採用し、計算能力の進歩で一部の公開鍵暗号が受けるリスクを抑える。移行には通信の鍵確立や、ソフトウェア、証明書、機器が使う署名検証が関わる。NSA は調達後に更新しにくいファームウェア署名やハードウェアの信頼の起点を挙げている。",
+                "2027年上期は両社の自社システムに対する目標だ。サービス別の切替日や進捗は示していない。両社は発見へのアクセスを制限し、モデルの保護を強化しているという。利用組織がインターフェース、プロトコル、互換性の変更を把握するには、各サービスの案内が必要になる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトによる説明用の再構成。発見の報告から新たな移行目標までの流れ。",
+            "steps": [
+              "両社が別々に発見して報告",
+              "12月2日に米政府機関が助言を公表",
+              "12月5日に両社が新目標を公表"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Anthropic и OpenAI в совместном заявлении от 5 декабря сообщили, что их команды по отдельности обнаружили слабости в части применяемой криптографии при испытании ещё не выпущенных моделей. Компании перенесли целевой срок миграции собственных систем с горизонта в несколько лет на первую половину 2027 года. Критические системы планируется перевести раньше.",
+          "sections": [
+            {
+              "heading": "Что добавилось между двумя заявлениями",
+              "paragraphs": [
+                "2 декабря восемь технологических компаний поддержали призыв правительства США ускорить переход без индивидуальных дат завершения. 5 декабря две из них рассказали о раздельных испытаниях, уведомлении правительства и новых сроках для своих систем. Агентство национальной безопасности США уже упоминало сообщения компаний 2 декабря и призвало владельцев, операторов и поставщиков систем национальной безопасности ускорить миграцию."
+              ]
+            },
+            {
+              "heading": "Что можно оценить по открытым данным",
+              "paragraphs": [
+                "Компании связывают слабости с существующей математикой. По их оценке, находки не затрагивают постквантовые стандарты NIST и не представляют непосредственной угрозы для общественности. Они отделяют эти находки от недавних открытых работ Anthropic по криптографии на решётках. Алгоритмы, методы и точные даты обнаружения не названы. Unite.AI сопоставило заявления с сообщением правительства, а открытых данных для воспроизведения результатов и оценки охвата у сторонних исследователей пока нет."
+              ]
+            },
+            {
+              "heading": "Что сроки означают для пользователей",
+              "paragraphs": [
+                "Постквантовая криптография использует другие математические механизмы, уменьшая риск для части криптографии с открытым ключом по мере развития вычислений. Переход касается установления ключей связи и проверки подписей программ, сертификатов и устройств. NSA отдельно обращает внимание на подписи прошивок и аппаратные корни доверия, которые бывает трудно обновить после покупки.",
+                "Цель на первую половину 2027 года касается собственных систем компаний. Даты переключения отдельных сервисов и отчёт о ходе перехода не опубликованы. Компании заявляют, что ограничили доступ к находкам и усиливают защиту моделей. Пользователям сервисов нужны отдельные уведомления об изменениях интерфейсов, протоколов и совместимости."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта: от сообщения о находках до нового срока перехода.",
+            "steps": [
+              "Команды отдельно обнаруживают слабости и сообщают о них",
+              "Ведомства США публикуют рекомендации 2 декабря",
+              "Две компании объявляют новые сроки 5 декабря"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Anthropic 與 OpenAI 於 12 月 5 日發表同一份聲明，確認兩家團隊分別在測試未發布模型時發現了一些現用密碼機制的弱點。兩家公司同時更新各自的後量子密碼遷移計畫，把原本數年後的目標提前到 2027 年上半年，並為關鍵系統安排更早的完成時間。",
+          "sections": [
+            {
+              "heading": "兩份聲明之間新增了什麼",
+              "paragraphs": [
+                "12 月 2 日，八家科技公司共同支持美國政府加快遷移的呼籲，當時沒有給出各自的完成時間。12 月 5 日的聲明由其中兩家公司發布，補充了發現源於各自的模型測試、已向美國政府通報，以及自家系統的新時程。美國國家安全局在 12 月 2 日的公告中已提到企業揭露的發現，並向美國國家安全系統的所有者、營運者與供應商提出加速遷移建議。"
+              ]
+            },
+            {
+              "heading": "哪些發現可公開評估",
+              "paragraphs": [
+                "兩家公司將弱點歸因於原有的數學機制，並稱這些發現不影響 NIST 的後量子標準，也沒有給公眾帶來即時威脅。雙方也將發現與 Anthropic 近期公開的格密碼論文明確區分。聲明沒有點名受影響的演算法，也沒有公開方法或確切發現時間。Unite.AI 的報導核對了公開聲明與政府公告的銜接，但公開資料不足以讓外部研究人員重現結果或估計影響範圍。"
+              ]
+            },
+            {
+              "heading": "遷移時程對使用方意味著什麼",
+              "paragraphs": [
+                "後量子密碼使用不同的數學機制，以降低運算能力提升時某些公開金鑰密碼面臨的風險。實際遷移涉及通訊的金鑰建立，以及軟體、憑證或裝置所依賴的簽章驗證。NSA 的公告特別提到韌體簽章和硬體信任根，因為採購完成後，這些部件可能難以升級。",
+                "2027 年上半年的目標適用於兩家公司自己的系統。聲明未列出每項客戶服務的切換日期，也未公布遷移進度。兩家公司表示已限制發現的存取範圍，並正在加強模型防護。對依賴這些服務的機構而言，具體介面、協定和相容性變化仍需等各服務的更新說明。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現從發現通報到公開遷移目標的時間線。",
+            "steps": [
+              "團隊分別發現弱點並通報",
+              "12 月 2 日政府發布建議",
+              "12 月 5 日兩家公司公布新的遷移目標"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "qwen4-35b-a3b-open-weights",
+      "written_at": "2026-12-06",
+      "sources": [
+        {
+          "label": "Qwen official release log",
+          "url": "https://github.com/QwenLM/Qwen4"
+        },
+        {
+          "label": "Qwen model card",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B"
+        },
+        {
+          "label": "Model files and license",
+          "url": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/main"
+        },
+        {
+          "label": "vLLM technical notes and measurements",
+          "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "阿里 Qwen 团队于 12 月 4 日在 Hugging Face 和 ModelScope 发布 Qwen4-35B-A3B。这次交付包含训练后的权重与配置文件，Hugging Face 文件页列出了分片和 Apache 2.0 许可证。此前本站报道的 Qwen4-Max 是同系列的旗舰 API，此次新增的是一个可自行部署的模型版本。模型卡同时列有托管服务，服务内置工具与自托管功能取决于各自的运行环境。",
+          "sections": [
+            {
+              "heading": "模型名称没有列出所有权重",
+              "paragraphs": [
+                "官方模型卡列出主体 350 亿参数，每个 token 激活约 30 亿参数，另外还有 200 亿参数的词组嵌入表和 20 亿参数的多 token 预测模块。混合专家结构只在每一步调用部分网络。词组嵌入表补充常见相邻词元组合的信息，多 token 预测则供支持的运行时提出候选词元，再交给主模型验证。部署时仍要为足够的权重存储和运行缓存留出空间。"
+              ]
+            },
+            {
+              "heading": "百万 token 如何进入运行时",
+              "paragraphs": [
+                "模型把线性注意力和稀疏注意力交替使用。vLLM 的技术说明描述了 40 层的配置，其中 30 层维护固定大小的状态，另外 10 层按需查看历史片段并保留键值缓存。缓存保存模型处理过的中间信息，便于下一步生成时复用。vLLM 还描述了把词组表放在主机内存的配置，把部分容量需求从显存移到了系统内存。"
+              ]
+            },
+            {
+              "heading": "部署数字的适用条件",
+              "paragraphs": [
+                "vLLM 团队报告，在支持其 NVFP4 缓存的配置中，100 万 token 上下文的键值缓存约为 8 GiB。这项数字只计算键值缓存，整机预算还包括权重、运行状态和其他开销。团队也在单张 NVIDIA B300、FP8 权重、单请求与指定 SPEED-Bench 提示条件下测得每秒 514 个生成 token。该结果反映这一运行组合；更换硬件、量化方式或并发数会改变资源需求和速度。",
+                "可下载权重让团队可以在自己的环境验证图文任务。选型时应同时核对文件大小、运行时对稀疏注意力和量化的支持，以及实际长文或图像任务的质量。上下文容量与处理速度分别反映输入规模和运算表现，任务正确率需要结合具体工作负载检验。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示权重、历史状态与生成之间的关系。",
+            "steps": [
+              "载入模型与词组表",
+              "线性层更新固定大小的状态",
+              "稀疏层选取历史片段并复用缓存"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Alibaba’s Qwen team released Qwen4-35B-A3B on Hugging Face and ModelScope on December 4. The delivery includes post-trained weights and configuration files. The Hugging Face file list shows the shards and the Apache 2.0 license. Our earlier Qwen4-Max coverage concerned the family’s flagship API. This release adds a model that teams can deploy themselves. The model card also lists a hosted service, whose built-in tools depend on the serving environment.",
+          "sections": [
+            {
+              "heading": "The model name does not enumerate all weights",
+              "paragraphs": [
+                "The official model card lists 35 billion main parameters with about 3 billion active per token, plus a 20-billion-parameter n-gram embedding table and a 2-billion-parameter multi-token prediction module. The mixture of experts uses selected parts of the network on each step. The embedding table adds information about common neighboring token combinations. Supported runtimes can use the prediction module to propose tokens for the main model to verify. Deployment still needs space for weights and runtime caches."
+              ]
+            },
+            {
+              "heading": "How a million tokens enter the runtime",
+              "paragraphs": [
+                "The model alternates linear and sparse attention. vLLM describes a 40-layer configuration in which 30 layers maintain fixed-size state and the other 10 consult selected parts of history and keep a key-value cache. That cache preserves intermediate information for reuse at the next generation step. vLLM also describes placing the n-gram table in host memory, shifting some capacity demand from accelerator memory to system memory."
+              ]
+            },
+            {
+              "heading": "What the deployment numbers cover",
+              "paragraphs": [
+                "In a configuration supporting vLLM’s NVFP4 cache, the team reports about 8 GiB of key-value cache for a one-million-token context. This is the cache alone. The system budget also includes weights, runtime state and other overhead. The team measured 514 generated tokens per second for one request with FP8 weights on one NVIDIA B300 and specified SPEED-Bench prompts. Hardware, numerical precision and concurrency affect both resource use and speed.",
+                "Downloadable weights let teams evaluate image and text tasks in their own environments. Model selection calls for checking file size, runtime support for sparse attention and quantization, and quality on actual long-document or image workloads. Context capacity and generation speed measure input scale and compute performance. Task correctness requires its own evaluation."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing the relationship between weights, historical state and generation.",
+            "steps": [
+              "Load the model and token-combination table",
+              "Update fixed-size state in the linear layers",
+              "Select history blocks and reuse cache in the sparse layers"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Alibaba の Qwen チームは12月4日、Qwen4-35B-A3B を Hugging Face と ModelScope で公開した。提供物は学習済みの重みと設定ファイルで、Hugging Face の一覧には分割ファイルと Apache 2.0 のライセンスが並ぶ。当サイトが先に報じた Qwen4-Max は同系列の旗艦 API で、今回は利用側が自分で配備できる版が加わった。モデルカードにはホスト型サービスも掲載され、組み込みツールなどは実行環境ごとに異なる。",
+          "sections": [
+            {
+              "heading": "モデル名だけでは重みの全体量は分からない",
+              "paragraphs": [
+                "公式カードは本体350億パラメーターのうち1トークンにつき約30億が有効になり、別に200億の n-gram 埋め込み表と20億の複数トークン予測モジュールがあると説明する。混合専門家方式では各段階でネットワークの一部を選ぶ。埋め込み表は隣接トークンのよくある組み合わせの情報を加える。対応環境では予測モジュールが候補を作り、主モデルが検証する。配備には重みとキャッシュを保持する容量が要る。"
+              ]
+            },
+            {
+              "heading": "100万トークンを扱う構成",
+              "paragraphs": [
+                "線形注意と疎注意を組み合わせる。vLLM の技術解説によると、40層のうち30層は固定サイズの状態を保持し、残る10層は履歴の一部を選んで参照し、キー・バリューキャッシュを保持する。このキャッシュは途中の情報を次の生成で再利用するためのものだ。n-gram 表をホスト側に置く構成では、容量の一部をアクセラレーターのメモリーからシステムメモリーに移せる。"
+              ]
+            },
+            {
+              "heading": "配備時の数字が示す範囲",
+              "paragraphs": [
+                "vLLM チームによると、NVFP4 キャッシュに対応した構成で100万トークン分のキー・バリューキャッシュは約8 GiBだった。これはキャッシュ分で、システム全体には重みや実行時の状態なども必要になる。同チームは NVIDIA B300 1枚、FP8 の重み、単一リクエスト、指定の SPEED-Bench プロンプトで毎秒514生成トークンを測定した。ハードウェア、量子化、同時要求数で速度や資源使用量は変わる。",
+                "公開重みで画像と文章の作業を自組織の環境で評価できる。選定ではファイル容量、疎注意と量子化への対応、実際の長文や画像での品質を確認したい。入力容量と生成速度に加え、作業の正確さを用途ごとに調べる必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトによる説明用の再構成。重み、履歴の状態、生成の関係を示す。",
+            "steps": [
+              "モデルとトークン組み合わせ表を読む",
+              "線形層で固定サイズの状態を更新する",
+              "疎注意層で履歴を選びキャッシュを再利用する"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Команда Alibaba Qwen 4 декабря выпустила Qwen4-35B-A3B на Hugging Face и ModelScope. В поставку входят дообученные веса и конфигурация. В списке файлов Hugging Face видны части весов и лицензия Apache 2.0. Ранее мы писали о флагманском API Qwen4-Max из той же серии. Теперь появился вариант для самостоятельного развёртывания. В карточке указан и облачный сервис, встроенные инструменты которого зависят от среды обслуживания.",
+          "sections": [
+            {
+              "heading": "Название модели не отражает все веса",
+              "paragraphs": [
+                "В официальной карточке указано 35 млрд основных параметров, около 3 млрд активных на токен, а также таблица n-грамм на 20 млрд параметров и модуль предсказания нескольких токенов на 2 млрд. Смесь экспертов задействует выбранные части сети на каждом шаге. Таблица добавляет сведения о частых сочетаниях соседних токенов. В поддерживаемых средах модуль предлагает токены, которые проверяет основная модель. Для развёртывания всё равно требуется место для весов и рабочих кэшей."
+              ]
+            },
+            {
+              "heading": "Как среда обрабатывает миллион токенов",
+              "paragraphs": [
+                "Модель сочетает линейное и разреженное внимание. В описанной vLLM конфигурации из 40 слоёв 30 поддерживают состояние фиксированного размера, а 10 обращаются к выбранным участкам истории и хранят кэш ключей и значений. Кэш сохраняет промежуточные данные для следующего шага генерации. vLLM описывает и размещение таблицы n-грамм в памяти хоста, что переносит часть нагрузки с памяти ускорителя на системную память."
+              ]
+            },
+            {
+              "heading": "К каким условиям относятся измерения",
+              "paragraphs": [
+                "Команда vLLM сообщает, что в конфигурации с кэшем NVFP4 история в миллион токенов занимает около 8 ГиБ именно в кэше ключей и значений. Общий бюджет памяти также включает веса, рабочие состояния и прочие расходы. На одной NVIDIA B300 с весами FP8, одним запросом и заданными подсказками SPEED-Bench команда измерила 514 сгенерированных токенов в секунду. Оборудование, точность и число параллельных запросов меняют расход ресурсов и скорость.",
+                "Скачиваемые веса позволяют проверять задачи с изображениями и текстом в своей среде. При выборе модели нужны размер файлов, поддержка разреженного внимания и квантования, качество на реальных длинных документах или изображениях. Размер контекста и скорость характеризуют объём входа и вычисления, а правильность требует отдельной оценки на рабочих задачах."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о связи весов, истории и генерации.",
+            "steps": [
+              "Загрузить модель и таблицу сочетаний токенов",
+              "Обновить состояние в линейных слоях",
+              "Выбрать фрагменты истории и использовать кэш в разреженных слоях"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "阿里 Qwen 團隊於 12 月 4 日在 Hugging Face 和 ModelScope 發布 Qwen4-35B-A3B。這次交付包含訓練後的權重與設定檔，Hugging Face 檔案頁列出分片和 Apache 2.0 授權。本站此前報導的 Qwen4-Max 是同系列的旗艦 API，此次新增的是可自行部署的模型版本。模型卡同時列有代管服務，內建工具與自行部署的功能取決於各自的執行環境。",
+          "sections": [
+            {
+              "heading": "模型名稱沒有列出所有權重",
+              "paragraphs": [
+                "官方模型卡列出主體 350 億參數，每個 token 啟用約 30 億，另外還有 200 億參數的詞組嵌入表，以及 20 億參數的多 token 預測模組。混合專家結構只在每一步呼叫部分網路。詞組嵌入表補充常見相鄰詞元組合的資訊，預測模組則供支援的執行環境提出候選詞元，再交給主模型驗證。部署時仍需保留足夠的權重儲存和執行快取空間。"
+              ]
+            },
+            {
+              "heading": "百萬 token 如何進入執行環境",
+              "paragraphs": [
+                "模型交替使用線性注意力和稀疏注意力。vLLM 的技術說明描述 40 層的設定，其中 30 層維持固定大小的狀態，另外 10 層按需存取歷史片段並保留鍵值快取。快取保存模型已處理的中間資訊，供下個生成步驟重複使用。vLLM 也描述將詞組表放在主機記憶體的配置，把一部分容量需求從加速器記憶體移到系統記憶體。"
+              ]
+            },
+            {
+              "heading": "部署數字的適用條件",
+              "paragraphs": [
+                "vLLM 團隊指出，在支援 NVFP4 快取的配置中，100 萬 token 上下文的鍵值快取約為 8 GiB。這只計算鍵值快取，整機預算還包括權重、執行狀態及其他開銷。團隊也在單張 NVIDIA B300、FP8 權重、單一請求與指定 SPEED-Bench 提示條件下測得每秒 514 個生成 token。更換硬體、量化方式或並行請求數會改變資源需求和速度。",
+                "可下載權重讓團隊在自己的環境驗證圖文任務。選型時應同時查核檔案大小、執行環境對稀疏注意力和量化的支援，以及實際長文或圖像任務的品質。上下文容量與處理速度各自反映輸入規模與運算表現，任務正確率仍需用實際工作負載驗證。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，展示權重、歷史狀態與生成之間的關係。",
+            "steps": [
+              "載入模型和詞組表",
+              "線性層更新固定大小的狀態",
+              "稀疏層選取歷史片段並重複使用快取"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
