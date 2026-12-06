@@ -44687,6 +44687,187 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "freebsd-152-rc2-integrity-fixes",
+      "written_at": "2026-12-07",
+      "sources": [
+        {
+          "label": "FreeBSD 15.2-RC2 announcement",
+          "url": "https://lists.freebsd.org/archives/freebsd-stable/2026-December/004405.html"
+        },
+        {
+          "label": "FreeBSD 15.2 release schedule",
+          "url": "https://www.freebsd.org/releases/15.2R/schedule/"
+        },
+        {
+          "label": "Phoronix coverage",
+          "url": "https://www.phoronix.com/news/FreeBSD-15.2-RC2"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "FreeBSD 项目于 12 月 6 日 UTC 公告 15.2-RC2 可用。这是 15.2 系列的第二个候选版，修复了 RC1 之后发现的虚拟网络与存储数据损坏问题，也纳入多项安全修复。项目的发布表增加了这一轮验证，正式版公告目标调整到 12 月 15 日。",
+          "sections": [
+            {
+              "heading": "两项数据完整性修复影响哪些部署",
+              "paragraphs": [
+                "发布邮件首先列出 VirtIO 网络驱动在使用多个队列时可能发生的数据损坏。虚拟机可以用多条队列并行处理流量，所以测试时应覆盖实际使用的多队列配置和负载，才能检查该路径。另一项修复涉及开启去重的 OpenZFS 存储池。去重将重复内容共享为同一份存储，公告明确把可能发生的池损坏限定在使用去重的池。公告确认修复已纳入候选版，没有给出历史数据的恢复结果或故障发生频率。"
+              ]
+            },
+            {
+              "heading": "安全补丁与云镜像的变化",
+              "paragraphs": [
+                "与 RC1 相比，项目列出九项安全公告对应的修复，编号为 26:95 和 26:97 至 26:104。中间的 26:96 已随 Beta 3 的 Kerberos 更新修复，所以属于更早的测试批次。新版还将 zstd 升至 1.6.0、zlib 升至 1.4。Google Compute Engine 镜像默认使用 kvmclock 计时源，项目说明这项改变用于在虚拟机实时迁移时保持计时准确。"
+              ]
+            },
+            {
+              "heading": "实际交付与下一道发布关口",
+              "paragraphs": [
+                "公告列出安装介质，并提供 amd64、aarch64 与 riscv64 的虚拟机和 OCI 容器镜像。这里的镜像指可启动或部署的软件文件。平台与形式各有交付范围，管理员可以选用与生产环境最接近的测试入口，核对网络、存储和迁移时钟的行为。",
+                "Phoronix 回顾了原本计划 12 月 8 日宣布正式版的安排。当前项目日程将 12 月 11 日列为正式版构建起点，12 月 15 日列为公告目标，两项实际完成日期均仍为空。此次已交付的是 RC2，正式升级安排应以项目后续的发布公告及适用的安全公告为准。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示候选版交付与正式发布之间的步骤。",
+            "steps": [
+              "RC1 后汇集网络、存储与安全修复",
+              "发布 RC2 并在相应平台验证",
+              "按日程推进正式版构建与公告"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The FreeBSD Project announced FreeBSD 15.2-RC2 on December 6 UTC. The second candidate for 15.2 addresses data corruption issues in virtual networking and storage identified after RC1 and rolls in several security fixes. The project added this testing round to its release schedule and moved the target announcement date to December 15.",
+          "sections": [
+            {
+              "heading": "Which deployments the integrity fixes affect",
+              "paragraphs": [
+                "The release email identifies a corruption issue in the VirtIO network driver when multiple queues are in use. Virtual machines can use separate queues to process traffic in parallel, so exercising that path requires a test with the actual multiqueue setup and workload. A separate change fixes possible pool corruption in OpenZFS with deduplication enabled. Deduplication lets repeated content share stored data. The announcement scopes the issue to pools using that feature. It confirms that the candidate includes fixes and gives neither an incident rate nor recovery results for existing data."
+              ]
+            },
+            {
+              "heading": "Security updates and a cloud image change",
+              "paragraphs": [
+                "Compared with RC1, the project lists fixes corresponding to nine security advisories, numbered 26:95 and 26:97 through 26:104. Advisory 26:96 had already been addressed by the Kerberos update in Beta 3. RC2 also updates zstd to 1.6.0 and zlib to 1.4. The project says Google Compute Engine images now use the kvmclock timecounter to keep time accurate across live virtual machine migrations."
+              ]
+            },
+            {
+              "heading": "Available artifacts and the next release steps",
+              "paragraphs": [
+                "The announcement lists installation media and offers VM and OCI container images for amd64, aarch64 and riscv64. These are software artifacts for booting or deployment. Since artifact availability depends on the platform and format, administrators can choose the closest match to production and exercise networking, storage and clock behavior during migration.",
+                "Phoronix reported the earlier December 8 target for the final release announcement. The current project schedule lists December 11 as the start of final builds and December 15 for the announcement, with neither marked complete. RC2 is available now. Production upgrade plans can use the subsequent release notice and advisories applicable to the deployed version."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing the steps from candidate delivery to final publication.",
+            "steps": [
+              "Collect networking, storage and security fixes after RC1",
+              "Publish RC2 and validate it on the relevant platform",
+              "Proceed to final builds and the release announcement"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "FreeBSD プロジェクトは12月6日 UTC に FreeBSD 15.2-RC2 の提供開始を発表した。15.2 の第2候補版は、RC1 後の仮想ネットワークとストレージのデータ破損問題を修正し、複数のセキュリティ修正も取り込んだ。プロジェクトは公開日程に検証のラウンドを一つ加え、正式版の発表目標を12月15日に変更した。",
+          "sections": [
+            {
+              "heading": "データ整合性の修正が関係する構成",
+              "paragraphs": [
+                "公開メールによると、VirtIO ネットワークドライバーでは複数キューを使うときにデータが破損する問題があった。仮想マシンは複数のキューで通信を並行処理できるため、この経路の確認には実際のキュー構成と負荷が関わる。別の修正は重複排除を有効にした OpenZFS プールが破損する可能性に対処する。重複排除は繰り返し現れる内容を共有して保存する機能だ。発表は対象を同機能を使うプールとし、候補版への修正収録を確認した。発生率や既存データの復旧結果は示されていない。"
+              ]
+            },
+            {
+              "heading": "セキュリティ更新とクラウドイメージの変更",
+              "paragraphs": [
+                "RC1 から追加されたのは、26:95 と 26:97 から 26:104 までの計9件のセキュリティ勧告に対応する修正である。26:96 は Beta 3 の Kerberos 更新で対応済みだ。zstd は 1.6.0、zlib は 1.4 に更新された。Google Compute Engine 向けイメージでは、仮想マシンのライブマイグレーションをまたいで時刻を正確に保つため、kvmclock を使う。"
+              ]
+            },
+            {
+              "heading": "提供物と正式版までの日程",
+              "paragraphs": [
+                "インストールメディアに加えて、amd64、aarch64、riscv64 向けの仮想マシンイメージと OCI コンテナーイメージが提供される。いずれも起動や配備に使うソフトウェアファイルで、利用できる形式はプラットフォームに依存する。本番環境に近いものを選べば、ネットワーク、ストレージ、移行時の時刻を対象に検証できる。",
+                "Phoronix によると、以前は12月8日に正式版が発表される予定だった。現在の公式日程は12月11日の正式版ビルド開始、15日の発表を掲げ、どちらも実績日は空欄だ。現在提供されているのは RC2 であり、本番の更新には後続の正式発表と利用中の版に適用される勧告が判断材料になる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトの説明用再構成。候補版の提供から正式発表までの流れ。",
+            "steps": [
+              "RC1 後のネットワーク、ストレージ、安全性の修正を集約",
+              "RC2 を提供して対象環境で検証",
+              "正式版のビルドと発表に進む"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект FreeBSD объявил о доступности 15.2-RC2 6 декабря по UTC. Второй кандидат версии 15.2 исправляет проблемы повреждения данных в виртуальной сети и хранилище, обнаруженные после RC1, и включает несколько исправлений безопасности. В графике проекта появился дополнительный раунд проверки, а объявление финальной версии запланировано на 15 декабря.",
+          "sections": [
+            {
+              "heading": "Каких конфигураций касаются исправления",
+              "paragraphs": [
+                "В письме о выпуске описана проблема повреждения данных в сетевом драйвере VirtIO при использовании нескольких очередей. Виртуальные машины могут обрабатывать трафик параллельно через разные очереди, поэтому при проверке важны реальная конфигурация очередей и нагрузка. Другое исправление касается возможного повреждения пула OpenZFS при включённой дедупликации. Она позволяет хранить повторяющиеся данные совместно. Проект ограничивает затронутые пулы теми, где функция включена, и подтверждает включение исправления в кандидат. Частота сбоев и результаты восстановления уже записанных данных не указаны."
+              ]
+            },
+            {
+              "heading": "Исправления безопасности и облачные образы",
+              "paragraphs": [
+                "По сравнению с RC1 проект перечисляет исправления по девяти бюллетеням, 26:95 и с 26:97 по 26:104. Проблему из 26:96 уже устранили обновлением Kerberos в Beta 3. Также обновлены zstd до 1.6.0 и zlib до 1.4. Образы Google Compute Engine используют источник времени kvmclock, который, по заявлению проекта, помогает сохранять точность времени при живой миграции виртуальной машины."
+              ]
+            },
+            {
+              "heading": "Доступные файлы и следующий этап выпуска",
+              "paragraphs": [
+                "Проект перечисляет установочные носители и предоставляет образы виртуальных машин и контейнеров OCI для amd64, aarch64 и riscv64. Это файлы для загрузки или развёртывания. Выбор зависит от платформы и формата. Администраторы могут взять вариант, наиболее близкий к рабочей среде, и проверить сеть, хранилище и часы при миграции.",
+                "Phoronix напомнил, что прежде объявление финального выпуска ожидалось 8 декабря. Действующий график проекта указывает 11 декабря для начала финальных сборок и 15 декабря для объявления. Фактические даты этих этапов ещё не отмечены. Сейчас доступен RC2. Для обновления рабочих систем ориентиром служат последующее объявление и бюллетени по установленной версии."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает этапы от кандидата до финального объявления.",
+            "steps": [
+              "Собрать исправления сети, хранения и безопасности после RC1",
+              "Выпустить RC2 и проверить нужные платформы",
+              "Перейти к финальным сборкам и объявлению"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "FreeBSD 專案於 12 月 6 日 UTC 公告 15.2-RC2 已可取得。這是 15.2 的第二個候選版，修正 RC1 之後發現的虛擬網路與儲存資料損毀問題，也納入多項安全修正。專案發布時程增加這一輪驗證，正式版公告目標調整到 12 月 15 日。",
+          "sections": [
+            {
+              "heading": "兩項資料完整性修正影響哪些部署",
+              "paragraphs": [
+                "發布郵件首先列出 VirtIO 網路驅動程式在使用多個佇列時可能發生的資料損毀。虛擬機器可以用多條佇列平行處理流量，因此測試時應涵蓋實際使用的多佇列配置和負載。另一項修正涉及啟用去重的 OpenZFS 儲存池。去重將重複內容共用為同一份儲存，公告明確將可能損毀的範圍限定為使用去重的儲存池。公告確認候選版已納入修正，未公布歷史資料的復原結果及故障發生頻率。"
+              ]
+            },
+            {
+              "heading": "安全更新和雲端映像檔的變化",
+              "paragraphs": [
+                "與 RC1 相比，專案列出九項安全公告對應的修正，編號是 26:95 和 26:97 至 26:104。中間的 26:96 已隨 Beta 3 的 Kerberos 更新修正，屬於較早的測試批次。新版也將 zstd 更新至 1.6.0、zlib 更新至 1.4。Google Compute Engine 映像檔改用 kvmclock 計時來源，專案說明這項變更用於維持虛擬機器即時遷移時的時間準確性。"
+              ]
+            },
+            {
+              "heading": "已交付檔案與正式發布的下一步",
+              "paragraphs": [
+                "公告列出安裝媒體，並提供 amd64、aarch64 與 riscv64 的虛擬機器及 OCI 容器映像檔。映像檔是可用於開機或部署的軟體檔案。選擇與正式環境最接近的平台及格式後，管理員可以針對網路、儲存和遷移時的時鐘行為進行測試。",
+                "Phoronix 回顧了原先計畫 12 月 8 日公告正式版的安排。現行時程將 12 月 11 日列為正式版建置起點，12 月 15 日列為公告目標，兩項實際完成日期仍為空白。現已交付的是 RC2，正式環境的升級安排可依後續發布公告與適用於現有版本的安全公告判斷。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現候選版交付到正式發布的步驟。",
+            "steps": [
+              "彙整 RC1 後的網路、儲存與安全修正",
+              "發布 RC2 並在相關平台驗證",
+              "依時程推進正式版建置與公告"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
