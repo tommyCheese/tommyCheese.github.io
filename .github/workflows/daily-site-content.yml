@@ -1,0 +1,143 @@
+name: Daily news and frontier research
+
+on:
+  schedule:
+    - cron: '15 1 * * *' # 09:15 Asia/Shanghai
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish verified changes to the default branch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-site-content
+  cancel-in-progress: false
+
+jobs:
+  edit:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    outputs:
+      changed: ${{ steps.collect.outputs.changed }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Check required secrets
+        env:
+          HAS_OPENAI_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
+          HAS_PUBLISH_TOKEN: ${{ secrets.SITE_PUBLISH_TOKEN != '' }}
+          PUBLISH: ${{ github.event_name == 'schedule' || inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [[ "$HAS_OPENAI_KEY" != true ]]; then
+            echo '::error::Add the OPENAI_API_KEY repository secret before running this workflow.'
+            exit 1
+          fi
+          if [[ "$PUBLISH" == true && "$HAS_PUBLISH_TOKEN" != true ]]; then
+            echo '::error::Add the SITE_PUBLISH_TOKEN repository secret before publishing.'
+            exit 1
+          fi
+      - name: Edit from verified public sources
+        uses: openai/codex-action@306c6a196a99dcc6582530c396a19d2672d5e9ec # v1
+        with:
+          openai-api-key: ${{ secrets.OPENAI_API_KEY }}
+          prompt-file: .github/daily-site-content.md
+          permission-profile: ':workspace'
+          codex-args: '["--search"]'
+      - name: Collect content changes
+        id: collect
+        env:
+          CONTENT_DIR: ${{ runner.temp }}/daily-content
+          BASE_SHA: ${{ github.sha }}
+          REQUIRE_BOTH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$BASE_SHA"
+          if [[ "$REQUIRE_BOTH" == true ]]; then
+            for catalog in news research; do
+              if git diff --quiet "$BASE_SHA" -- "i18n/$catalog.json"; then
+                echo "::error::The manual publication produced no $catalog update."
+                exit 1
+              fi
+            done
+          fi
+          paths=(i18n/news.json i18n/research.json i18n/editorials.json js/i18n-messages.js)
+          if git diff --quiet "$BASE_SHA" -- "${paths[@]}"; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for path in "${paths[@]}"; do
+            test -f "$path" && test ! -L "$path"
+            install -D "$path" "$CONTENT_DIR/$path"
+          done
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@08396203c179e13c71b9754ce3472ed71842eec0 # v4
+        if: steps.collect.outputs.changed == 'true'
+        with:
+          name: daily-content
+          path: ${{ runner.temp }}/daily-content
+          if-no-files-found: error
+          retention-days: 3
+
+  verify-and-publish:
+    needs: edit
+    if: needs.edit.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@fc02353415da80201a0da48ab47022efd7725d11 # v4
+        with:
+          name: daily-content
+          path: ${{ runner.temp }}/daily-content
+      - name: Validate sources and rebuild all language editions
+        env:
+          CONTENT_DIR: ${{ runner.temp }}/daily-content
+          REQUIRE_BOTH: ${{ github.event_name == 'workflow_dispatch' && inputs.publish }}
+        run: |
+          set -euo pipefail
+          for path in i18n/news.json i18n/research.json i18n/editorials.json js/i18n-messages.js; do
+            test -f "$CONTENT_DIR/$path" && test ! -L "$CONTENT_DIR/$path"
+          done
+          python scripts/validate_daily_content.py "$CONTENT_DIR" "$REQUIRE_BOTH"
+          python -m pip install -r scripts/requirements-i18n.txt
+          python scripts/build_i18n.py
+          python tests/check_news.py
+          python tests/check_research.py
+          python tests/check_editorials.py
+          python tests/check_public_content.py
+          python tests/check_i18n.py
+      - name: Publish to the GitHub Pages branch
+        if: github.event_name == 'schedule' || inputs.publish
+        env:
+          SITE_PUBLISH_TOKEN: ${{ secrets.SITE_PUBLISH_TOKEN }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$SITE_PUBLISH_TOKEN" ]]; then
+            echo '::error::Configure SITE_PUBLISH_TOKEN with repository Contents write access.'
+            exit 1
+          fi
+          git add -u
+          git add -- index.html news/index.html research/index.html
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='Tommy Cheese site automation' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update daily news and frontier research"
+          # A non-fast-forward update is rejected if the branch advanced during editing.
+          auth=$(printf 'x-access-token:%s' "$SITE_PUBLISH_TOKEN" | base64 -w0)
+          echo "::add-mask::$auth"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
