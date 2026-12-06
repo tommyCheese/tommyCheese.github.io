@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-06",
+  "updated_at": "2026-12-07",
   "items": [
+    {
+      "id": "freebsd-152-rc2-integrity-fixes",
+      "category": "software",
+      "published_at": "2026-12-06",
+      "collected_at": "2026-12-07",
+      "source": "FreeBSD Project / Phoronix",
+      "url": "https://lists.freebsd.org/archives/freebsd-stable/2026-December/004405.html"
+    },
     {
       "id": "openai-anthropic-pqc-migration-2027",
       "category": "security",
