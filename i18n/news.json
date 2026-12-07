@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-07",
+  "updated_at": "2026-12-08",
   "items": [
+    {
+      "id": "linux-74-rc6-nvme-compatibility",
+      "category": "software",
+      "published_at": "2026-12-06",
+      "collected_at": "2026-12-08",
+      "source": "Linux kernel / Phoronix",
+      "url": "https://lkml.iu.edu/hypermail/linux/kernel/2612.0/16636.html"
+    },
     {
       "id": "freebsd-152-rc2-integrity-fixes",
       "category": "software",

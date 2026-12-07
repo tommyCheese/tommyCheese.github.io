@@ -44868,6 +44868,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "linux-74-rc6-nvme-compatibility",
+      "written_at": "2026-12-08",
+      "sources": [
+        {
+          "label": "Linux Kernel Mailing List · 7.4-rc6 announcement",
+          "url": "https://lkml.iu.edu/hypermail/linux/kernel/2612.0/16636.html"
+        },
+        {
+          "label": "Linux kernel source tree · v7.4-rc6 tag",
+          "url": "https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/%2B/refs/tags/v7.4-rc6"
+        },
+        {
+          "label": "Phoronix · Linux 7.4-rc6 release coverage",
+          "url": "https://www.phoronix.com/news/Linux-7.4-rc6"
+        },
+        {
+          "label": "Phoronix · NVMe compatibility fixes",
+          "url": "https://www.phoronix.com/news/Linux-7.4-rc6-NVMe-Fixes"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Linus Torvalds 于 12 月 6 日（UTC）在 Linux 内核邮件列表宣布 7.4-rc6，项目同时发布了对应的版本标签。这是 Linux 7.4 的第六个候选版。本轮值得关注的具体变化之一，是 NVMe 驱动针对 Micron 2100AI/AT 和 UMIS AM6B0 两类固态硬盘调整了内存处理。",
+          "sections": [
+            {
+              "heading": "从 rc5 到 rc6",
+              "paragraphs": [
+                "候选版用于把修复集中到一份可测试的内核里。Torvalds 在公告中指出，rc6 的改动比 rc5 少，但按历次同期候选版的规模看依然偏多。本轮主要改动集中在设备驱动、网络和内核自测，同时涉及文件系统和处理器架构。具体修复是否达到预期，还要靠不同硬件和配置上的后续测试。"
+              ]
+            },
+            {
+              "heading": "两款硬盘为何需要不同修正",
+              "paragraphs": [
+                "NVMe 是常见的固态硬盘通信协议，驱动与设备会通过内存交换信息。Micron 2100AI/AT 的问题出现在自动切换省电状态时。控制器会从一张 256 字节的状态表地址读取 512 字节。如果读取跨过映射边界，负责限制设备内存访问范围的 IOMMU 可能报错。Phoronix 根据上游改动解释，驱动为这些特定型号准备了清零的 512 字节缓冲区，让控制器的读取落在映射范围内。",
+                "UMIS AM6B0 遇到的是另一类问题。Phoronix 报道，这款硬盘在采用 Arm 处理器的联想 ThinkPad T14s Gen 7 上重度写入时曾卡住，针对该设备的修正把相关内存缓冲区按 512 字节边界对齐。报道描述的是这一硬盘与笔记本组合的测试情况，其他搭配和工作负载仍需分别验证。"
+              ]
+            },
+            {
+              "heading": "何时成为正式版",
+              "paragraphs": [
+                "Torvalds 表示，如果进展顺利，7.4 有望在圣诞节前正式发布。对内核维护者和测试人员，这次更新提供了在具体设备上回归验证的版本。实际安装到普通用户机器上的时间还取决于各发行版的打包和测试进度。当前资料也没有给出这两项修正带来的通用性能提升。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：候选版如何进入设备回归测试",
+            "steps": [
+              "标记 rc6 版本",
+              "纳入特定硬盘的缓冲区与对齐修正",
+              "在相关设备和工作负载上验证"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 6 UTC, Linus Torvalds announced Linux 7.4-rc6 on the kernel mailing list. The project’s version tag marks the sixth release candidate. Among the changes are two NVMe driver adjustments for distinct issues on Micron 2100AI/AT and UMIS AM6B0 solid-state drives.",
+          "sections": [
+            {
+              "heading": "What changed after rc5",
+              "paragraphs": [
+                "A release candidate gives maintainers a common kernel build to exercise while fixes are still being integrated. Torvalds said the set of changes had shrunk since rc5 but remained large for this stage of a release. Drivers, networking and kernel self-tests accounted for much of the activity, with additional fixes in filesystems and processor architecture support. The candidate gives testers a baseline for checking those changes under different configurations."
+              ]
+            },
+            {
+              "heading": "Two drives, two workarounds",
+              "paragraphs": [
+                "NVMe is a protocol used by solid-state drives. One way the host driver and the drive exchange information is through mapped memory. In the Micron case, the controller reads 512 bytes from the address of a 256-byte table that describes automatic power-state transitions. A read beyond the mapped area can cause a fault when an IOMMU is enforcing the device’s memory boundaries. As Phoronix explains from the upstream change, the driver provides a zeroed 512-byte buffer for these models.",
+                "The UMIS AM6B0 fix concerns write workloads. Phoronix reported hangs on an Arm-based Lenovo ThinkPad T14s Gen 7 with this drive. The workaround aligns the relevant buffers on 512-byte boundaries. That report describes a specific drive and laptop combination. Other hardware and workloads need their own testing."
+              ]
+            },
+            {
+              "heading": "The path to a stable kernel",
+              "paragraphs": [
+                "Torvalds said the stable Linux 7.4 release could arrive before Christmas if testing proceeds normally. For kernel maintainers and testers, rc6 supplies a version on which to check for regressions with the affected devices. When users receive the fixes depends on their distributions’ own packaging and testing schedules. The available evidence here provides no general performance measurement."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw showing how the candidate reaches hardware regression testing",
+            "steps": [
+              "Tag rc6",
+              "Include the drive-specific buffer and alignment fixes",
+              "Test on the relevant devices and workloads"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Linus Torvalds氏は12月6日（UTC）、Linuxカーネルのメーリングリストで7.4-rc6を発表した。対応するバージョンタグも公開され、7.4の第6候補版を確認できる。今回の変更には、Micron 2100AI/ATとUMIS AM6B0という2系統の固体記憶装置（SSD）に対するNVMeドライバーの互換性修正が含まれる。",
+          "sections": [
+            {
+              "heading": "rc5からの変化",
+              "paragraphs": [
+                "候補版は、修正をまとめた同じカーネルを多くの環境で試すための段階だ。Torvalds氏によると、rc6の変更はrc5より少ないものの、これまでのリリースの同じ段階と比べると多い。中心はデバイスドライバー、ネットワーク、カーネルの自己テストで、ファイルシステムやプロセッサーのアーキテクチャーに関する修正もある。修正の効果は、さまざまな構成でのテストを通じて確認される。"
+              ]
+            },
+            {
+              "heading": "SSDごとに異なるメモリーの問題",
+              "paragraphs": [
+                "NVMeはSSDの通信に使われ、ドライバーと装置は割り当てられたメモリー領域を通じて情報をやり取りする。Micronの対象機種では、自動で省電力状態を切り替えるための表は256バイトだが、制御装置がそのアドレスから512バイトを読み取る。装置がアクセスできる範囲をIOMMUが管理する環境では、読み取りが割り当ての境界を超えるとエラーになり得る。Phoronixが上流の変更を基に説明したように、該当機種に対しドライバーはゼロで初期化した512バイトの領域を用意する。",
+                "UMIS AM6B0では別の現象が報告された。Phoronixによると、このSSDを搭載したArmベースのLenovo ThinkPad T14s Gen 7は、負荷の高い書き込みで停止することがあった。修正は関連するバッファーの開始位置を512バイトの境界にそろえる。報告の対象はこの組み合わせで、ほかの機種や処理には個別の確認が必要だ。"
+              ]
+            },
+            {
+              "heading": "正式版と各ディストリビューションへの反映",
+              "paragraphs": [
+                "Torvalds氏は、順調ならクリスマス前に7.4の正式版を出せると説明した。rc6で、保守担当者やテスト担当者は対象機器での回帰テストを行える。利用者への配布時期はディストリビューションごとのパッケージ化と検証の進み具合による。修正による一般的な性能向上を示す測定結果も公表資料にはない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "候補版から機器の回帰テストまでを示す説明用の再作図",
+            "steps": [
+              "rc6のタグを公開",
+              "対象SSD向けのバッファーと配置の修正を収録",
+              "該当機器と処理で動作を検証"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "6 декабря по UTC Линус Торвальдс объявил в списке рассылки ядра о выпуске Linux 7.4-rc6. Тег проекта отмечает шестого кандидата в релиз 7.4. Среди изменений — две поправки в драйвере NVMe для накопителей Micron 2100AI/AT и UMIS AM6B0.",
+          "sections": [
+            {
+              "heading": "Что изменилось после rc5",
+              "paragraphs": [
+                "Кандидат в релиз позволяет проверить несколько групп исправлений в одной версии ядра. По словам Торвальдса, изменений в rc6 меньше, чем в rc5, но для этой стадии их всё ещё много. Основная работа касалась драйверов, сети и самотестов ядра. Есть также исправления для файловых систем и процессорных архитектур. Насколько успешно они работают в разных конфигурациях, покажут дальнейшие проверки."
+              ]
+            },
+            {
+              "heading": "Почему накопителям нужны разные поправки",
+              "paragraphs": [
+                "NVMe — протокол связи с твердотельными накопителями. Устройство и драйвер могут обмениваться данными через выделенную область памяти. Контроллер Micron 2100AI/AT считывает 512 байт с адреса таблицы автоматического переключения энергосостояний, хотя сама таблица занимает 256 байт. Если чтение выходит за границы отображённой области, блок IOMMU, ограничивающий доступ устройства к памяти, может сообщить об ошибке. Как объясняет Phoronix по изменениям в проекте, для этих моделей драйвер теперь выделяет обнулённый буфер на 512 байт.",
+                "У UMIS AM6B0 проблема проявлялась при записи. Phoronix сообщает, что ноутбук Lenovo ThinkPad T14s Gen 7 на Arm с таким SSD зависал под интенсивной нагрузкой. Поправка выравнивает соответствующие буферы по границе 512 байт. Наблюдение касается этой пары накопителя и ноутбука. Другие устройства и нагрузки требуют отдельной проверки."
+              ]
+            },
+            {
+              "heading": "Когда ждать стабильную версию",
+              "paragraphs": [
+                "По словам Торвальдса, при нормальном ходе тестирования стабильный Linux 7.4 может выйти до Рождества. rc6 даёт сопровождающим ядра и тестировщикам версию для проверки регрессий на затронутом оборудовании. Сроки доставки исправлений пользователям зависят от сборки и проверок в каждом дистрибутиве. Опубликованные материалы не содержат общей оценки прироста производительности."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема от выпуска кандидата до проверок на оборудовании",
+            "steps": [
+              "Отметить версию rc6 тегом",
+              "Включить поправки буфера и выравнивания для конкретных SSD",
+              "Проверить на соответствующих устройствах и нагрузках"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Linus Torvalds 於 12 月 6 日（UTC）在 Linux 核心郵件清單宣布 7.4-rc6，專案也發布了相應的版本標籤。這是 Linux 7.4 的第六個候選版。這一輪值得關注的具體變更之一，是 NVMe 驅動程式調整了 Micron 2100AI/AT 和 UMIS AM6B0 兩類固態硬碟的記憶體處理方式。",
+          "sections": [
+            {
+              "heading": "從 rc5 到 rc6",
+              "paragraphs": [
+                "候選版把各項修正集中在同一版核心中，讓維護者能用不同硬體與設定測試。Torvalds 在公告中指出，rc6 的變更比 rc5 少，但就歷次版本在相同階段的規模而言仍然偏多。這一輪以裝置驅動程式、網路和核心自我測試為主，也修正了檔案系統與處理器架構相關問題。修正是否在不同環境都達到預期，仍有待後續驗證。"
+              ]
+            },
+            {
+              "heading": "兩類硬碟的問題出在哪裡",
+              "paragraphs": [
+                "NVMe 是常用的固態硬碟通訊協定，驅動程式和裝置可透過分配好的記憶體交換資訊。Micron 2100AI/AT 的問題發生在自動切換省電狀態時。控制器會從一份 256 位元組的狀態表位址讀取 512 位元組。若讀取跨出映射範圍，負責限制裝置存取範圍的 IOMMU 可能回報錯誤。Phoronix 根據上游變更解釋，驅動程式為這些型號準備了清零的 512 位元組緩衝區，使控制器的讀取留在映射範圍內。",
+                "UMIS AM6B0 遇到的是另一種問題。Phoronix 報導，搭載這款硬碟並採用 Arm 處理器的 Lenovo ThinkPad T14s Gen 7 曾在高負載寫入時停住。修正讓相關緩衝區的起始位址對齊 512 位元組邊界。報導描述的是這一硬碟與筆電組合，其他搭配與工作負載仍須個別驗證。"
+              ]
+            },
+            {
+              "heading": "正式版與發行版時程",
+              "paragraphs": [
+                "Torvalds 表示，如果進展順利，7.4 有望在聖誕節前正式發布。核心維護者和測試人員可用 rc6 在相關裝置上進行迴歸測試。一般使用者何時取得修正，仍取決於各發行版的套件製作和測試進度。公開資料也未提供這兩項修正帶來的通用效能提升數據。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：候選版如何進入裝置迴歸測試",
+            "steps": [
+              "標記 rc6 版本",
+              "納入特定硬碟的緩衝區和對齊修正",
+              "在相關裝置與工作負載上驗證"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
