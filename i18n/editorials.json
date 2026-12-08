@@ -45053,6 +45053,376 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "minimax-mflashkv-ssd-engine-open-source",
+      "written_at": "2026-12-09",
+      "sources": [
+        {
+          "label": "MiniMax · MFlashKV code release",
+          "url": "https://www.minimax.io/blog/mflashkv-open"
+        },
+        {
+          "label": "MiniMax-AI · MFlashKV repository",
+          "url": "https://github.com/MiniMax-AI/MFlashKV"
+        },
+        {
+          "label": "MFlashKV technical report · design and evaluation",
+          "url": "https://arxiv.org/html/2612.09588v1"
+        },
+        {
+          "label": "NYU Shanghai Research and Instructional Technology Services · analysis",
+          "url": "https://rits.shanghai.nyu.edu/ai/minimax-moves-a-2-74t-models-kv-cache-to-ssds/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "MiniMax 于 12 月 7 日宣布开放 MFlashKV 的 NVMe 存储引擎，公开仓库列出 MIT 许可证。此前报道的 M4 发布介绍过这项方案，本次新增的是可查看的引擎源码和技术报告。开放范围对应缓存的存储组件，M4 模型权重是另一项交付。",
+          "sections": [
+            {
+              "heading": "为什么长会话会挤满显存",
+              "paragraphs": [
+                "模型每次生成新内容都要利用先前文本。键值缓存保存先前计算得到的中间状态，让后续步骤少做重复计算。长会话并发越多，所需缓存越大。高带宽显存 HBM 读取快，但每台计算节点的容量有限。把历史缓存放入共享固态硬盘池可容纳更多会话，代价是从较慢的存储介质读取时可能让计算等待。"
+              ]
+            },
+            {
+              "heading": "提前两层发起读取",
+              "paragraphs": [
+                "技术报告描述了一项模型与存储的配合改动。经过适配的 M4 运行稀疏注意力计算时，只读取当前所需的一部分历史缓存，并提前两层选出需要的数据块。加速器可在继续计算时批量发出读取请求，把等待读盘的时间与计算重叠起来。公开源码提供存储引擎，完整表现还依赖模型的提前选择能力和系统集成。"
+              ]
+            },
+            {
+              "heading": "何时接近全显存，何时出现差距",
+              "paragraphs": [
+                "作者用 32 块 SSD 组成的四节点存储池回放 429 个 DeepSWE 会话的记录。768 个并发会话时，缓存仍能放进全显存基线，SSD 方案输出约每秒 38,500 个词元，全显存方案约 38,800 个，即前者为后者的约 99.3%。",
+                "在中位每输出词元耗时不超过 25 毫秒的条件下，各方案在所测负载中达到的最高吞吐分别为每秒 53,800 和 38,800 个词元。这一比较允许两种方案采用不同并发量。上海纽约大学技术服务团队的解读也指出，它依赖经过调整的模型。数字属于作者在指定负载与硬件上的测量，其他模型的表现和总体部署成本仍待验证。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：把存储读取与模型计算重叠",
+            "steps": [
+              "将历史缓存放入共享 SSD 池",
+              "提前两层选择所需缓存块",
+              "异步读取时继续执行模型计算"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 7, MiniMax announced the release of its NVMe storage engine for MFlashKV. The public repository lists an MIT license. The earlier M4 announcement described the approach. This release adds accessible engine code and a technical report. It concerns a cache storage component, while the M4 model weights are a separate deliverable.",
+          "sections": [
+            {
+              "heading": "Why long sessions fill accelerator memory",
+              "paragraphs": [
+                "As a model generates output, it repeatedly uses earlier context. Its key-value cache keeps intermediate results so later steps can skip some repeated work. Running many long sessions increases the amount of state to retain. High-bandwidth memory, or HBM, is fast but limited on each compute node. A shared SSD pool provides more room for session history, while slower storage reads can leave the compute hardware waiting."
+              ]
+            },
+            {
+              "heading": "Starting reads two layers early",
+              "paragraphs": [
+                "The technical report describes changes to both model and storage. The adapted M4 uses sparse attention to read only a subset of history at a given step and identifies the blocks it needs two layers in advance. An accelerator can batch the requests and fetch the blocks while it continues computing. The repository provides the storage engine. The reported end-to-end behavior also depends on early selection in the model and integration with the serving system."
+              ]
+            },
+            {
+              "heading": "What the replay measured",
+              "paragraphs": [
+                "The authors replayed traces from 429 DeepSWE sessions using a pool of 32 SSDs across four storage nodes. At 768 concurrent sessions, when the comparison cache still fit in HBM, the SSD system produced about 38,500 output tokens per second versus about 38,800 for all-HBM, or roughly 99.3%.",
+                "Under a median time per output token target of at most 25 milliseconds, the best measured throughputs were 53,800 and 38,800 tokens per second, respectively. Each system could reach its best at a different load. An analysis from NYU Shanghai’s technology services also notes the reliance on an adapted model. The figures are the authors’ results for a specific setup. Other models and total deployment costs remain to be evaluated."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw showing how storage reads overlap with computation",
+            "steps": [
+              "Keep cache history in a shared SSD pool",
+              "Select the required blocks two layers early",
+              "Fetch asynchronously while model computation continues"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "MiniMaxは12月7日、MFlashKVのNVMeストレージエンジンを公開した。リポジトリーにはMITライセンスが明記されている。M4の発表時に紹介した仕組みについて、今回はエンジンのソースコードと技術報告を読めるようになった。今回の公開範囲はキャッシュの保存部分で、M4のモデル重みは別の提供物だ。",
+          "sections": [
+            {
+              "heading": "長い会話が高速メモリーを消費する理由",
+              "paragraphs": [
+                "モデルは出力のたびに過去の文脈を参照する。キー・バリューキャッシュは再計算を省くために途中の計算結果を保存する。長い会話を同時に多数処理すると、保持する状態が増える。広帯域メモリーのHBMは高速だが、各計算ノードの容量には限りがある。共有SSDに履歴を置くと容量は増える一方、遅い読み込みで演算が待たされる可能性がある。"
+              ]
+            },
+            {
+              "heading": "二層先の読み込みを予約する",
+              "paragraphs": [
+                "技術報告では、モデルとストレージを一緒に調整している。適応させたM4は疎な注意機構で履歴の一部だけを使い、必要なブロックを二層前に選ぶ。演算を進める間にアクセラレーターがまとめて読み込めば、計算と待ち時間の一部を重ねられる。公開コードは保存エンジンに当たり、システム全体としての動作にはモデルの先読みと配信基盤の統合が関わる。"
+              ]
+            },
+            {
+              "heading": "全HBM構成と比較した条件",
+              "paragraphs": [
+                "著者は四つのストレージノードに32台のSSDを置き、DeepSWEの429セッションの記録を再生した。キャッシュがまだ全HBMに収まる768並行セッションでは、SSD構成が毎秒約38,500出力トークン、全HBMが約38,800で、前者は約99.3%だった。",
+                "出力1トークン当たりの時間の中央値を25ミリ秒以下とした場合、測定した最大処理量は順に毎秒53,800と38,800だった。それぞれ異なる負荷で最大に達し得る。ニューヨーク大学上海校の技術チームもモデル適応への依存を指摘している。数値は著者が特定の構成で測ったもので、他のモデルや導入費全体は別途検証が必要だ。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "読み込みと演算の重なりを示す説明用の再作図",
+            "steps": [
+              "共有SSDに履歴キャッシュを保存",
+              "二層前に必要なブロックを選択",
+              "非同期で読み込みながら演算を続ける"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "7 декабря MiniMax объявила о публикации NVMe-движка MFlashKV. В репозитории указана лицензия MIT. Ранее компания описала этот подход в анонсе M4. Теперь доступны код движка и технический отчёт. Публикация относится к компоненту хранения кэша, а публикация весов модели M4 является отдельным шагом.",
+          "sections": [
+            {
+              "heading": "Почему длинные сеансы занимают быструю память",
+              "paragraphs": [
+                "При генерации модель опирается на предыдущий контекст. Кэш ключей и значений хранит промежуточные результаты, чтобы часть работы не приходилось повторять. Чем больше длинных сеансов выполняется одновременно, тем больше нужно памяти. Быстрая память HBM ограничена на каждом вычислительном узле. Общий пул SSD вмещает больше истории, но ожидание чтения может задержать дальнейшие вычисления."
+              ]
+            },
+            {
+              "heading": "Чтение за два слоя вперёд",
+              "paragraphs": [
+                "В отчёте описаны совместные изменения модели и хранилища. Адаптированная M4 использует разреженное внимание, обращаясь лишь к части истории. Она выбирает нужные блоки за два слоя до использования. Ускоритель может запросить их пакетом и продолжать вычисления, пока идёт чтение. Открытый код содержит движок хранения. Работа всей схемы зависит также от раннего выбора блоков и интеграции с системой обслуживания запросов."
+              ]
+            },
+            {
+              "heading": "Как проходило сравнение с HBM",
+              "paragraphs": [
+                "Авторы воспроизвели записи 429 сеансов DeepSWE на пуле из 32 SSD в четырёх узлах. При 768 параллельных сеансах история ещё помещалась в HBM. SSD обеспечил около 38 500 выходных токенов в секунду против 38 800 у варианта только с HBM, то есть примерно 99,3%.",
+                "Если медианное время на выходной токен не должно превышать 25 миллисекунд, максимумы в испытанных конфигурациях составили 53 800 и 38 800 соответственно. Эти максимумы могли приходиться на разные нагрузки. Техническая служба Нью-Йоркского университета в Шанхае также отмечает зависимость от адаптации модели. Результаты получены авторами в конкретных условиях. Перенос на другие модели и общая стоимость развёртывания требуют проверки."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема совмещения чтения с вычислениями",
+            "steps": [
+              "Хранить историю кэша в общем пуле SSD",
+              "Выбирать блоки за два слоя до использования",
+              "Читать асинхронно и продолжать вычисления"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "MiniMax 於 12 月 7 日宣布開放 MFlashKV 的 NVMe 儲存引擎，公開儲存庫列出 MIT 授權。先前的 M4 發布提及這套作法，此次新增的是可查閱的引擎原始碼及技術報告。開放範圍是快取儲存元件，M4 模型權重屬於另一項交付。",
+          "sections": [
+            {
+              "heading": "長工作階段為何占用大量顯示記憶體",
+              "paragraphs": [
+                "模型每次產生新內容都會使用前文。鍵值快取保存先前算出的中間結果，讓後續步驟少做重複計算。並行的長工作階段越多，要保留的狀態就越大。高頻寬記憶體 HBM 速度快，但單一運算節點的容量有限。把歷史快取放入共享固態硬碟池可增加容量，代價是較慢的存取可能讓運算等候。"
+              ]
+            },
+            {
+              "heading": "提早兩層啟動讀取",
+              "paragraphs": [
+                "技術報告描述讓模型與儲存系統配合的改動。經調整的 M4 使用稀疏注意力，只讀取當下所需的一部分歷史記錄，並提早兩層選出要用的區塊。加速器可以在繼續運算時成批發出讀取請求，讓等候資料的時間和模型計算重疊。公開程式碼提供儲存引擎，完整表現也取決於模型的提前選取能力和服務系統的整合。"
+              ]
+            },
+            {
+              "heading": "和全 HBM 方案比較時的條件",
+              "paragraphs": [
+                "作者在四個儲存節點的 32 台 SSD 上回放 429 個 DeepSWE 工作階段的記錄。768 個並行工作階段時，快取仍可放入全 HBM 基準系統。SSD 方案每秒輸出約 38,500 個詞元，全 HBM 約 38,800 個，前者約為後者的 99.3%。",
+                "在每個輸出詞元耗時的中位數不超過 25 毫秒的條件下，所測最高吞吐量依序為每秒 53,800 和 38,800 個詞元。兩種方案可在不同負載下達到最高值。上海紐約大學技術服務團隊的解讀也指出，這套方法依賴經過調整的模型。數字來自作者在特定硬體和負載下的測試，其他模型與完整部署成本仍有待評估。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：讓儲存讀取與模型計算重疊",
+            "steps": [
+              "把歷史快取放入共享 SSD 池",
+              "提早兩層選出所需區塊",
+              "非同步讀取時繼續模型計算"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "firefox-162-session-restore-web-platform",
+      "written_at": "2026-12-09",
+      "sources": [
+        {
+          "label": "Mozilla · Firefox 162.0",
+          "url": "https://www.firefox.com/en-US/firefox/162.0/releasenotes/"
+        },
+        {
+          "label": "Mozilla · Firefox 162.0 release files",
+          "url": "https://releases.mozilla.com/pub/firefox/releases/162.0/"
+        },
+        {
+          "label": "MDN · Firefox 162 for developers",
+          "url": "https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/162"
+        },
+        {
+          "label": "Phoronix · Firefox 162 release coverage",
+          "url": "https://www.phoronix.com/news/Firefox-162-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Mozilla 于 12 月 8 日向稳定频道发布 Firefox 162.0，Linux、macOS 和 Windows 的构建已列入官方分发目录。对使用 GNOME 的人，这次更新解决了恢复上次浏览会话时窗口无法回到保存位置的问题。版本也调整了复制网址的行为，并为网页开发者提供了流式上传能力。",
+          "sections": [
+            {
+              "heading": "重启后找回窗口布局",
+              "paragraphs": [
+                "会话恢复把上次打开的浏览内容带回来，还需要与桌面环境配合才能把各个窗口放回原处。Mozilla 确认，Firefox 162 修复了 GNOME 51 及以后版本上的窗口位置问题。Phoronix 将这个变化定位在 GNOME 的 Wayland 环境。它有明确的触发条件，即 Firefox 配置为恢复上一次会话，因此不能由此推断所有 Linux 桌面或所有窗口行为都发生了变化。"
+              ]
+            },
+            {
+              "heading": "分享链接时少带跟踪参数",
+              "paragraphs": [
+                "Firefox 更改了复制当前标签页网址的快捷操作。该操作把网址写入剪贴板时会剥离跟踪参数，便于把较干净的链接分享给别人。Mozilla 说明这个操作没有默认快捷键，需要使用者自行分配。作用范围是这项复制动作，不能据此判断访问过程中有哪些跟踪，也不能推及所有复制链接的方式。"
+              ]
+            },
+            {
+              "heading": "网页可以边准备边上传",
+              "paragraphs": [
+                "在网页平台一侧，Fetch 支持应用逐段发送请求正文。应用可在仍然生成后续内容时发送已经准备好的部分，无需先把整份请求在浏览器内存中缓冲完。",
+                "MDN 还记载了默认启用的 CSS Typed OM，它让 JavaScript 以带类型和单位的值读取或写入样式。对开发者来说，这些能力可用于设计上传和样式工作流，跨浏览器支持仍需要实际核验。公开发行资料也没有给出所有上传场景的耗时或内存变化。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：稳定频道更新后的三种使用场景",
+            "steps": [
+              "Firefox 162 进入稳定频道",
+              "GNOME 恢复已保存窗口位置",
+              "快捷复制清理网址，网页可逐段上传"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Mozilla released Firefox 162.0 to its stable channel on December 8. Its distribution directory lists builds for Linux, macOS and Windows. For people using GNOME, one visible change is that windows can return to their saved positions when Firefox restores the previous session. The release also changes a URL-copying action and gives web applications a new way to upload data.",
+          "sections": [
+            {
+              "heading": "Bringing back a desktop layout",
+              "paragraphs": [
+                "Restoring a session brings back browsing state. Window placement also requires cooperation with the desktop environment. Mozilla says version 162 fixes the placement problem on GNOME 51 and later when Firefox is configured to restore the previous session. Phoronix points to GNOME running on Wayland. The conditions matter because the change addresses a specific desktop and session setting."
+              ]
+            },
+            {
+              "heading": "Sharing URLs with fewer tracking parameters",
+              "paragraphs": [
+                "The shortcut action for copying the current tab’s address strips tracking parameters before putting the URL on the clipboard. Mozilla says this action has no default key binding, so users assign one themselves. The scope is that copy action. It says little about what happens while visiting a site or when copying a link by other means."
+              ]
+            },
+            {
+              "heading": "Sending a request as it is produced",
+              "paragraphs": [
+                "Fetch now lets a web application send the body of a request in chunks. An application can transmit the part it has prepared while it is still producing the rest, without first buffering the whole body in the browser.",
+                "MDN also documents CSS Typed OM enabled by default, allowing JavaScript to read or set style values with explicit types and units. Both changes are building blocks for developers. Compatibility across other browsers still takes testing, and the release notes provide no general measurement of upload time or memory savings."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw showing three effects of the stable release",
+            "steps": [
+              "Firefox 162 reaches stable",
+              "GNOME returns windows to saved positions",
+              "A copy action cleans URLs, and web apps can upload in chunks"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Mozillaは12月8日、Firefox 162.0を安定版として公開した。公式の配布一覧にはLinux、macOS、Windows向けのビルドがある。GNOMEでは、前回のセッションを復元したときにウィンドウが保存した位置へ戻らない問題が修正された。URLのコピーとウェブアプリからのアップロードにも変更がある。",
+          "sections": [
+            {
+              "heading": "デスクトップの配置を取り戻す",
+              "paragraphs": [
+                "セッションの復元は前回の閲覧状態を引き継ぐ。ウィンドウの位置を戻すにはデスクトップ環境との連携も必要になる。Mozillaによると、今回の修正は前回のセッションを復元する設定を使うGNOME 51以降が対象だ。PhoronixはWaylandで動作するGNOMEでの変化として伝えている。適用範囲を判断するにはデスクトップ環境の版とFirefoxの設定の両方が関わる。"
+              ]
+            },
+            {
+              "heading": "共有するURLから追跡用の項目を省く",
+              "paragraphs": [
+                "現在のタブのURLをコピーするショートカット操作は、クリップボードに入れる前に追跡用のパラメーターを取り除く。Mozillaは、この操作に初期設定のキー割り当てがなく、利用者が自分で設定すると説明している。この変更の範囲はそのコピー操作だ。サイトの閲覧中や、別の方法でリンクをコピーした場合の追跡まで一律に変わるわけではない。"
+              ]
+            },
+            {
+              "heading": "データを作りながら送る",
+              "paragraphs": [
+                "ウェブアプリはFetchを使って、リクエストの本文を少しずつアップロードできる。送信前に本文全体をブラウザー内に保持せず、用意できた部分から送れる。",
+                "MDNは、CSSの値を型や単位を持つデータとしてJavaScriptから操作するCSS Typed OMも標準で有効になったと記載する。他のブラウザーとの互換性は別途確認が必要で、今回の資料は一般的な転送時間やメモリー削減量を示していない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "安定版の変更が及ぶ三つの場面を示す説明用の再作図",
+            "steps": [
+              "Firefox 162を安定版として公開",
+              "GNOMEで保存した位置にウィンドウを復元",
+              "URLのコピーを整理し、ウェブは分割送信に対応"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "8 декабря Mozilla выпустила Firefox 162.0 в стабильном канале. В официальном каталоге есть сборки для Linux, macOS и Windows. В GNOME исправление возвращает окна на сохранённые места при восстановлении предыдущего сеанса. Обновление также меняет действие копирования URL и добавляет веб-приложениям потоковую отправку данных.",
+          "sections": [
+            {
+              "heading": "Как возвращается расположение окон",
+              "paragraphs": [
+                "Восстановление сеанса открывает прежнее состояние браузера. Чтобы разместить окна на прежних местах, браузер взаимодействует со средой рабочего стола. Mozilla указывает GNOME 51 и новее, а также настройку Firefox для восстановления предыдущего сеанса. Phoronix описывает изменение для GNOME под Wayland. Область действия определяется и версией рабочего стола, и настройкой браузера."
+              ]
+            },
+            {
+              "heading": "Адрес ссылки без параметров отслеживания",
+              "paragraphs": [
+                "Действие для быстрого копирования адреса текущей вкладки убирает параметры отслеживания перед записью URL в буфер обмена. По данным Mozilla, сочетание клавиш для него изначально не назначено и выбирается пользователем. Изменение касается именно этого способа копирования. Оно ничего не говорит о механизмах отслеживания во время посещения сайта или об адресах, скопированных другими способами."
+              ]
+            },
+            {
+              "heading": "Отправка данных по мере их подготовки",
+              "paragraphs": [
+                "Fetch позволяет веб-приложению передавать тело запроса частями. Готовую порцию можно отправить, пока формируется остальная, без предварительного хранения всего тела в браузере.",
+                "MDN также отмечает включение CSS Typed OM по умолчанию. Этот интерфейс даёт JavaScript доступ к значениям стилей с явными типами и единицами. Совместимость с другими браузерами по-прежнему требует проверки. В документации нет общей оценки ускорения загрузки или экономии памяти."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема трёх изменений стабильного выпуска",
+            "steps": [
+              "Firefox 162 выходит в стабильном канале",
+              "GNOME восстанавливает сохранённые позиции окон",
+              "Копирование очищает URL, а веб-приложения отправляют данные частями"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Mozilla 於 12 月 8 日向穩定頻道發布 Firefox 162.0。官方發行目錄列出 Linux、macOS 和 Windows 的組建。在 GNOME 上，這次更新修正了還原上次瀏覽工作階段時視窗未回到儲存位置的問題，另有網址複製和網頁上傳方面的變更。",
+          "sections": [
+            {
+              "heading": "重開瀏覽器後回到原本的視窗配置",
+              "paragraphs": [
+                "工作階段還原會帶回先前的瀏覽狀態，視窗回到原位還需要桌面環境配合。Mozilla 說明，修正適用於 GNOME 51 及更新版本，而且 Firefox 須設定為還原上次工作階段。Phoronix 指出，這改善了 GNOME 在 Wayland 下的行為。能否看到變化，取決於桌面環境版本及瀏覽器設定。"
+              ]
+            },
+            {
+              "heading": "分享網址時移除追蹤參數",
+              "paragraphs": [
+                "新版調整了複製目前分頁網址的快捷操作，將網址放入剪貼簿前會移除追蹤參數。Mozilla 說明，這個操作沒有預設的快速鍵，使用者須自行分配。變更的範圍是這個複製操作。網站在瀏覽時的追蹤方式，以及用其他方式複製的連結，仍須分別判斷。"
+              ]
+            },
+            {
+              "heading": "一邊準備資料，一邊上傳",
+              "paragraphs": [
+                "Fetch 現在可讓網頁應用程式分段傳送請求內容。前一部分資料備妥後就能先送出，瀏覽器無需先把完整內容留在記憶體中。",
+                "MDN 也記載 CSS Typed OM 已預設啟用，JavaScript 可存取帶有型別和單位的樣式值。開發者仍須實際確認其他瀏覽器的相容性，發行資料也未提供適用於所有情境的上傳時間或記憶體節省量。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：穩定版更新影響的三種使用情境",
+            "steps": [
+              "Firefox 162 進入穩定頻道",
+              "GNOME 還原已儲存的視窗位置",
+              "快捷操作清理網址，網頁可分段上傳"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

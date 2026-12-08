@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-08",
+  "updated_at": "2026-12-09",
   "items": [
+    {
+      "id": "firefox-162-session-restore-web-platform",
+      "category": "software",
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-09",
+      "source": "Mozilla / MDN / Phoronix",
+      "url": "https://www.firefox.com/en-US/firefox/162.0/releasenotes/"
+    },
+    {
+      "id": "minimax-mflashkv-ssd-engine-open-source",
+      "category": "ai",
+      "published_at": "2026-12-07",
+      "collected_at": "2026-12-09",
+      "source": "MiniMax / NYU Shanghai",
+      "url": "https://www.minimax.io/blog/mflashkv-open"
+    },
     {
       "id": "linux-74-rc6-nvme-compatibility",
       "category": "software",
