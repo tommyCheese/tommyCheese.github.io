@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-09",
+  "updated_at": "2026-12-10",
   "items": [
+    {
+      "id": "google-nano-banana-3-layered-editing",
+      "category": "ai",
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-10",
+      "source": "Google DeepMind / TechRadar",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+    },
+    {
+      "id": "microsoft-december-net-framework-nemesiis-fix",
+      "category": "security",
+      "published_at": "2026-12-08",
+      "collected_at": "2026-12-10",
+      "source": "Microsoft / OpenAI / CERT-EU",
+      "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
+    },
     {
       "id": "firefox-162-session-restore-web-platform",
       "category": "software",
