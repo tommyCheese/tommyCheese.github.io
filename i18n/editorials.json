@@ -49070,6 +49070,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "microsoft-wsl-310-preview-data-safety",
+      "written_at": "2026-12-13",
+      "sources": [
+        {
+          "label": "Microsoft · WSL 3.1.0 pre-release",
+          "url": "https://github.com/microsoft/WSL/releases/tag/3.1.0"
+        },
+        {
+          "label": "Microsoft · WSL 3.1.0 release assets",
+          "url": "https://github.com/microsoft/WSL/releases/expanded_assets/3.1.0"
+        },
+        {
+          "label": "Microsoft Learn · Comparing WSL versions",
+          "url": "https://learn.microsoft.com/en-us/windows/wsl/compare-versions"
+        },
+        {
+          "label": "Phoronix · WSL 3.1 release coverage",
+          "url": "https://www.phoronix.com/news/Windows-WSL-3.1-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "微软于 12 月 11 日公开 Windows Subsystem for Linux（WSL）3.1.0。项目将版本标为预发行，并提供 x64 和 Arm64 安装文件。本轮修复涉及发行版注销和容器会话，对需要在 Windows 上运行 Linux 工具的开发者有直接影响。",
+          "sections": [
+            {
+              "heading": "3.1 是组件版本，WSL 2 是运行方式",
+              "paragraphs": [
+                "微软的架构文档将 WSL 2 描述为在托管的轻量虚拟机中运行 Linux 内核的方式，目前它是安装 Linux 发行版时的默认选择。3.1.0 指的是 WSL 软件包的发行版本，更新清单仍包含 WSL 2 的修复。"
+              ]
+            },
+            {
+              "heading": "注销时需要守住文件边界",
+              "paragraphs": [
+                "就地导入使用已有的虚拟磁盘登记发行版。微软的变更清单指出，在注销这种 WSL 2 发行版时，旧行为可能删除无关目录。3.1.0 包含相应修复。变更针对该路径上的误删，注销发行版仍是会影响其自身数据的操作。",
+                "清单另列出一项修复，用于避免注册信息中含无效名称时服务崩溃。这两项分别涉及清理范围和输入异常，公开记录没有量化此前受影响的安装数量。"
+              ]
+            },
+            {
+              "heading": "容器会话改进与试用范围",
+              "paragraphs": [
+                "微软还改进了 WSL 容器会话的启动诊断，并修复一项关闭会话时可能出现的等待僵局。Phoronix 同时注意到，初次设置中更容易看到保持 WSL 虚拟机运行的选项。安装文件的公开证明预发行版已经交付，微软的版本页面仍保留预发行标记。这些变化没有给出对所有工作负载的通用性能结论。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：从预发行到试用复核",
+            "steps": [
+              "核对预发行版本与平台",
+              "了解注销与会话修复",
+              "按现有用途验证相关行为"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Microsoft published Windows Subsystem for Linux (WSL) 3.1.0 on December 11. The project marks it as a pre-release and provides x64 and Arm64 installers. It includes fixes to distribution removal and container sessions for people who run Linux tools on Windows.",
+          "sections": [
+            {
+              "heading": "What the two version numbers mean",
+              "paragraphs": [
+                "Microsoft describes WSL 2 as the architecture that runs a Linux kernel inside a lightweight managed virtual machine. It is the default when installing a Linux distribution. The number 3.1.0 identifies this WSL software release. Its changelog still includes fixes specifically for WSL 2."
+              ]
+            },
+            {
+              "heading": "Keeping removal inside the right boundary",
+              "paragraphs": [
+                "An in-place import registers a distribution from an existing virtual disk. Microsoft’s changelog says that unregistering such a WSL 2 import could remove unrelated directories, and the preview includes a fix. The change concerns unintended deletion along that path. Unregistering a distribution can still affect that distribution’s own data.",
+                "The changelog also lists a separate fix for a service crash when a distribution is registered with an invalid name. The notes describe two distinct failure modes and give no count of affected installations."
+              ]
+            },
+            {
+              "heading": "Container sessions and rollout status",
+              "paragraphs": [
+                "Microsoft lists improved startup diagnostics for WSL container sessions and a fix for a deadlock during session shutdown. Phoronix also highlighted a more visible option in initial setup to keep the WSL virtual machine running. Published installers show that the preview shipped. The project still marks it as a pre-release, and the changelog offers no general performance findings across workloads."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw showing how to review the preview",
+            "steps": [
+              "Check the pre-release and architecture",
+              "Identify the distribution and session fixes",
+              "Verify the relevant behavior in your workflow"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Microsoftは12月11日、Windows Subsystem for Linux（WSL）3.1.0を公開した。プロジェクトの位置づけはプレリリースで、x64とArm64向けのインストーラーがある。Windows上でLinuxのツールを使う人に関係する、ディストリビューションの登録解除とコンテナーセッションの修正を含む。",
+          "sections": [
+            {
+              "heading": "二つのバージョン番号が表すもの",
+              "paragraphs": [
+                "Microsoftの説明では、WSL 2は管理された軽量仮想マシンでLinuxカーネルを動かす方式で、現在はディストリビューション追加時の既定でもある。3.1.0は今回配布したWSLソフトウェアの番号だ。変更一覧には引き続きWSL 2を対象とする修正が含まれる。"
+              ]
+            },
+            {
+              "heading": "登録解除で影響が及ぶ範囲",
+              "paragraphs": [
+                "インプレースインポートでは既存の仮想ディスクを使ってディストリビューションを登録する。変更一覧によると、従来はこれを解除すると無関係なフォルダーまで消える場合があった。今回の修正はその誤削除を防ぐものだ。登録解除は引き続き対象環境そのもののデータに影響し得る。",
+                "別の修正は、無効な名前で登録したときにサービスが停止する問題を扱う。二つは異なる不具合で、影響を受けた環境の総数は公表されていない。"
+              ]
+            },
+            {
+              "heading": "コンテナーと配布状況",
+              "paragraphs": [
+                "MicrosoftはWSLのコンテナーセッションについて、起動時の診断を改善し、終了時に処理が互いに待ち続ける問題を修正した。Phoronixは、初期設定でWSLの仮想マシンを稼働させ続ける設定が見つけやすくなったと報じた。配布ファイルは公開済みだが、公式の区分はプレリリースだ。あらゆる処理で性能が上がることを示す測定はない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "プレリリースの範囲と確認点を示す説明用の再作図",
+            "steps": [
+              "公開区分と対象アーキテクチャを確認",
+              "登録解除とセッションの修正を確認",
+              "用途に合う動作を確かめる"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "11 декабря Microsoft опубликовала Windows Subsystem for Linux 3.1.0. Проект пометил сборку как предварительную и предоставил установщики для x64 и Arm64. Изменения касаются удаления дистрибутивов из реестра WSL и сеансов контейнеров при работе с инструментами Linux в Windows.",
+          "sections": [
+            {
+              "heading": "Что обозначают два номера",
+              "paragraphs": [
+                "По документации Microsoft, WSL 2 запускает ядро Linux внутри облегчённой управляемой виртуальной машины. Это стандартный режим при установке дистрибутива. Число 3.1.0 относится к выпуску приложения WSL. В перечне изменений по-прежнему есть исправления для WSL 2."
+              ]
+            },
+            {
+              "heading": "Как ограничили область удаления",
+              "paragraphs": [
+                "Импорт на месте регистрирует дистрибутив с существующего виртуального диска. По журналу изменений Microsoft, при отмене такой регистрации в WSL 2 могли удаляться посторонние папки. В предварительную сборку включено исправление. Сама отмена регистрации всё ещё может затронуть данные удаляемого дистрибутива.",
+                "Отдельное исправление устраняет сбой службы при регистрации дистрибутива с недопустимым именем. Это разные ошибки. Microsoft не приводит число затронутых установок."
+              ]
+            },
+            {
+              "heading": "Контейнеры и статус выпуска",
+              "paragraphs": [
+                "Microsoft улучшила диагностику запуска сеансов контейнеров WSL и исправила взаимную блокировку при завершении сеанса. Phoronix также отметило, что в начальной настройке стало проще найти параметр, сохраняющий виртуальную машину WSL запущенной. Установщики подтверждают доступность предварительной сборки. Проект сохраняет эту пометку, а результаты измерений для разных нагрузок не опубликованы."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема проверки предварительной сборки",
+            "steps": [
+              "Проверить статус и архитектуру",
+              "Уточнить исправления регистрации и сеансов",
+              "Проверить поведение в нужном сценарии"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "微軟於 12 月 11 日公開 Windows Subsystem for Linux（WSL）3.1.0，標示為預發行，提供 x64 和 Arm64 安裝檔。本輪修正涉及 Linux 發行版的取消註冊及容器工作階段，與在 Windows 上使用 Linux 工具的工作直接相關。",
+          "sections": [
+            {
+              "heading": "兩個版本號碼各有用途",
+              "paragraphs": [
+                "微軟文件說明，WSL 2 在受管理的輕量虛擬機中執行 Linux 核心，現為安裝 Linux 發行版時的預設方式。3.1.0 是這次發行的 WSL 軟體套件版本，改動清單中仍有專門針對 WSL 2 的修正。"
+              ]
+            },
+            {
+              "heading": "把取消註冊的影響限制在正確範圍",
+              "paragraphs": [
+                "原地匯入是利用既有虛擬磁碟註冊發行版。微軟的變更清單指出，先前取消這類 WSL 2 發行版的註冊時，可能刪除無關資料夾。新版已納入這項修正。取消註冊仍可能影響目標發行版自身的資料。",
+                "另一項修正處理發行版註冊資料含無效名稱時服務崩潰的問題。兩者屬不同故障，公開資料沒有估計受影響的安裝數量。"
+              ]
+            },
+            {
+              "heading": "容器工作階段與發行狀態",
+              "paragraphs": [
+                "微軟改善 WSL 容器工作階段的啟動診斷，並修正一項結束工作階段時可能卡住的問題。Phoronix 也注意到，初次設定時更容易找到讓 WSL 虛擬機保持執行的選項。安裝檔已公開，官方仍標示為預發行。這些修正未提供各種工作負載的通用效能數據。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：核對預發行內容與使用情境",
+            "steps": [
+              "確認版本及適用平台",
+              "核對取消註冊和工作階段修正",
+              "以相關用途驗證行為"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
