@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-10",
+  "updated_at": "2026-12-12",
   "items": [
+    {
+      "id": "openai-gpt-63-astra-audio-video-persistent",
+      "category": "ai",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-12",
+      "source": "OpenAI / Reuters",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    },
     {
       "id": "google-nano-banana-3-layered-editing",
       "category": "ai",
