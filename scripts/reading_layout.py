@@ -3,7 +3,7 @@ from copy import deepcopy
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit, urlunsplit
 import json
-from lxml import html
+from lxml import etree, html
 from editorials import ARTICLES, check_coverage
 
 ARCHITECTURE = ['再读整洁架构之道' + number for number in '一二三四五六']
@@ -33,6 +33,11 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
     def label(tag, key, **attrs):
         return node(tag, messages[key], data_i18n=key, **attrs)
 
+    def icon(name):
+        svg = etree.Element('svg', {'class': 'desk-icon', 'aria-hidden': 'true', 'width': '20', 'height': '20'})
+        etree.SubElement(svg, 'use', href='/images/desk-icons.svg#' + name)
+        return svg
+
     def post_url(slug):
         return '/blogs/' + quote(slug) + '/'
 
@@ -60,6 +65,12 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
         card = node('article', class_='news-card ' + ('news-preview' if preview else 'news-entry') + (' research-card' if research else ''),
                     data_news_tags=' '.join(tags))
         card.set('data-' + collection + '-id', item['id'])
+        if not preview:
+            card.set('id', 'entry-' + item['id'])
+        save = node('button', type='button', class_='desk-save', aria_pressed='false', hidden='hidden',
+                    aria_label=messages['desk.save'], title=messages['desk.save'])
+        save.append(icon('bookmark'))
+        card.append(save)
         for key in ['source', 'published_at', 'collected_at', 'venue']:
             if item.get(key):
                 card.set('data-preview-' + key.replace('_', '-'), item[key])
@@ -83,7 +94,12 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
         copy.append(title)
         copy.append(label('p', collection + '.' + item['id'] + '.summary'))
         metadata = node('div', class_='news-meta')
-        metadata.append(node('span', item['source']))
+        if preview:
+            badge = label('span', 'desk.' + collection, class_='entry-kind')
+            badge.append(icon(collection))
+            metadata.append(badge)
+            metadata.append(deepcopy(labels[0]))
+        metadata.append(node('span', item['source'], class_='entry-source'))
         if research and not preview:
             if item.get('venue'):
                 metadata.append(node('span', item['venue'], class_='research-venue'))
@@ -137,15 +153,89 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
     head.append(node('link', rel='stylesheet', href='/css/reading.css?v=' + revision, data_reading_layout='style'))
     head.append(node('link', rel='stylesheet', href='/css/interaction.css?v=' + revision, data_reading_layout='interaction-style'))
     doc.find('body').append(node('script', src='/js/interaction.js?v=' + revision, defer='defer', data_reading_layout='interaction-runtime'))
-    # Search launchers open one native modal instead of two competing inputs.
-    for old in doc.xpath('//*[@id="search"] | //*[@data-search-open]'):
-        desktop = 'd-none' in old.get('class', '').split()
-        trigger = node('button', type='button', class_='search-trigger' + (' d-none d-xl-inline-flex' if desktop else ''),
-                       data_search_open='', aria_haspopup='dialog', aria_controls='search-content',
-                       aria_label=messages['search.label'], data_i18n_aria_label='search.label', disabled='disabled')
-        trigger.append(label('span', 'search.label'))
-        trigger.append(node('kbd', 'Ctrl K', data_search_shortcut='', aria_hidden='true'))
-        old.getparent().replace(old, trigger)
+    # Regenerate the whole navigation shell. Keep the source theme toggle and its handler.
+    header = doc.get_element_by_id('profileHeader')
+    theme = header.get_element_by_id('theme-toggle')
+    theme.attrib.pop('onclick', None)
+    header.clear()
+    header.set('id', 'profileHeader')
+    bar = node('div', class_='desk-bar')
+    toggle = node('button', type='button', class_='navbar-toggler', aria_expanded='false',
+                  aria_controls='navbarContent', aria_label=messages['ui.toggleNavigation'])
+    toggle.append(icon('menu'))
+    bar.append(toggle)
+
+    def brand():
+        link = node('a', href='/', class_='navbar-brand')
+        logo = node('img', src='/images/desk-cheese.svg', width='34', height='34', alt='')
+        logo.tail = 'Tommy Cheese'
+        link.append(logo)
+        return link
+
+    bar.append(brand())
+    trigger = node('button', type='button', class_='search-trigger', data_search_open='',
+                   aria_haspopup='dialog', aria_controls='search-content', aria_label=messages['search.label'],
+                   data_i18n_aria_label='search.label', disabled='disabled')
+    trigger.append(icon('search'))
+    trigger.append(label('span', 'search.placeholder'))
+    trigger.append(node('kbd', 'Ctrl K', data_search_shortcut='', aria_hidden='true'))
+    bar.append(trigger)
+    today = node('div', class_='desk-today', hidden='hidden')
+    today.extend([icon('calendar'), node('time')])
+    bar.append(today)
+    actions = node('div', class_='header-actions')
+    actions.append(theme)
+    bar.append(actions)
+    header.append(bar)
+
+    sidebar = node('nav', id='navbarContent', class_='desk-sidebar collapse', aria_label=messages['search.navigation'])
+    sidebar.append(brand())
+    menu = node('ul', class_='navbar-nav')
+
+    def nav_link(key, href):
+        item = node('li', class_='nav-item')
+        classes = 'nav-link linux-lab-nav' if key == 'nav.linuxLab' else 'nav-link'
+        link = label('a', key, href=href, class_=classes)
+        link.append(icon(key.split('.')[1]))
+        if path == href or (href != '/' and path.startswith(href)):
+            link.set('aria-current', 'page')
+        item.append(link)
+        menu.append(item)
+
+    nav_link('desk.overview', '/')
+    saved_item = node('li', class_='nav-item', hidden='hidden')
+    saved = node('button', type='button', class_='desk-saved-trigger', aria_haspopup='dialog', aria_controls='desk-saved')
+    saved.extend([icon('bookmark'), label('span', 'desk.saved'), node('span', class_='saved-count')])
+    saved_item.append(saved)
+    menu.append(saved_item)
+    menu.append(label('li', 'desk.library', class_='desk-group'))
+    for key in ['news', 'research', 'blogs', 'topics', 'tags']:
+        nav_link('nav.' + key, '/' + key + '/')
+    menu.append(label('li', 'desk.more', class_='desk-group'))
+    nav_link('nav.linuxLab', '/linux-lab/')
+    nav_link('nav.gallery', '/gallery/')
+    nav_link('nav.about', '/#about')
+    sidebar.append(menu)
+    links = node('div', class_='desk-links')
+    for name, title, href in [
+        ('github', 'GitHub', 'https://github.com/tommyCheese'),
+        ('mail', messages['action.sendMail'], 'mailto:tommy_shang2021@petalmail.com'),
+        ('rss', messages['action.subscribe'], '/index.xml'),
+    ]:
+        link = node('a', href=href, aria_label=title, title=title)
+        link.append(icon(name))
+        links.append(link)
+    sidebar.append(links)
+    header.append(sidebar)
+    saved = node('dialog', id='desk-saved', aria_labelledby='saved-heading', data_reading_layout='saved')
+    toolbar = node('div', class_='content-preview-toolbar')
+    toolbar.append(label('h2', 'desk.saved', id='saved-heading'))
+    toolbar.append(label('button', 'content.close', type='button', class_='content-preview-close', autofocus='autofocus'))
+    saved.extend([toolbar, node('ul'), label('p', 'desk.empty', class_='saved-empty'), label('p', 'desk.local', class_='saved-hint')])
+    doc.find('body').append(saved)
+    doc.find('body').append(node('script', src='/js/desk.js?v=' + revision, defer='defer', data_reading_layout='desk-runtime'))
+    head.append(node('link', rel='stylesheet', href='/css/desk.css?v=' + revision, data_reading_layout='desk-style'))
+
     for old in doc.xpath('//*[@id="search-content"]'):
         old.getparent().remove(old)
     search = node('dialog', id='search-content', class_='spotlight',
@@ -171,29 +261,6 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
     if not head.xpath('link[@type="application/rss+xml"][@title="RSS"]'):
         head.append(node('link', rel='alternate', type='application/rss+xml', title='RSS', href='/index.xml'))
 
-    # Put content navigation first and keep the existing personal sections reachable.
-    nav = doc.xpath('//*[@id="profileHeader"]//ul[contains(@class,"navbar-nav")]')
-    if nav:
-        menu = nav[0]
-        for item in list(menu):
-            if item.xpath('.//a[contains(@class,"nav-link")]'):
-                menu.remove(item)
-        mobile_search = menu.xpath('./li[.//*[@data-search-open]]')
-        if mobile_search:
-            menu.remove(mobile_search[0])
-            menu.insert(0, mobile_search[0])
-        start = 1 if mobile_search else 0
-        for offset, (key, href) in enumerate([
-            ('nav.linuxLab', '/linux-lab/'), ('nav.news', '/news/'), ('nav.research', '/research/'), ('nav.blogs', '/blogs/'), ('nav.topics', '/topics/'),
-            ('nav.tags', '/tags/'), ('nav.about', '/#about'), ('nav.gallery', '/gallery/'),
-        ]):
-            item = node('li', class_='nav-item navbar-text' + (' linux-lab-nav-item' if key == 'nav.linuxLab' else ''))
-            anchor = label('a', key, href=href, class_='nav-link linux-lab-nav' if key == 'nav.linuxLab' else 'nav-link')
-            if path == href:
-                anchor.set('aria-current', 'page')
-            item.append(anchor)
-            menu.insert(start + offset, item)
-
     for old in doc.xpath('//*[@id="recent-posts"]'):
         if path in ['/', '/blogs/', '/topics/'] or path.startswith('/tags/') or doc.xpath('//article'):
             old.getparent().remove(old)
@@ -209,12 +276,13 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
     def topic_links(include_research=True):
         links = node('div', class_='topic-links')
         for topic, slugs in TOPICS.items():
-            anchor = node('a', href='/topics/#' + topic)
+            anchor = node('a', href='/topics/#' + topic, class_='topic-cover')
             anchor.append(label('strong', 'topics.' + topic + '.title'))
             anchor.append(node('span', messages['topics.count'].replace('{count}', str(len(slugs)))))
             links.append(anchor)
         if include_research:
-            anchor = node('a', href='/research/')
+            anchor = node('a', href='/research/', class_='topic-research')
+            anchor.append(icon('research'))
             anchor.append(label('strong', 'nav.research'))
             anchor.append(node('span', messages['research.count'].replace('{count}', str(len(RESEARCH['items'])))))
             links.append(anchor)
@@ -225,13 +293,23 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
         hero.clear()
         hero.set('id', 'hero')
         hero.set('class', 'home-intro')
-        intro = node('div', class_='container intro-layout')
-        identity = node('div')
-        identity.append(label('p', 'homepage.greeting', class_='eyebrow'))
-        identity.append(node('h1', 'Tommy Cheese'))
-        intro.append(identity)
-        intro.append(node('img', id='dynImg', src='/images/town.jpg', alt='', width='200', height='150', class_='home-photo'))
+        intro = node('div', class_='desk-intro')
+        intro.append(node('p', 'TOMMY CHEESE' if locale == 'en' else 'KNOWLEDGE DESK',
+                          class_='desk-kicker', aria_hidden='true'))
+        intro.append(label('h1', 'desk.title'))
+        intro.append(label('p', 'desk.intro', class_='desk-description'))
+        stats = node('div', class_='desk-stats')
+        for name, key, count in [
+            ('news', 'desk.news', len(news_items)), ('research', 'desk.research', len(research_items)),
+            ('blogs', 'nav.blogs', len(articles)), ('topics', 'nav.topics', len(TOPICS)),
+        ]:
+            stat = node('a', href='/' + name + '/')
+            stat.extend([icon(name), node('b', str(count)), label('span', key)])
+            stats.append(stat)
+        intro.append(stats)
         hero.append(intro)
+        hero.append(node('img', src='/images/knowledge-desk.webp', class_='desk-scene', alt='',
+                         width='2172', height='724', fetchpriority='high'))
         # Follow the applied theme, including the initial saved/system preference.
         # Bind after the existing theme handler so the image sees the new mode.
         doc.get_element_by_id('theme-toggle').attrib.pop('onclick', None)
@@ -250,17 +328,25 @@ document.getElementById('theme-toggle').addEventListener('click', syncHomeImage)
         doc.find('body').append(image_theme)
 
         content = hero.getparent()
-        content.set('class', 'home-bento')
-        topics = node('section', class_='home-section home-topics container', data_reading_layout='topics', aria_labelledby='topics-heading')
-        topics.append(label('h3', 'nav.topics', id='topics-heading'))
-        topics.append(topic_links(include_research=False))
+        content.set('class', 'home-desk')
+        content.set('role', 'main')
+        topics = node('section', class_='home-section home-topics', data_reading_layout='topics', aria_labelledby='topics-heading')
+        heading = node('div', class_='section-heading')
+        heading.append(label('h3', 'desk.topics', id='topics-heading'))
+        more = label('a', 'desk.all', href='/topics/', aria_label=messages['nav.topics'])
+        more.append(icon('arrow'))
+        heading.append(more)
+        topics.extend([heading, topic_links(include_research=False)])
+        photo = node('a', href='/gallery/', class_='desk-gallery')
+        photo.append(node('img', id='dynImg', src='/images/town.jpg', alt='', width='400', height='165', loading='lazy'))
+        photo.extend([icon('camera'), label('span', 'desk.photos'), icon('out')])
+        topics.append(photo)
 
         news = node('section', id='today-news', class_='home-section container', data_reading_layout='news', aria_labelledby='news-heading')
         heading = node('div', class_='section-heading news-heading')
         heading.append(label('h3', 'nav.news', id='news-heading'))
         heading.append(label('a', 'news.viewAll', href='/news/', class_='news-view-all'))
         news.append(heading)
-        news.append(label('p', 'news.previewIntro', class_='news-intro'))
         grid = node('div', class_='news-grid')
         for item in news_items[:3]:
             grid.append(news_card(item, preview=True))
@@ -270,7 +356,6 @@ document.getElementById('theme-toggle').addEventListener('click', syncHomeImage)
         heading.append(label('h3', 'nav.research', id='research-heading'))
         heading.append(label('a', 'research.viewAll', href='/research/', class_='news-view-all'))
         research.append(heading)
-        research.append(label('p', 'research.previewIntro', class_='news-intro'))
         grid = node('div', class_='news-grid')
         # Preview one recent item of each research type.
         for kind in ['preprint', 'research', 'conference-paper']:
@@ -283,10 +368,6 @@ document.getElementById('theme-toggle').addEventListener('click', syncHomeImage)
         cards = node('div', class_='featured-grid')
         for slug in FEATURED:
             cards.append(post_link(slug, featured=True))
-        lead_image = cards[0].find('img')
-        if lead_image is not None:
-            lead_image.set('loading', 'eager')
-            lead_image.set('fetchpriority', 'high')
         featured.append(cards)
 
         recent = node('section', id='recent-posts', class_='home-section container', data_reading_layout='recent', aria_labelledby='recent-heading')
@@ -305,7 +386,13 @@ document.getElementById('theme-toggle').addEventListener('click', syncHomeImage)
             group.extend(sections)
             return group
 
-        updates = home_group('updates', 'homepage.updatesGroup', [news, research])
+        updates = home_group('updates', 'desk.updates', [news, research])
+        filters = node('div', class_='desk-filters', role='group', aria_labelledby='updates-heading', hidden='hidden')
+        for kind in ['all', 'news', 'research']:
+            filters.append(label('button', 'desk.' + kind, type='button', data_show=kind,
+                                 aria_controls='today-news frontier-research', aria_pressed='true' if kind == 'all' else 'false'))
+        updates[0].insert(0, icon('pulse'))
+        updates[0].append(filters)
         essays = home_group('essays', 'nav.blogs', [featured, recent, topics])
         about_heading = doc.get_element_by_id('about').find('.//h3')
         about_heading.getparent().replace(about_heading, label('h3', 'section.about', class_='text-center bg-transparent'))

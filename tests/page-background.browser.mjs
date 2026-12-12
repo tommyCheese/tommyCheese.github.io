@@ -7,7 +7,7 @@ export default function assertPageBackground() {
   const checks = {
     bodyStartsAtTop: Math.abs(body.getBoundingClientRect().top + scrollY) < .5,
     footerIsTransparent: getComputedStyle(footer).backgroundColor === 'rgba(0, 0, 0, 0)',
-    rootSharesGradient: rootStyle.backgroundImage === bodyStyle.backgroundImage && rootStyle.backgroundImage !== 'none',
+    rootSharesBackgroundImage: rootStyle.backgroundImage === bodyStyle.backgroundImage,
     rootSharesBaseColor: rootStyle.backgroundColor === bodyStyle.backgroundColor,
     fillsViewport: body.getBoundingClientRect().height >= innerHeight
   };

@@ -1,155 +1,150 @@
 #single {
-    padding: 60px 0;
-    line-height: 1.7em;
-    font-size: 17px;
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+    line-height: 1.7;
+    font-size: 1rem;
+}
+
+#single :is(.title, .featured-image, .page-content, .reading-trail) {
+    max-inline-size: 44rem;
+    margin-inline: auto;
+}
+
+#single .title {
+    color: var(--text-secondary-color);
+    font: .9rem/1.6 system-ui, sans-serif;
 }
 
 #single .title > h1 {
-    opacity: 0.8;
-    color: var(--text-color) !important;
+    margin-bottom: .8rem !important;
+    color: var(--text-color);
+    font-family: var(--display-face);
+    font-size: clamp(1.85rem, 4.2vw, 3.15rem);
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
 }
 
-#single .title small {
-    opacity: 0.7;
+#single .title > .text-center,
+#single .title > h1.text-center {
+    text-align: start !important;
+}
+
+#single .title.mb-5 {
+    margin-bottom: clamp(1.1rem, 3vw, 2rem) !important;
 }
 
 #single .featured-image {
-    padding: 1rem;
-    padding-top: 0;
+    margin-block-end: clamp(1.25rem, 3vw, 2rem);
 }
 
-#single .featured-image img {
-    border-radius: 1rem;
-    box-shadow: 0px 8px 56px rgba(15, 80, 100, 0.16);
-    margin-bottom: 1rem;
-    background-color: var(--secondary-color);
+#single .page-content {
+    --prose-size: clamp(1.0625rem, 1.6vw, 1.1875rem);
+    padding: 0 !important;
+    color: var(--text-color);
+    font: var(--prose-size)/1.75 "Lora", Georgia, "Noto Serif", serif;
+}
+
+#single .page-content:lang(zh), #single .page-content:lang(ja) {
+    font-family: system-ui, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", sans-serif;
+    line-height: 1.85;
+}
+
+#single .page-content p {
+    margin-block: 0 1.05em;
 }
 
 #single .page-content img {
-    max-width: 100%;
-    border-radius: 1rem;
+    max-inline-size: 100%;
+    block-size: auto;
 }
 
 #single .page-content a {
-    display: inline-block;
-    text-decoration: none;
-    color: var(--primary-color) !important;
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-underline-offset: .17em;
 }
 
-#single .page-content a::after {
-    content: "";
-    display: block;
-    width: 0px;
-    height: 2px;
-    bottom: 0.37em;
-    background-color: var(--primary-color);
-    transition: all 0.25s cubic-bezier(0.645,0.045,0.355,1);
-    opacity: 0.5;
+#single .page-content :is(h1, h2, h3, h4, h5, h6) {
+    margin-block: 1.6em .55em;
+    color: var(--text-color);
+    font-family: var(--display-face);
+    font-weight: 700;
+    line-height: 1.35;
+    text-wrap: pretty;
 }
 
-#single .page-content a:hover::after, #single .page-content a:focus::after, #single .page-content a:active::after {
-    width: 100%;
+#single .page-content > h1:first-child {
+    margin-block-start: 0;
+    font-size: 1.5em;
 }
 
-#single .page-content h1, #single .page-content h2, #single .page-content h3, #single .page-content h4, #single .page-content h5, #single .page-content h6 {
-    color: var(--primary-color) !important;
-    margin-bottom: 0.7em;
-    opacity: 0.9;
-}
+#single .page-content h2 { font-size: 1.45em; }
+#single .page-content h3 { font-size: 1.2em; }
+#single .page-content :is(h4, h5, h6) { font-size: 1.05em; }
 
 #single .page-content blockquote {
-    padding: 20px 30px;
-    border-left: 6px solid var(--primary-color) !important;
-    color: var(--text-secondary-color) !important;
-    font-weight: 600;
-    font-size: 20px;
-    margin: 30px 0;
-    border-radius: 5px;
+    margin-block: 1.35em;
+    padding: .35em 0 .35em 1em;
+    border-inline-start: 2px solid var(--ui-line);
+    color: var(--text-secondary-color);
 }
 
-#single .page-content blockquote, #single .page-content blockquote * {
-    background-color: var(--secondary-color) !important;
+#single .page-content blockquote > :last-child {
+    margin-block-end: 0;
 }
 
-/* table */
 #single .page-content table {
-    width: auto;
-    border-radius: 5px;
-    padding: 0.1rem;
-    margin-bottom: 1.2em;
-    max-width: 100%;
     display: block;
+    max-inline-size: 100%;
+    margin-block: 1.25rem;
     overflow-x: auto;
-    opacity: 0.8;
+    border-collapse: collapse;
+    font: .94rem/1.55 system-ui, sans-serif;
 }
 
-#single .page-content table > tr {
-    height: 40px !important;
+#single .page-content :is(th, td) {
+    padding: .6em .8em;
+    border-block-end: 1px solid var(--ui-line);
+    vertical-align: top;
+    overflow-wrap: normal;
 }
 
-#single .page-content table > thead > tr > th {
-    padding: 0.5rem !important;
-    background-color: var(--primary-color) !important;
-    color: var(--secondary-color) !important;
-    border: 1px solid var(--secondary-color);
-    opacity: 0.9;
+#single .page-content th {
+    background: var(--ui-hover);
 }
-#single .page-content table > tbody > tr > td {
-    padding: 0.5rem !important;
-    border: 1px solid var(--secondary-color);
-    background-color: var(--secondary-color) !important;
-    opacity: 0.9;
-}
-
-#single .page-content table > thead > tr {
-    background-color: var(--secondary-color) !important;
-    color: var(--secondary-color) !important;
-}
-
-/* code */
 
 #single .page-content pre {
-  border-radius: 0.7em !important;
-  margin: 5px;
-  margin-bottom: 2em;
-  padding: 2em;
-  background-color: var(--secondary-color) !important;
-  color: var(--text-secondary-color) !important;
-  max-height: 450px;
+    margin-block: 1.35rem;
+    padding: 1rem;
+    border: 1px solid var(--ui-line);
+    background: var(--ui-hover) !important;
+    color: var(--text-color) !important;
+    font-size: .875rem;
+    line-height: 1.65;
 }
 
 #single .page-content pre > code {
-  color: var(--text-secondary-color) !important;
+    color: inherit;
 }
 
-#single .page-content code {
-  color: var(--primary-color) !important;
+#single .page-content :not(pre) > code, #single .page-content :is(kbd, mark) {
+    padding: .06em .24em;
+    background: var(--ui-hover);
+    color: var(--text-color);
 }
 
-/* kbd and mark */
-
-#single .page-content kbd {
-  color: var(--primary-color) !important;
-  background-color: var(--secondary-color) !important;
+#single .page-content :is(ol, ul) {
+    margin-block-end: 1.05em;
+    padding-inline-start: 1.6em;
 }
 
-#single .page-content mark {
-  color: var(--primary-color) !important;
-  background-color: var(--secondary-color) !important;
+#single .page-content li + li {
+    margin-block-start: .35em;
 }
 
-/* list */
-
-#single .page-content ol, #single .page-content ul {
-    margin-bottom: 1.2em;
-    padding-left: 1.5em;
-    list-style-position: inside;
-    opacity: 0.9;
-}
-
-#single .page-content ol li li, #single .page-content ul li li {
-    margin-bottom: 0.5em;
-    padding-left: 1.5em;
+#single .page-content li > :is(ol, ul) {
+    margin-block: .35em 0;
 }
 
 /* sidebar */
@@ -173,7 +168,7 @@
 /* Tags */
 #single aside.tags {
     max-height: 35vh;
-    overflow: scroll;
+    overflow: auto;
 }
 
 #single aside.tags h5 {
@@ -204,7 +199,7 @@
 #single aside.toc {
     padding: .7rem 1rem;
     max-height: 50vh;
-    overflow: scroll;
+    overflow: auto;
 }
 
 #single aside.toc h5 {
@@ -217,19 +212,20 @@
     margin-bottom: 1em;
     padding-left: .5em;
     list-style: none;
-    opacity: 0.9;
-}
+    }
 
 #single aside.toc .toc-content ol li a, #single aside.toc .toc-content ul li a {
-    font-size: 16px;
+    display: block;
+    padding-block: .18rem;
+    font: .92rem/1.45 system-ui, sans-serif;
     text-decoration: none;
     color: var(--text-color);
-    opacity: 0.9;
 }
 
 #single aside.toc .toc-content ol li a:hover, #single aside.toc .toc-content ul li a:hover {
     color: var(--primary-color);
-    opacity: 1.2;
+    text-decoration: underline;
+    text-underline-offset: .15em;
 }
 
 #single aside.toc .toc-content ol li li, #single aside.toc .toc-content ul li li {

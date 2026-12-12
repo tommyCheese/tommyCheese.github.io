@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = 'https://tommycheese.github.io'
 LOCALES = {'zh-CN': '简体中文', 'en': 'English', 'ja': '日本語', 'ru': 'Русский', 'zh-TW': '繁體中文'}
 PREFIX = {locale: '' if locale == 'zh-CN' else '/' + locale for locale in LOCALES}
-UI_REVISION = sha256(b''.join((ROOT / name).read_bytes() for name in ['css/i18n.css','css/gallery.css','images/gallery/charms.svg','js/gallery.mjs','js/i18n.js','js/i18n-messages.js','js/mathjax-config.js','i18n/news.json','i18n/research.json','i18n/editorials.json','scripts/editorials.py','scripts/build_i18n.py','scripts/reading_layout.py','scripts/tag_taxonomy.py','scripts/comments_layout.py','css/reading.css','js/reading.js','css/interaction.css','js/interaction.js','js/search.js','js/comments.js'])).hexdigest()[:12]
+UI_REVISION = sha256(b''.join((ROOT / name).read_bytes() for name in ['css/desk.css','js/desk.js','images/desk-icons.svg','css/i18n.css','css/gallery.css','images/gallery/charms.svg','js/gallery.mjs','js/i18n.js','js/i18n-messages.js','js/mathjax-config.js','i18n/news.json','i18n/research.json','i18n/editorials.json','scripts/editorials.py','scripts/build_i18n.py','scripts/reading_layout.py','scripts/tag_taxonomy.py','scripts/comments_layout.py','css/reading.css','css/single.css','js/reading.js','css/interaction.css','js/interaction.js','js/search.js','js/comments.js'])).hexdigest()[:12]
 source = (ROOT / 'js/i18n-messages.js').read_text()
 MESSAGES = json.loads(source[source.index('{'):source.rindex('}') + 1])
 check_public_content({'news': NEWS, 'research': RESEARCH}, EDITORIAL_DATA, MESSAGES)
@@ -151,6 +151,8 @@ def add_metadata(doc, path, locale, title, description):
     doc.set('data-page-path', path)
     doc.set('data-ui-version', UI_REVISION)
     head = doc.find('head')
+    for stylesheet in head.xpath('link[@href="/css/single.css" or starts-with(@href,"/css/single.css?v=")]'):
+        stylesheet.set('href', '/css/single.css?v=' + UI_REVISION)
     for script in doc.xpath('//script[starts-with(@src,"/js/search.js")]'):
         script.set('src', '/js/search.js?v=' + UI_REVISION)
         script.set('defer', 'defer')
@@ -182,7 +184,16 @@ def add_metadata(doc, path, locale, title, description):
     if not head.xpath('noscript[@id="i18n-no-script"]'):
         fallback=html.Element('noscript',id='i18n-no-script')
         style=html.Element('style')
-        style.text='#navbarContent { display: block !important; } .navbar-toggler { display: none !important; }'
+        style.text = '''
+        #profileHeader .navbar-toggler, #profileHeader .search-trigger, #theme-toggle { display: none !important; }
+        #profileHeader .header-actions { margin-left: auto; }
+        @media (max-width: 999.98px) {
+          body > #profileHeader { position: static; }
+          #navbarContent { display: block; position: static; width: 100%; max-height: none; box-shadow: none; }
+          #navbarContent .navbar-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          #navbarContent .desk-group { grid-column: 1 / -1; }
+        }
+        '''
         fallback.append(style);head.append(fallback)
 
 
