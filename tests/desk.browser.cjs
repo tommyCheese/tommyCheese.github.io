@@ -19,8 +19,22 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8873';
     const visible = selector => page.locator(selector).isVisible();
     const checkWidth = async () => assert.ok(await page.evaluate(() =>
       document.documentElement.scrollWidth <= window.innerWidth), 'horizontal overflow at ' + page.url());
+    const checkScene = async dark => {
+      const scene = await page.locator('#hero .desk-scene').evaluate(async element => {
+        const style = getComputedStyle(element);
+        const image = new Image();
+        image.src = style.backgroundImage.match(/^url\(["']?([^"')]+)/)[1];
+        await image.decode();
+        return [new URL(image.src).pathname, image.naturalWidth, image.naturalHeight, style.filter, style.mixBlendMode];
+      });
+      assert.deepEqual(scene, [
+        dark ? '/images/knowledge-desk-night.webp' : '/images/knowledge-desk.webp',
+        2172, 724, 'none', dark ? 'normal' : 'multiply'
+      ]);
+    };
 
     await visit('/');
+    await checkScene(false);
     const news = '.news-preview[data-news-id]';
     const research = '.news-preview[data-research-id]';
     await page.click('[data-show="research"]');
@@ -50,9 +64,11 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8873';
     await page.keyboard.press('Escape');
     await page.click('#theme-toggle');
     assert.ok(await visible('body.dark'));
+    await checkScene(true);
     await page.click('.language-switch summary');
     await Promise.all([page.waitForURL('**/en/**'), page.click('[data-language="en"]')]);
     assert.ok(await visible('body.dark'));
+    await checkScene(true);
     await page.click('.desk-saved-trigger');
     assert.equal(await page.locator('#desk-saved li a').innerText(), await first.locator('h3').innerText());
     await Promise.all([page.waitForURL('**/en/news/**'), page.click('#desk-saved li a')]);
@@ -79,8 +95,11 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8873';
       await visit('/' + lang + '/');
       await checkWidth();
       assert.ok(await visible('.desk-scene'));
+      await checkScene(true);
       assert.equal(await page.locator('.home-topics .topic-links a').count(), 3);
     }
+    await page.click('#theme-toggle');
+    await checkScene(false);
     assert.deepEqual(errors, []);
     console.log('Passed desk filters, previews, reading list across editions, search, theme, mobile navigation and layout.');
   } finally {

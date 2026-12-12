@@ -174,13 +174,15 @@ html:lang(ru) #navbarContent .nav-link[aria-current="page"] { padding-right: 18p
   inset: 0 0 0 auto;
   width: 77%;
   height: 100%;
-  object-fit: cover;
-  object-position: 72% 28%;
+  background: url("/images/knowledge-desk.webp") 72% 28% / cover no-repeat;
   z-index: -1;
   mix-blend-mode: multiply;
   mask-image: linear-gradient(90deg, transparent 22%, #000 47%);
 }
-.dark .desk-scene { filter: invert(1) hue-rotate(180deg) brightness(.86); mix-blend-mode: screen; }
+.dark .desk-scene {
+  background-image: url("/images/knowledge-desk-night.webp");
+  mix-blend-mode: normal;
+}
 .desk-intro { padding: clamp(30px, 2.85vw, 46px) clamp(24px, 3vw, 48px); }
 #hero.home-intro p { margin: 0; opacity: 1; }
 #hero .desk-kicker {
@@ -507,7 +509,7 @@ body:not(.dark) .content-preview-footer a { color: white; }
 @media (max-width: 1219px) {
   html { --inset: 28px; }
   .desk-intro { padding-inline: 27px; }
-  .desk-scene { width: 74%; object-position: 75% 20%; mask-image: linear-gradient(90deg, transparent 29%, #000 54%); }
+  .desk-scene { width: 74%; background-position: 75% 20%; mask-image: linear-gradient(90deg, transparent 29%, #000 54%); }
   #hero.home-intro .desk-description { max-width: 48%; text-wrap: balance; font-size: .9rem; }
   .desk-stats .desk-icon { display: none; }
   #home-personal { grid-template-columns: minmax(0, 1fr); }
@@ -522,7 +524,7 @@ body:not(.dark) .content-preview-footer a { color: white; }
 @media (min-width: 760px) and (max-width: 1219px) {
   html:not(:lang(zh)) .desk-stats { display: grid; grid-template-columns: max-content max-content; gap: 10px 24px; margin-top: 18px; }
   html:not(:lang(zh)) .desk-stats a + a::before { display: none; }
-  html:not(:lang(zh)) .desk-scene { object-position: 66% 24%; }
+  html:not(:lang(zh)) .desk-scene { background-position: 66% 24%; }
   html:not(:lang(zh)) #home-updates .home-group-heading { flex-wrap: wrap; }
   #home-updates .desk-filters button { padding-inline: 10px; }
 }
@@ -569,7 +571,7 @@ body:not(.dark) .content-preview-footer a { color: white; }
     width: 100%;
     height: clamp(122px, 33vw, 180px);
     mask-image: linear-gradient(0deg, #000 88%, transparent);
-    object-position: right 24%;
+    background-position: right 24%;
   }
   .home-desk :is(h2, #topics-heading) { font-size: 1.17rem; }
   .home-desk .home-group-heading { gap: 7px; }

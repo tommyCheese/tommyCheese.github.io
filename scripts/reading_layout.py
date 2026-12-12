@@ -308,8 +308,8 @@ def enhance_layout(doc, path, locale, articles, messages, revision):
             stats.append(stat)
         intro.append(stats)
         hero.append(intro)
-        hero.append(node('img', src='/images/knowledge-desk.webp', class_='desk-scene', alt='',
-                         width='2172', height='724', fetchpriority='high'))
+        # CSS selects the matching panorama after the initial theme is applied.
+        hero.append(node('div', class_='desk-scene', aria_hidden='true'))
         # Follow the applied theme, including the initial saved/system preference.
         # Bind after the existing theme handler so the image sees the new mode.
         doc.get_element_by_id('theme-toggle').attrib.pop('onclick', None)
