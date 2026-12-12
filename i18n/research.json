@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-05",
+  "updated_at": "2026-11-08",
   "tags": [
     "ai",
     "agents",
@@ -15,6 +15,194 @@
     "data-governance"
   ],
   "items": [
+    {
+      "id": "audited-agent-table-ingestion",
+      "kind": "preprint",
+      "published_at": "2026-11-08",
+      "tags": [
+        "agents",
+        "databases",
+        "data-governance",
+        "papers"
+      ],
+      "source": "Bharatha Rankothge et al. · arXiv 2611.11045v1",
+      "url": "https://arxiv.org/abs/2611.11045v1"
+    },
+    {
+      "id": "pcg-rag-evidence-web-qa",
+      "kind": "preprint",
+      "published_at": "2026-11-08",
+      "tags": [
+        "rag",
+        "agents",
+        "ai",
+        "papers"
+      ],
+      "source": "Linyao Zheng et al. · arXiv 2611.11113v1",
+      "url": "https://arxiv.org/abs/2611.11113v1"
+    },
+    {
+      "id": "pldp-personal-stream-privacy",
+      "kind": "preprint",
+      "published_at": "2026-11-08",
+      "tags": [
+        "data-governance",
+        "security",
+        "papers"
+      ],
+      "source": "Leilei Du et al. · arXiv 2611.11467v1",
+      "url": "https://arxiv.org/abs/2611.11467v1"
+    },
+    {
+      "id": "samyama-sdg-synthetic-keys",
+      "kind": "preprint",
+      "published_at": "2026-11-08",
+      "tags": [
+        "databases",
+        "ontology",
+        "data-governance",
+        "papers",
+        "results"
+      ],
+      "source": "Madhulatha Mandarapu, Sandeep Kunkunuru · arXiv 2611.11295v1",
+      "url": "https://arxiv.org/abs/2611.11295v1"
+    },
+    {
+      "id": "ast-adaptive-semantic-ids",
+      "kind": "conference-paper",
+      "published_at": "2026-11-08",
+      "tags": [
+        "ai",
+        "rag",
+        "papers",
+        "conferences"
+      ],
+      "source": "Guy Hadad, Haggai Roitman, Bracha Shapira · arXiv 2611.11549v1",
+      "url": "https://arxiv.org/abs/2611.11549v1",
+      "venue": "ACM RecSys 2026 · doi:10.1145/3773078.3831756"
+    },
+    {
+      "id": "dm-call-cumulative-verification",
+      "kind": "preprint",
+      "published_at": "2026-11-07",
+      "tags": [
+        "agents",
+        "ai",
+        "papers"
+      ],
+      "source": "Minhyeong Yu, Wonduk Seo, Seunghyun Lee · arXiv 2611.10977v1",
+      "url": "https://arxiv.org/abs/2611.10977v1"
+    },
+    {
+      "id": "dblog-orphan-row-repair",
+      "kind": "preprint",
+      "published_at": "2026-11-07",
+      "tags": [
+        "databases",
+        "data-governance",
+        "systems",
+        "papers"
+      ],
+      "source": "Andreas Andreakis · arXiv 2611.10810v1",
+      "url": "https://arxiv.org/abs/2611.10810v1"
+    },
+    {
+      "id": "routingtrie-eligible-retrieval",
+      "kind": "preprint",
+      "published_at": "2026-11-07",
+      "tags": [
+        "rag",
+        "systems",
+        "papers"
+      ],
+      "source": "Darshan Fofadiya et al. · arXiv 2611.11016v1",
+      "url": "https://arxiv.org/abs/2611.11016v1"
+    },
+    {
+      "id": "yuanbao-reranker-preference-tiers",
+      "kind": "preprint",
+      "published_at": "2026-11-07",
+      "tags": [
+        "ai",
+        "rag",
+        "papers"
+      ],
+      "source": "Hongyuan Xu et al. · arXiv 2611.10405v1",
+      "url": "https://arxiv.org/abs/2611.10405v1"
+    },
+    {
+      "id": "selective-queries-data-formats",
+      "kind": "preprint",
+      "published_at": "2026-11-07",
+      "tags": [
+        "databases",
+        "systems",
+        "papers"
+      ],
+      "source": "Asra Fathima · arXiv 2611.10398v1",
+      "url": "https://arxiv.org/abs/2611.10398v1"
+    },
+    {
+      "id": "lostbench-survey-schema-matching",
+      "kind": "preprint",
+      "published_at": "2026-11-06",
+      "tags": [
+        "databases",
+        "data-governance",
+        "papers"
+      ],
+      "source": "Pratik Pokharel et al. · arXiv 2611.10242v1",
+      "url": "https://arxiv.org/abs/2611.10242v1"
+    },
+    {
+      "id": "mv-ivf-multi-vector-clusters",
+      "kind": "preprint",
+      "published_at": "2026-11-06",
+      "tags": [
+        "rag",
+        "systems",
+        "papers"
+      ],
+      "source": "Kishen N Gowda et al. · arXiv 2611.09040v1",
+      "url": "https://arxiv.org/abs/2611.09040v1"
+    },
+    {
+      "id": "drill-vietnamese-article-lineage",
+      "kind": "conference-paper",
+      "published_at": "2026-11-06",
+      "tags": [
+        "rag",
+        "data-governance",
+        "papers",
+        "conferences"
+      ],
+      "source": "Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen · arXiv 2611.09200v1",
+      "url": "https://arxiv.org/abs/2611.09200v1",
+      "venue": "SOICT 2026 (author-reported acceptance)"
+    },
+    {
+      "id": "sparseup-sparse-encoder-training",
+      "kind": "preprint",
+      "published_at": "2026-11-06",
+      "tags": [
+        "ai",
+        "rag",
+        "papers"
+      ],
+      "source": "Thibault Formal, Pierre Erbacher, Cosimo Rulli · arXiv 2611.09680v1",
+      "url": "https://arxiv.org/abs/2611.09680v1"
+    },
+    {
+      "id": "relief-posts-information-value",
+      "kind": "preprint",
+      "published_at": "2026-11-06",
+      "tags": [
+        "ai",
+        "papers"
+      ],
+      "source": "Christopher D. Molek et al. · arXiv 2611.10158v1",
+      "url": "https://arxiv.org/abs/2611.10158v1"
+    },
     {
       "id": "meta2-task-local-agent-evolution",
       "kind": "preprint",

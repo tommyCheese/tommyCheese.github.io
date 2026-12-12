@@ -45978,6 +45978,3098 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "kde-frameworks-633-batch-copy",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "KDE · Frameworks 6.33.0",
+          "url": "https://kde.org/announcements/frameworks/6/6.33.0/"
+        },
+        {
+          "label": "Phoronix · KDE Frameworks 6.33",
+          "url": "https://www.phoronix.com/news/KDE-Frameworks-6.33"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "把一个项目目录复制到另一块磁盘时，文件管理器要处理的可能是几千个很小的源文件。逐个安排任务、报告状态，再处理同名文件，每一步都有额外开销。KDE 在 12 月 11 日发布的 Frameworks 6.33.0 中调整了这条处理路径。",
+          "sections": [
+            {
+              "heading": "合并文件操作",
+              "paragraphs": [
+                "变化发生在多个应用共用的输入输出框架 KIO。复制任务可以把一串本地文件交给文件工作进程批量处理，减少逐项交接。支持写时复制的文件系统还可以通过共享底层数据块来建立副本，等内容发生变化时再为改动分配空间。这两种优化处理的开销不同。"
+              ]
+            },
+            {
+              "heading": "跟踪进度和冲突",
+              "paragraphs": [
+                "用户在复制途中选了“全部覆盖”，工作进程就需要知道这个决定适用于后续哪些文件。此次更新将批量覆盖、进度报告和中途取消纳入同一套处理逻辑。项目也为批量复制和撤销增加了自动测试。",
+                "另一个变化关系到复制后能否及时搜到文件。Baloo 修复了文件刚创建又立即修改时可能漏掉更新的问题，也调整了待处理队列，减少大量项目入队或更新时重复执行的工作。"
+              ]
+            },
+            {
+              "heading": "检查索引与编辑器",
+              "paragraphs": [
+                "对开发者来说，语法高亮库新增了 Qt 样式表、WebGPU 着色语言和几类 .NET 项目文件的识别规则。要判断本机能否获得上述改进，可以先查看应用使用的框架版本。实际复制时间还取决于磁盘、文件数量以及源目录和目标目录所在的文件系统。发布说明列出了行为变化，未提供统一的提速比例。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "合并文件操作",
+              "跟踪进度和冲突",
+              "检查索引与编辑器"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Moving a project with thousands of small files can spend considerable time coordinating individual operations. KDE addressed that cost in its December 11 release of Frameworks 6.33.0.",
+          "sections": [
+            {
+              "heading": "Group local copies",
+              "paragraphs": [
+                "KIO can hand a run of local files to its worker in one batch. On compatible file systems, reflinks can also let copies share data blocks until a write changes them."
+              ]
+            },
+            {
+              "heading": "Track progress and conflicts",
+              "paragraphs": [
+                "The worker handles progress updates, cancellation and the choice to overwrite all conflicts. Automated tests cover copying a batch and undoing it.",
+                "Baloo also fixes a missed update when a file changes immediately after creation and reduces repeated work in its pending queue."
+              ]
+            },
+            {
+              "heading": "Check search and editing",
+              "paragraphs": [
+                "Editors gain highlighting for WGSL, Qt style sheets and several .NET project formats. To assess copy performance, compare the same directory and disks and check which framework version the application loads."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Group local copies",
+              "Track progress and conflicts",
+              "Check search and editing"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "小さなソースファイルが数千個あるプロジェクトを別のディスクにコピーするときは、データの転送に加え、一件ごとの処理の手配にも時間がかかる。KDE が12月11日に公開した Frameworks 6.33.0 は、この受け渡しを見直した。",
+          "sections": [
+            {
+              "heading": "コピー要求を集約",
+              "paragraphs": [
+                "複数のアプリが利用する入出力基盤 KIO では、連続するローカルファイルをまとめて担当のワーカーに渡せるようになった。対応するファイルシステムでは、書き換えが起きるまでデータブロックを共有する仕組みも利用できる。"
+              ]
+            },
+            {
+              "heading": "進捗と競合を管理",
+              "paragraphs": [
+                "一括処理でも、途中で同名のファイルが見つかった際に利用者が選んだ「すべて上書き」を反映する必要がある。今回の変更は進捗表示や中止にも対応し、コピーと取り消しの動作を確かめる自動テストが加わった。",
+                "コピーの直後にファイルを検索する場面にも変更がある。索引を管理する Baloo は、作成直後に変更が入ると更新を見落とす問題を修正し、処理待ちの項目を追加、更新する際の重複作業を減らした。"
+              ]
+            },
+            {
+              "heading": "検索と編集への影響",
+              "paragraphs": [
+                "構文強調ライブラリは Qt スタイルシート、WGSL、複数の .NET プロジェクトファイルに対応した。手元で効果を比較する場合は、アプリが読み込むライブラリの版を確認したうえで、ファイル数やディスク、コピー先のファイルシステムをそろえると違いを見分けやすい。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "コピー要求を集約",
+              "進捗と競合を管理",
+              "検索と編集への影響"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "При копировании проекта из тысяч небольших файлов часть времени уходит на организацию отдельных заданий. В выпуске KDE Frameworks 6.33.0 от 11 декабря изменился порядок их передачи.",
+          "sections": [
+            {
+              "heading": "Группировка файлов",
+              "paragraphs": [
+                "Библиотека KIO отправляет несколько операций одному обработчику. На совместимых файловых системах копии могут использовать общие блоки данных до первой записи."
+              ]
+            },
+            {
+              "heading": "Прогресс и конфликты",
+              "paragraphs": [
+                "В пакетном режиме учитывается решение заменить все совпадающие файлы. Можно следить за ходом работы и прерывать её.",
+                "Для копирования и отмены добавлены тесты. Индексатор Baloo теперь учитывает изменения сразу после создания файла."
+              ]
+            },
+            {
+              "heading": "Поиск и редакторы",
+              "paragraphs": [
+                "Редакторы получили подсветку WGSL, стилей Qt и проектов .NET. При сравнении скорости важно сохранять одинаковыми набор файлов и диски и учитывать версию библиотек приложения."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Группировка файлов",
+              "Прогресс и конфликты",
+              "Поиск и редакторы"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "把一個專案目錄複製到另一塊磁碟時，檔案管理器要處理的可能是幾千個很小的原始檔。逐個安排任務、報告狀態，再處理同名檔案，每一步都有額外開銷。KDE 在 12 月 11 日釋出的 Frameworks 6.33.0 中調整了這條處理路徑。",
+          "sections": [
+            {
+              "heading": "合併檔案操作",
+              "paragraphs": [
+                "變化發生在多個應用共用的輸入輸出框架 KIO。複製任務可以把一串本機檔案交給檔案工作程序批次處理，減少逐項交接。支援寫時複製的檔案系統還可以透過共享底層資料塊來建立副本，等內容發生變化時再為改動分配空間。這兩種最佳化處理的開銷不同。"
+              ]
+            },
+            {
+              "heading": "跟蹤進度和衝突",
+              "paragraphs": [
+                "使用者在複製途中選了「全部覆蓋」，工作程序就需要知道這個決定適用於後續哪些檔案。此次更新將批次覆蓋、進度報告和中途取消納入同一套處理邏輯。專案也為批次複製和撤銷增加了自動測試。",
+                "另一個變化關係到複製後能否及時搜到檔案。Baloo 修復了檔案剛建立又立即修改時可能漏掉更新的問題，也調整了待處理佇列，減少大量項目入隊或更新時重複執行的工作。"
+              ]
+            },
+            {
+              "heading": "檢查索引與編輯器",
+              "paragraphs": [
+                "對開發者來說，語法突顯函式庫新增了 Qt 樣式表、WebGPU 著色語言和幾類 .NET 專案檔案的識別規則。要判斷本機能否獲得上述改進，可以先檢視應用使用的框架版本。實際複製時間還取決於磁碟、檔案數量以及源目錄和目標目錄所在的檔案系統。釋出說明列出了行為變化，未提供統一的提速比例。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "合併檔案操作",
+              "跟蹤進度和衝突",
+              "檢查索引與編輯器"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "anthropic-december-research-risk-update",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Anthropic · December risk update",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        },
+        {
+          "label": "Alignment Risk Update · PDF",
+          "url": "https://www.anthropic.com/dec-2026-alignment-risk-update"
+        },
+        {
+          "label": "AI R&D Risk Update · PDF",
+          "url": "https://www.anthropic.com/dec-2026-aird-risk-update"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "随着模型开始参与下一代模型的研发，研究团队需要回答两个不同的问题。模型能独立完成多长的研究任务？在能力提高以后，现有评测还有多大把握发现偏离人类意图的行为？Anthropic 在 12 月 10 日分别发布了两份补充报告，更新了今年 8 月的判断。",
+          "sections": [
+            {
+              "heading": "对照两次评级",
+              "paragraphs": [
+                "对自动化研发，公司现在采用“不确定”这一表述。按报告的定义，现有证据已不足以让评估者有把握地把风险归为低，同时评估者认为中等和高两档都过重。这里记录的是团队对风险判断的信心变化，报告没有给出对应的事故概率。"
+              ]
+            },
+            {
+              "heading": "评估研发自动化程度",
+              "paragraphs": [
+                "研究人员提到，内部代号为 Model 7 的系统有时能独立完成一项改进，从提出方案一直做到成果可以直接用于生产。把这些局部改进串成完整的研发流程仍需要人参与，团队尚未实现让模型从零开始训练出下一代系统。",
+                "另一份报告关注模型行为与人类意图之间的偏差。公司称，相比 8 月，这方面的风险有所上升，但仍在低档。评估团队需要判断原有测试对更强模型的覆盖程度，模型权重等关键资产的保护能力也会影响研发自动化的整体风险。"
+              ]
+            },
+            {
+              "heading": "调整训练计划",
+              "paragraphs": [
+                "Anthropic 已把下一款前沿模型启动预训练的时间推迟到明年 1 月，届时还要参考安全和对齐工作的进展。小规模研发、实验性预训练和已有基础模型的后训练继续进行。公司还在试行一项等待期，计划在新模型投入能力研究前留出 14 天进行观察。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "对照两次评级",
+              "评估研发自动化程度",
+              "调整训练计划"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 10 Anthropic updated two parts of its August report. One asks how much of building a successor a model can handle. The other asks how well tests reveal behavior at odds with human intentions.",
+          "sections": [
+            {
+              "heading": "Compare the ratings",
+              "paragraphs": [
+                "The team lost confidence in a low rating for automated R&D. It considered medium or high too strong. The categories carry no numerical probability."
+              ]
+            },
+            {
+              "heading": "Assess autonomy",
+              "paragraphs": [
+                "Internal Model 7 sometimes completes a production-ready improvement on its own. Building an entire successor from scratch still requires people.",
+                "Assessing more capable systems stretches existing alignment tests. Protection of model weights also factors into the R&D assessment."
+              ]
+            },
+            {
+              "heading": "Review training plans",
+              "paragraphs": [
+                "Anthropic deferred its next frontier pretraining run to January, subject to further review. Smaller experiments and post-training continue. It is also trying a 14-day wait before using new models for capability research."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Compare the ratings",
+              "Assess autonomy",
+              "Review training plans"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "AI が次世代のモデル開発に参加するようになると、どれほど長い工程を独力で進められるのかが問題になる。能力が上がったときに、人の意図から外れた行動を従来の試験で見つけられるかも重要だ。Anthropic は12月10日、8月の報告を補う二つの評価を公表した。",
+          "sections": [
+            {
+              "heading": "評価区分の変化",
+              "paragraphs": [
+                "研究開発の自動化について、同社はリスクが低いと言い切るだけの確信を持てなくなったという。一方で中程度や高いという表現は強すぎるとしている。評価区分は判断の確かさを含み、事故の発生確率を数値で示すものではない。"
+              ]
+            },
+            {
+              "heading": "研究の自動化の範囲",
+              "paragraphs": [
+                "社内で Model 7 と呼ぶシステムが、ある改良を最初から最後まで自力で進め、実運用に使える成果を出した例がある。後継モデルを一から作る全工程には依然として人の関与が必要だ。",
+                "意図とのずれを扱う報告では、能力が増したモデルをこれまでの試験で十分に評価できるかに注目した。モデルの重みなど重要な資産の保護も研究開発のリスク判断に影響している。"
+              ]
+            },
+            {
+              "heading": "訓練計画の見直し",
+              "paragraphs": [
+                "次の最先端モデルの事前学習は来年1月まで延期し、安全性の改善状況に応じて再検討する。小規模な実験や既存モデルの事後学習は続ける。新しいモデルを能力向上の研究に使うまで14日間待つ運用も試している。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "評価区分の変化",
+              "研究の自動化の範囲",
+              "訓練計画の見直し"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "10 декабря Anthropic дополнила августовский отчёт. Компания отдельно оценила разработку новых моделей и способность тестов выявлять отклонения от намерений человека.",
+          "sections": [
+            {
+              "heading": "Две оценки",
+              "paragraphs": [
+                "У авторов стало меньше оснований считать риск автоматизации низким. Среднюю и высокую оценки они сочли завышенными. Численной вероятности в этой шкале нет."
+              ]
+            },
+            {
+              "heading": "Границы автоматизации",
+              "paragraphs": [
+                "Внутренняя Model 7 иногда самостоятельно доводит улучшение до внедрения. Для создания следующей модели с нуля всё ещё нужны люди.",
+                "Рост возможностей затрудняет оценку поведения. На оценку риска исследований влияет и защита весов модели."
+              ]
+            },
+            {
+              "heading": "Планы обучения",
+              "paragraphs": [
+                "Компания отложила начало предобучения следующей крупной модели до января с возможностью пересмотра. Малые эксперименты и дообучение продолжаются. Перед применением новых моделей для исследований также пробуют выдерживать 14 дней."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Две оценки",
+              "Границы автоматизации",
+              "Планы обучения"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "隨著模型開始參與下一代模型的研發，研究團隊需要回答兩個不同的問題。模型能獨立完成多長的研究任務？在能力提高以後，現有評測還有多大把握髮現偏離人類意圖的行為？Anthropic 在 12 月 10 日分別釋出了兩份補充報告，更新了今年 8 月的判斷。",
+          "sections": [
+            {
+              "heading": "對照兩次評級",
+              "paragraphs": [
+                "對自動化研發，公司現在採用「不確定」這一表述。按報告的定義，現有證據已不足以讓評估者有把握地把風險歸為低，同時評估者認為中等和高兩檔都過重。這裡記錄的是團隊對風險判斷的信心變化，報告沒有給出對應的事故機率。"
+              ]
+            },
+            {
+              "heading": "評估研發自動化程度",
+              "paragraphs": [
+                "研究人員提到，內部代號為 Model 7 的系統有時能獨立完成一項改進，從提出方案一直做到成果可以直接用於生產。把這些區域性改進串成完整的研發流程仍需要人參與，團隊尚未實現讓模型從零開始訓練出下一代系統。",
+                "另一份報告關注模型行為與人類意圖之間的偏差。公司稱，相比 8 月，這方面的風險有所上升，但仍在低檔。評估團隊需要判斷原有測試對更強模型的覆蓋程度，模型權重等關鍵資產的保護能力也會影響研發自動化的整體風險。"
+              ]
+            },
+            {
+              "heading": "調整訓練計劃",
+              "paragraphs": [
+                "Anthropic 已把下一款前沿模型啟動預訓練的時間推遲到明年 1 月，屆時還要參考安全和對齊工作的進展。小規模研發、實驗性預訓練和已有基礎模型的後訓練繼續進行。公司還在試行一項等待期，計劃在新模型投入能力研究前留出 14 天進行觀察。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "對照兩次評級",
+              "評估研發自動化程度",
+              "調整訓練計劃"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "audited-agent-table-ingestion",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases",
+          "url": "https://arxiv.org/abs/2611.11045v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11045v1",
+          "url": "https://arxiv.org/pdf/2611.11045v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "来自不同团队的表格即使记录同一批对象，也可能分别用行和列表示样本，或者用不同编码指代同一个对象。把它们放进关系数据库之前，先得确定哪些键可以关联，哪些字段需要拆开。一次看似成功的导入可能悄悄改变记录之间的关系。",
+          "sections": [
+            {
+              "heading": "提取表格结构",
+              "paragraphs": [
+                "研究人员让程序先提取文件结构和可追溯的摘要，智能体据此提交格式明确的方案，无需直接读取整份原始数据。程序负责生成 PostgreSQL 建表语句并转换数据，审批权留给负责审核的人。"
+              ]
+            },
+            {
+              "heading": "校验字段含义",
+              "paragraphs": [
+                "校验器提供 39 类检查，分别围绕结构和语义反复核对。四个公开数据集中，有一个在开发阶段留出。20 份初始方案有 9 份触发检查，其中 8 份通过自动迭代修复，剩下一份由审核者修改一行。",
+                "装载阶段会隔离无法归入目标表的行，记录来源，再将暂存区的记录逐行与数据库核对。作者报告，导入的 4,510 万个值在这一步全部对得上。"
+              ]
+            },
+            {
+              "heading": "逐行核对入库结果",
+              "paragraphs": [
+                "团队另行植入了九个数据错误，系统逐一隔离并说明理由，或写入审计日志。两次测试分别检查方案能否通过规则，以及异常能否留下记录。对账一致说明数据搬运完整，字段含义是否恰当仍需要领域人员确认。",
+                "原文索引　Bharatha Rankothge et al.，《Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases》，arXiv 2611.11045v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "提取表格结构",
+              "校验字段含义",
+              "逐行核对入库结果"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Tables can place samples in rows or columns and use different keys for the same object. An import can finish while linking the wrong records.",
+          "sections": [
+            {
+              "heading": "Profile files",
+              "paragraphs": [
+                "Agents saw traceable summaries of files and submitted structured proposals. Code generated PostgreSQL definitions and reshaped the data, subject to human approval."
+              ]
+            },
+            {
+              "heading": "Verify meaning",
+              "paragraphs": [
+                "A verifier used 39 kinds of checks. Across four public datasets, one held out, nine of twenty initial proposals failed. Eight were repaired automatically and one needed a one-line human edit.",
+                "The loader isolated unmatched rows and reconciled staged records against the database. All 45.1 million values matched."
+              ]
+            },
+            {
+              "heading": "Reconcile rows",
+              "paragraphs": [
+                "In a separate test, nine planted errors were quarantined or logged. Reviewing the meaning of fields remains distinct from checking that values survived transfer.",
+                "Bharatha Rankothge et al.. Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases. arXiv 2611.11045v1, submitted November 8, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Profile files",
+              "Verify meaning",
+              "Reconcile rows"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "研究グループごとに試料を行に置いたり列に置いたり、同じ対象を異なる番号で表したりする。データベースに取り込む処理が正常に終わっても、対応する記録を取り違えている可能性がある。",
+          "sections": [
+            {
+              "heading": "表の構造を抽出",
+              "paragraphs": [
+                "研究者はファイルの構造と根拠をたどれる要約を作った。エージェントは元の表全体を読まずに案を提出する。プログラムが PostgreSQL の表定義を生成し、データを変換する。最終的な承認は人が行う。"
+              ]
+            },
+            {
+              "heading": "項目の意味を検証",
+              "paragraphs": [
+                "検証には構造と意味を調べる39種類の検査を使った。公開データ4組のうち1組は開発時に使わず評価用に残した。最初の20案中9案が検査にかかり、8案は自動修正、残りは担当者の1行の修正で解決した。",
+                "格納先が決まらない行を隔離し、出典を記録して作業用の表とデータベースを1行ずつ照合した。取り込んだ4,510万個の値に差はなかった。"
+              ]
+            },
+            {
+              "heading": "取り込み結果を照合",
+              "paragraphs": [
+                "別の試験で意図的に加えた九つの誤りは、理由を付けて隔離するか監査記録に残せた。転送結果の一致に加え、項目の意味の妥当性を専門家が確かめる工程も重要だ。",
+                "論文情報　Bharatha Rankothge et al.「Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases」、arXiv 2611.11045v1、2026年11月8日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "表の構造を抽出",
+              "項目の意味を検証",
+              "取り込み結果を照合"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Образцы могут идти по строкам или столбцам, а коды объектов различаться. Даже завершившийся импорт может неверно связать записи.",
+          "sections": [
+            {
+              "heading": "Описание файлов",
+              "paragraphs": [
+                "Агенты получали краткие описания файлов со ссылками на источник. Код готовил определения таблиц PostgreSQL и преобразовывал данные. Решение принимал человек."
+              ]
+            },
+            {
+              "heading": "Проверка полей",
+              "paragraphs": [
+                "Применили 39 типов проверок к четырём открытым наборам, один оставили для оценки. Из 20 предложений отклонили девять. Восемь исправлены автоматически, одно потребовало правки строки.",
+                "Строки без соответствия отделяли. Сверка с базой подтвердила совпадение всех 45,1 млн значений."
+              ]
+            },
+            {
+              "heading": "Сверка строк",
+              "paragraphs": [
+                "В отдельном опыте девять внесённых ошибок изолировали или записали в журнал. Проверять смысл полей по-прежнему должен специалист.",
+                "Bharatha Rankothge et al.. Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases. arXiv 2611.11045v1, версия от 8 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Описание файлов",
+              "Проверка полей",
+              "Сверка строк"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "來自不同團隊的表格即使記錄同一批物件，也可能分別用列和欄表示樣本，或者用不同編碼指代同一個物件。把它們放進關聯式資料庫之前，先得確定哪些鍵可以關聯，哪些欄位需要拆開。一次看似成功的匯入可能悄悄改變記錄之間的關係。",
+          "sections": [
+            {
+              "heading": "提取表格結構",
+              "paragraphs": [
+                "研究人員讓程式先提取檔案結構和可追溯的摘要，代理程式據此提交格式明確的方案，無需直接讀取整份原始資料。程式負責生成 PostgreSQL 建表語句並轉換資料，審核權留給負責稽核的人。"
+              ]
+            },
+            {
+              "heading": "驗證欄位含義",
+              "paragraphs": [
+                "驗證器提供 39 類檢查，分別圍繞結構和語意反覆核對。四個公開資料集中，有一個在開發階段留出。20 份初始方案有 9 份觸發檢查，其中 8 份透過自動迭代修復，剩下一份由稽核者修改一行。",
+                "裝載階段會隔離無法歸入目標表的列，記錄來源，再將暫存區的記錄逐列與資料庫核對。作者報告，匯入的 4,510 萬個值在這一步全部對得上。"
+              ]
+            },
+            {
+              "heading": "逐列核對入庫結果",
+              "paragraphs": [
+                "團隊另行植入了九個資料錯誤，系統逐一隔離並說明理由，或寫入審計日誌。兩次測試分別檢查方案能否通過規則檢查，以及異常能否留下記錄。對帳一致說明資料搬運完整，欄位含義是否恰當仍需要領域人員確認。",
+                "原文索引　Bharatha Rankothge et al.，《Agents Propose, Code Verifies, Humans Decide: Verified Agentic Ingestion of Heterogeneous Scientific Tables into Relational Databases》，arXiv 2611.11045v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "提取表格結構",
+              "驗證欄位含義",
+              "逐列核對入庫結果"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "pcg-rag-evidence-web-qa",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering",
+          "url": "https://arxiv.org/abs/2611.11113v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11113v1",
+          "url": "https://arxiv.org/pdf/2611.11113v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "假设要查一位作家获得某项奖时的年龄，但问题只给出作品、出生地和奖项名称。找到一本同名书时，作者姓名是很好的搜索关键词。若直接把它当成已经确认的答案，接下来查到的获奖年份和出生日期就可能都指向另一个人。",
+          "sections": [
+            {
+              "heading": "拆分问题",
+              "paragraphs": [
+                "PCG-RAG 将问题拆成有先后依赖的子问题，用有向无环图记录这些依赖。前一步得到的候选姓名可以进入下一轮搜索，同时系统保留尚未得到证实的描述条件，指导它去找缺失的材料。"
+              ]
+            },
+            {
+              "heading": "追查缺失条件",
+              "paragraphs": [
+                "回答子问题时，系统再对照原始提问，区分哪些材料足以确定对象，哪些材料只证明某种关系。最后把支持身份的段落、支持关系的段落和已有依据的中间答案放在一起。",
+                "团队在 BrowseComp-Plus 上测得 71.33% 的准确率，比 WebThinker 高 5.43 个百分点。在 WebWalkerQA 上，准确率为 64.56%，比 DeepHone 高 5.15 个百分点。"
+              ]
+            },
+            {
+              "heading": "合并跨页证据",
+              "paragraphs": [
+                "当团队保留问题拆分，却取消用上游答案具体化后续检索的机制时，两个数据集的准确率分别下降 13.38 和 6.91 个百分点。这个对照显示，中间结果怎样传递会影响后续证据的获取。",
+                "原文索引　Linyao Zheng et al.，《PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering》，arXiv 2611.11113v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "拆分问题",
+              "追查缺失条件",
+              "合并跨页证据"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A book title might suggest a writer whose age at an award ceremony is unknown. A namesake can send every later search in the wrong direction.",
+          "sections": [
+            {
+              "heading": "Split the question",
+              "paragraphs": [
+                "PCG-RAG links dependent questions in a directed acyclic graph. Tentative names guide searches while unresolved clues remain visible."
+              ]
+            },
+            {
+              "heading": "Seek missing clues",
+              "paragraphs": [
+                "The answer stage combines passages identifying the person with passages establishing the relation and supported intermediate results.",
+                "Accuracy beat WebThinker by 5.43 points on BrowseComp-Plus and DeepHone by 5.15 points on WebWalkerQA."
+              ]
+            },
+            {
+              "heading": "Combine evidence",
+              "paragraphs": [
+                "Keeping question decomposition but removing the use of prior answers in later queries cost 13.38 and 6.91 percentage points respectively.",
+                "Linyao Zheng et al.. PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering. arXiv 2611.11113v1, submitted November 8, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Split the question",
+              "Seek missing clues",
+              "Combine evidence"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "作品名、出身地、賞の名前から、ある作家の受賞時の年齢を調べたいとする。同名の本を見つけたとき、著者名は次の検索に使える。ただし早くから同一人物と決めると、生年月日も受賞年も別人の情報を集めかねない。",
+          "sections": [
+            {
+              "heading": "問いを分解",
+              "paragraphs": [
+                "PCG-RAG は問いを分け、先の回答が後の検索に必要になる関係を有向非巡回グラフで表す。仮の名前を次の検索語に使いながら、まだ裏付けのない条件を残し、足りない情報を探す。"
+              ]
+            },
+            {
+              "heading": "未確認の条件を検索",
+              "paragraphs": [
+                "回答を作る段階で元の質問に戻り、人物の特定に役立つ記述と受賞などの関係を示す記述を区別する。最後に両方の文章と裏付けの取れた中間回答をまとめる。",
+                "正解率は BrowseComp-Plus で71.33%と WebThinker を5.43ポイント上回った。WebWalkerQA では64.56%で DeepHone より5.15ポイント高かった。"
+              ]
+            },
+            {
+              "heading": "複数の根拠を統合",
+              "paragraphs": [
+                "問いの分解を残し、先の回答を次の検索に反映する仕組みを外すと、正解率はそれぞれ13.38ポイントと6.91ポイント下がった。",
+                "論文情報　Linyao Zheng et al.「PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering」、arXiv 2611.11113v1、2026年11月8日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "問いを分解",
+              "未確認の条件を検索",
+              "複数の根拠を統合"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Чтобы узнать возраст писателя при вручении премии, можно начать с названия книги. Ошибка в выборе автора уведёт поиск дат в сторону.",
+          "sections": [
+            {
+              "heading": "Разбор вопроса",
+              "paragraphs": [
+                "PCG-RAG связывает подвопросы в ориентированный ациклический граф. Предполагаемое имя уточняет запрос, а неподтверждённые условия остаются открытыми."
+              ]
+            },
+            {
+              "heading": "Поиск сведений",
+              "paragraphs": [
+                "Перед ответом система сопоставляет сведения о личности, факты о связях и проверенные промежуточные выводы.",
+                "На BrowseComp-Plus результат выше, чем у WebThinker, на 5,43 процентного пункта, на WebWalkerQA выше, чем у DeepHone, на 5,15."
+              ]
+            },
+            {
+              "heading": "Сопоставление источников",
+              "paragraphs": [
+                "Когда вопросы по-прежнему разделяли, но перестали уточнять запросы предыдущими ответами, точность упала на 13,38 и 6,91 пункта соответственно.",
+                "Linyao Zheng et al.. PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering. arXiv 2611.11113v1, версия от 8 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Разбор вопроса",
+              "Поиск сведений",
+              "Сопоставление источников"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "假設要查一位作家獲得某項獎時的年齡，但問題只給出作品、出生地和獎項名稱。找到一本同名書時，作者姓名是很好的搜尋關鍵詞。若直接把它當成已經確認的答案，接下來查到的獲獎年份和出生日期就可能都指向另一個人。",
+          "sections": [
+            {
+              "heading": "拆分問題",
+              "paragraphs": [
+                "PCG-RAG 將問題拆成有先後依賴的子問題，用有向無環圖記錄這些依賴。前一步得到的候選姓名可以進入下一輪搜尋，同時系統保留尚未得到證實的描述條件，指導它去找缺失的材料。"
+              ]
+            },
+            {
+              "heading": "追查缺失條件",
+              "paragraphs": [
+                "回答子問題時，系統再對照原始提問，區分哪些材料足以確定物件，哪些材料只證明某種關係。最後把支援身分的段落、支援關係的段落和已有依據的中間答案放在一起。",
+                "團隊在 BrowseComp-Plus 上測得 71.33% 的準確率，比 WebThinker 高 5.43 個百分點。在 WebWalkerQA 上，準確率為 64.56%，比 DeepHone 高 5.15 個百分點。"
+              ]
+            },
+            {
+              "heading": "合併跨頁證據",
+              "paragraphs": [
+                "當團隊保留問題拆分，卻取消用上游答案具體化後續檢索的機制時，兩個資料集的準確率分別下降 13.38 和 6.91 個百分點。這個對照顯示，中間結果怎樣傳遞會影響後續證據的獲取。",
+                "原文索引　Linyao Zheng et al.，《PCG-RAG: Progressive Compositional Grounding for Retrieval-Augmented Generation in Complex Web Question Answering》，arXiv 2611.11113v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "拆分問題",
+              "追查缺失條件",
+              "合併跨頁證據"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "pldp-personal-stream-privacy",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream",
+          "url": "https://arxiv.org/abs/2611.11467v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11467v1",
+          "url": "https://arxiv.org/pdf/2611.11467v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "要连续统计某项功能的使用频率，可以让设备先在本地给上报结果加入随机扰动，再由服务端估算总体比例。用户对连续多少次上报需要一起保护、愿意分配多少隐私预算，可能有不同选择。这会让统计误差的来源更加复杂。",
+          "sections": [
+            {
+              "heading": "设置个人预算",
+              "paragraphs": [
+                "在同一个保护窗口内，参与统计的人太少，样本就很难代表总体。提高参与频率又可能使每次报告分到的预算变少，需要加入更强的扰动。对要求不同的用户统一采用一种抽样规模，很难同时控制这两种误差。"
+              ]
+            },
+            {
+              "heading": "分组安排采样",
+              "paragraphs": [
+                "研究团队允许用户分别指定窗口长度和预算，按组安排每轮参与统计的人数。对于观测噪声较大的组，一种思路是借用预算较宽松组的估计来降低波动。",
+                "如果经常使用某项功能的人也更在意隐私，那么两组的真实频率本来就有差异。过度依赖噪声较小的一组会把估计推向该组。PLPA+ 在融合各组结果时把这种偏差也纳入考虑。"
+              ]
+            },
+            {
+              "heading": "评估跨组偏差",
+              "paragraphs": [
+                "实验的对照是直接扩展到个性化设置的 LDP-IDS。作者报告，在真实数据流和合成数据流上，平均均方误差分别降低 52.3% 和 40.8%。这个指标衡量估计频率与真实频率之间的距离，用户的隐私要求仍由各自的预算和窗口定义。",
+                "原文索引　Leilei Du et al.，《PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream》，arXiv 2611.11467v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "设置个人预算",
+              "分组安排采样",
+              "评估跨组偏差"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Devices can randomize usage reports locally before aggregation. Users may want different budgets and different windows of protected events.",
+          "sections": [
+            {
+              "heading": "Set budgets",
+              "paragraphs": [
+                "Small samples increase sampling error. Reporting more often can leave less privacy budget per report and require more noise."
+              ]
+            },
+            {
+              "heading": "Schedule samples",
+              "paragraphs": [
+                "The team schedules participation separately for each group. Borrowing estimates from a group with a larger budget can reduce variance.",
+                "If frequent users also prefer stronger privacy, the groups have different underlying rates. PLPA+ accounts for bias when sharing estimates."
+              ]
+            },
+            {
+              "heading": "Account for bias",
+              "paragraphs": [
+                "Against personalized LDP-IDS, average mean squared error fell by 52.3% on real and 40.8% on synthetic streams. This metric measures estimation error under the specified privacy choices.",
+                "Leilei Du et al.. PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream. arXiv 2611.11467v1, submitted November 8, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Set budgets",
+              "Schedule samples",
+              "Account for bias"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "機能の利用頻度を継続的に調べる際、各端末で報告に乱数を加え、集計側で全体の割合を推定できる。何回分の報告をまとめて保護するか、どれだけのプライバシー予算を割り当てるかは人によって違う。",
+          "sections": [
+            {
+              "heading": "個別に予算を設定",
+              "paragraphs": [
+                "参加者が少ないと標本のばらつきが大きくなる。一方で報告の頻度を上げると毎回使える予算が減り、より強い雑音が必要になる場合がある。全員に同じ標本数を使うと両者の調整が難しい。"
+              ]
+            },
+            {
+              "heading": "参加人数を調整",
+              "paragraphs": [
+                "研究チームは利用者ごとに期間と予算を設定し、グループ別に各回の参加人数を決めた。予算に余裕があるグループの推定値を使えば、ばらつきを抑えられる場合がある。",
+                "ただし利用頻度の高い人ほど強い保護を求めるなら、元の頻度自体が異なる。PLPA+ はグループの結果を合わせるときにこの偏りを考慮した。"
+              ]
+            },
+            {
+              "heading": "推定の偏りを評価",
+              "paragraphs": [
+                "個別設定に直接対応させた LDP-IDS と比較して、平均二乗誤差は実際のデータ列で52.3%、合成したデータ列で40.8%減った。この指標は設定した保護条件の下で推定値と実際の頻度の差を測る。",
+                "論文情報　Leilei Du et al.「PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream」、arXiv 2611.11467v1、2026年11月8日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "個別に予算を設定",
+              "参加人数を調整",
+              "推定の偏りを評価"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Устройства могут добавлять шум к отчётам об использовании функции. Каждый пользователь выбирает бюджет приватности и число защищаемых событий.",
+          "sections": [
+            {
+              "heading": "Выбор бюджета",
+              "paragraphs": [
+                "Малая выборка увеличивает случайную ошибку. При частых отчётах на каждый может оставаться меньше бюджета, что требует большего шума."
+              ]
+            },
+            {
+              "heading": "Планирование выборки",
+              "paragraphs": [
+                "Авторы планируют участие отдельно для каждой группы. Оценки группы с большим бюджетом помогают уменьшить разброс.",
+                "Если активные пользователи предпочитают более строгую защиту, частоты в группах различаются. PLPA+ учитывает смещение при объединении оценок."
+              ]
+            },
+            {
+              "heading": "Учёт смещения",
+              "paragraphs": [
+                "В сравнении с персонализированной LDP-IDS ошибка снизилась на 52,3% и 40,8% для реальных и синтетических потоков. Метрика описывает точность оценки при заданных условиях.",
+                "Leilei Du et al.. PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream. arXiv 2611.11467v1, версия от 8 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Выбор бюджета",
+              "Планирование выборки",
+              "Учёт смещения"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "要連續統計某項功能的使用頻率，可以讓裝置先在本機給上報結果加入隨機擾動，再由服務端估算總體比例。使用者對連續多少次上報需要一起保護、願意分配多少隱私預算，可能有不同選擇。這會讓統計誤差的來源更加複雜。",
+          "sections": [
+            {
+              "heading": "設定個人預算",
+              "paragraphs": [
+                "在同一個保護視窗內，參與統計的人太少，樣本就很難代表總體。提高參與頻率又可能使每次報告分到的預算變少，需要加入更強的擾動。對要求不同的使用者統一採用一種抽樣規模，很難同時控制這兩種誤差。"
+              ]
+            },
+            {
+              "heading": "分組安排取樣",
+              "paragraphs": [
+                "研究團隊允許使用者分別指定視窗長度和預算，按組安排每輪參與統計的人數。對於觀測噪聲較大的組，一種思路是借用預算較寬鬆組的估計來降低波動。",
+                "如果經常使用某項功能的人也更在意隱私，那麼兩組的真實頻率本來就有差異。過度依賴噪聲較小的一組會把估計推向該組。PLPA+ 在融合各組結果時把這種偏差也納入考慮。"
+              ]
+            },
+            {
+              "heading": "評估跨組偏差",
+              "paragraphs": [
+                "實驗的對照是直接擴充到個人化設定的 LDP-IDS。作者報告，在真實資料流和合成資料流上，平均均方誤差分別降低 52.3% 和 40.8%。這個指標衡量估計頻率與真實頻率之間的距離，使用者的隱私要求仍由各自的預算和視窗定義。",
+                "原文索引　Leilei Du et al.，《PLDP-IDS: Personalized Local Differential Privacy for Infinite Data Stream》，arXiv 2611.11467v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "設定個人預算",
+              "分組安排取樣",
+              "評估跨組偏差"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "samyama-sdg-synthetic-keys",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth",
+          "url": "https://arxiv.org/abs/2611.11295v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11295v1",
+          "url": "https://arxiv.org/pdf/2611.11295v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "生成一张订单表时，每笔订单都要指向存在的顾客，订单时间也应该晚于顾客注册时间。一种常见办法是先生成顾客表，把编号和时间留在内存里供后续抽取。顾客越多，需要保存的数据就越多。",
+          "sections": [
+            {
+              "heading": "声明表间关系",
+              "paragraphs": [
+                "Samyama-SDG 允许使用扩展的 GraphQL 描述记录数量、主键、外键和时间先后关系。编译器把这些声明整理成依赖图，决定各类数据的生成顺序。字段的格式和取值分布也可以分别指定。"
+              ]
+            },
+            {
+              "heading": "按需重算主键",
+              "paragraphs": [
+                "生成子表时，程序先选定父表中的行号，再用相同的随机种子、实体和位置重算对应的值。这样就能在需要时重新得到同一个编号，维护外键引用所需的额外空间不会随父表行数线性增长。",
+                "三套不同结构的 CSV 输出测试中，生成 500 万行用时 676.12 至 808.56 毫秒，进程峰值常驻内存在 31.4 至 35.1 MiB 之间。作者另对 115 万个外键和 90 万项时间约束进行检查，没有发现违反约束的记录。"
+              ]
+            },
+            {
+              "heading": "测量生成开销",
+              "paragraphs": [
+                "输出方式会改变开销。其中一套结构同时写出图关系时，500 万行测试的峰值常驻内存达到 132.3 MiB。估算整项任务的资源需求时，除了外键生成算法，还要算上输出格式和缓冲区。",
+                "原文索引　Madhulatha Mandarapu, Sandeep Kunkunuru，《Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth》，arXiv 2611.11295v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "声明表间关系",
+              "按需重算主键",
+              "测量生成开销"
+            ]
+          }
+        },
+        "en": {
+          "lead": "An order needs an existing customer and a date after registration. Keeping all customer keys and dates in memory grows costly.",
+          "sections": [
+            {
+              "heading": "Declare relationships",
+              "paragraphs": [
+                "Extended GraphQL declarations describe counts, keys and time constraints. The compiler orders dependencies before generation."
+              ]
+            },
+            {
+              "heading": "Recompute keys",
+              "paragraphs": [
+                "Given a parent row number, the generator can reproduce a value from the seed and its position. Resolving foreign keys needs constant extra space.",
+                "At five million CSV rows, peak resident memory ranged from 31.4 to 35.1 MiB. Separate checks found no violations among 1.15 million keys and 900,000 time constraints."
+              ]
+            },
+            {
+              "heading": "Measure resources",
+              "paragraphs": [
+                "Adding graph output for one schema raised peak usage to 132.3 MiB at the same scale. Output buffers matter for the full process.",
+                "Madhulatha Mandarapu, Sandeep Kunkunuru. Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth. arXiv 2611.11295v1, submitted November 8, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Declare relationships",
+              "Recompute keys",
+              "Measure resources"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "注文データを作るとき、注文者は顧客の表に存在し、注文日は登録日より後でなければならない。全ての顧客番号と登録日を保存する方式では顧客数に応じてメモリーが増える。",
+          "sections": [
+            {
+              "heading": "表の関係を宣言",
+              "paragraphs": [
+                "Samyama-SDG は拡張した GraphQL で件数、主キー、外部キー、時刻の前後関係を記述する。コンパイラーは依存関係をグラフにまとめ、データを作る順序を決める。"
+              ]
+            },
+            {
+              "heading": "主キーを再計算",
+              "paragraphs": [
+                "子の表で参照する親の行番号を選び、同じ乱数の種と項目の位置を使って値を再計算する。外部キーを解決するための追加メモリーは親の行数によらず一定になる。",
+                "3種類の表構成で CSV を500万行出力したときの最大常駐メモリーは31.4～35.1 MiB だった。外部キー115万件と時刻の制約90万件の検査では違反が見つからなかった。"
+              ]
+            },
+            {
+              "heading": "資源の使用量を測定",
+              "paragraphs": [
+                "一つの構成でグラフの情報も出力すると、同じ500万行で最大132.3 MiB を使った。処理全体を見積もるには出力形式とバッファーも考慮する必要がある。",
+                "論文情報　Madhulatha Mandarapu, Sandeep Kunkunuru「Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth」、arXiv 2611.11295v1、2026年11月8日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "表の関係を宣言",
+              "主キーを再計算",
+              "資源の使用量を測定"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Заказ должен ссылаться на существующего клиента и датироваться позже регистрации. Хранение всех ключей клиентов требует всё больше памяти.",
+          "sections": [
+            {
+              "heading": "Описание связей",
+              "paragraphs": [
+                "Расширение GraphQL задаёт объёмы, ключи и временные ограничения. Компилятор определяет порядок генерации по графу зависимостей."
+              ]
+            },
+            {
+              "heading": "Расчёт ключей",
+              "paragraphs": [
+                "Зная строку родительской таблицы, программа воспроизводит значение по позиции и начальному состоянию. Объём дополнительной памяти для внешних ключей постоянен.",
+                "На 5 млн строк CSV пик резидентной памяти составил 31,4–35,1 МиБ. При проверке 1,15 млн ключей и 900 тысяч временных условий нарушений не выявили."
+              ]
+            },
+            {
+              "heading": "Затраты памяти",
+              "paragraphs": [
+                "При одновременном выводе графа для одной схемы пик вырос до 132,3 МиБ. Для оценки всего процесса важны и буферы вывода.",
+                "Madhulatha Mandarapu, Sandeep Kunkunuru. Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth. arXiv 2611.11295v1, версия от 8 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Описание связей",
+              "Расчёт ключей",
+              "Затраты памяти"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "生成一張訂單表時，每筆訂單都要指向存在的顧客，訂單時間也應該晚於顧客註冊時間。一種常見辦法是先生成顧客表，把編號和時間留在記憶體裡供後續抽取。顧客越多，需要儲存的資料就越多。",
+          "sections": [
+            {
+              "heading": "宣告表間關係",
+              "paragraphs": [
+                "Samyama-SDG 允許使用擴充的 GraphQL 描述記錄數量、主索引鍵、外部索引鍵和時間先後關係。編譯器把這些宣告整理成依賴圖，決定各類資料的生成順序。欄位的格式和取值分佈也可以分別指定。"
+              ]
+            },
+            {
+              "heading": "按需重算主索引鍵",
+              "paragraphs": [
+                "生成子表時，程式先選定父表中的列號，再用相同的隨機種子、實體和位置重算對應的值。這樣就能在需要時重新得到同一個編號，維護外部索引鍵引用所需的額外空間不會隨父表列數線性增長。",
+                "三套不同結構的 CSV 輸出測試中，生成 500 萬列用時 676.12 至 808.56 毫秒，程序峰值常駐記憶體在 31.4 至 35.1 MiB 之間。作者另對 115 萬個外部索引鍵和 90 萬項時間約束進行檢查，沒有發現違反約束的記錄。"
+              ]
+            },
+            {
+              "heading": "測量生成開銷",
+              "paragraphs": [
+                "輸出方式會改變開銷。其中一套結構同時寫出圖關係時，500 萬列測試的峰值常駐記憶體達到 132.3 MiB。估算整項任務的資源需求時，除了外部索引鍵生成演算法，還要算上輸出格式和緩衝區。",
+                "原文索引　Madhulatha Mandarapu, Sandeep Kunkunuru，《Samyama-SDG: A Declarative GraphQL @count and Regex/Ontology Synthetic Data Compiler with O(1)-Memory Referential Integrity and Causal Ground Truth》，arXiv 2611.11295v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "宣告表間關係",
+              "按需重算主索引鍵",
+              "測量生成開銷"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "ast-adaptive-semantic-ids",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation",
+          "url": "https://arxiv.org/abs/2611.11549v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11549v1",
+          "url": "https://arxiv.org/pdf/2611.11549v1"
+        },
+        {
+          "label": "ACM RecSys 2026",
+          "url": "https://doi.org/10.1145/3773078.3831756"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "生成式推荐模型可以像生成一串词那样，逐段写出一个商品编号。编号开头相同的商品可能属于同一大类，后面几段才逐渐区分用途和细节。这样一来，同一个符号跟在不同前缀后面，其含义也可能随之改变。",
+          "sections": [
+            {
+              "heading": "把编号看成路径",
+              "paragraphs": [
+                "研究团队把编号视作从树根走到叶节点的路径。如果要求每一层的每个节点都分出同样多的子组，品类丰富的分支可能分得太粗，相似度很高的一小组商品却可能被切得过细。"
+              ]
+            },
+            {
+              "heading": "选择分支数量",
+              "paragraphs": [
+                "自适应轮廓树 AST 在每个节点比较几种划分方案。轮廓系数同时考虑商品与本组成员的接近程度，以及它和邻近组的距离。算法据此选择分支数，再向下细分。",
+                "对于交互很少的长尾商品，团队还限制了新分支需要保留的最低概率质量，让模型有足够的训练信号来学习一条路径。实验用每位用户的最后一次交互做测试，倒数第二次做验证。"
+              ]
+            },
+            {
+              "heading": "检验长尾推荐",
+              "paragraphs": [
+                "在五个 Amazon Review 数据集上，相对最强的非 AST 对照，AST-V2 的平均 Recall@10 提高 13.55%，平均 NDCG@10 提高 13.45%。两项结果分别衡量目标商品能否进入前十，以及排在靠前位置的程度。",
+                "原文索引　Guy Hadad, Haggai Roitman, Bracha Shapira，《Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation》，arXiv 2611.11549v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "把编号看成路径",
+              "选择分支数量",
+              "检验长尾推荐"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A recommender generates item identifiers token by token. The same token can take on different meanings after different prefixes.",
+          "sections": [
+            {
+              "heading": "Read IDs as paths",
+              "paragraphs": [
+                "A fixed branching factor may split similar items too finely and leave diverse groups too broad."
+              ]
+            },
+            {
+              "heading": "Select branches",
+              "paragraphs": [
+                "AST compares candidate splits at each node using the silhouette coefficient, which weighs cohesion within groups against separation from nearby groups.",
+                "Constrained variants require a minimum probability mass per branch to preserve training signals for rare items. Each user’s last interaction was held out for testing and the preceding one for validation."
+              ]
+            },
+            {
+              "heading": "Check long-tail items",
+              "paragraphs": [
+                "On five Amazon Review datasets, AST-V2 gained 13.55% in mean Recall@10 and 13.45% in mean NDCG@10 relative to the strongest non-AST comparator.",
+                "Guy Hadad, Haggai Roitman, Bracha Shapira. Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation. arXiv 2611.11549v1, submitted November 8, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Read IDs as paths",
+              "Select branches",
+              "Check long-tail items"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "生成型の推薦モデルは商品を示す識別子を一つずつ記号をつないで作る。先頭が同じ商品は大きな分類を共有し、後ろの記号で用途や細部を分けられる。同じ記号でも前に何が来るかで意味が変わる。",
+          "sections": [
+            {
+              "heading": "識別子を経路として扱う",
+              "paragraphs": [
+                "研究チームは識別子を木の根から末端までの経路として扱った。どの場所でも同じ数に分ける方式では、多様な商品が混じる部分は粗く、似た商品だけの部分は細かくなりすぎる可能性がある。"
+              ]
+            },
+            {
+              "heading": "分岐数を選ぶ",
+              "paragraphs": [
+                "AST は各節点で複数の分割方法を比較する。グループ内の近さと隣のグループからの距離を考慮するシルエット係数に基づいて枝の数を選ぶ。",
+                "利用履歴の少ない商品にも学習の機会を残すため、各枝の確率質量に下限を設ける方式も試した。利用者ごとに最後の行動をテストに、一つ前の行動を検証に使った。"
+              ]
+            },
+            {
+              "heading": "出現の少ない商品を評価",
+              "paragraphs": [
+                "Amazon Review の5データセットで AST-V2 は AST 以外で最良の手法に対し、平均 Recall@10 で13.55%、上位ほど重く評価する平均 NDCG@10 で13.45%の相対的な改善を示した。",
+                "論文情報　Guy Hadad, Haggai Roitman, Bracha Shapira「Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation」、arXiv 2611.11549v1、2026年11月8日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "識別子を経路として扱う",
+              "分岐数を選ぶ",
+              "出現の少ない商品を評価"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Модель рекомендаций генерирует код товара по частям. Смысл очередного символа зависит от предыдущих.",
+          "sections": [
+            {
+              "heading": "Путь в дереве",
+              "paragraphs": [
+                "При постоянном числе ветвей однородные группы могут дробиться слишком сильно, а разнородные оставаться крупными."
+              ]
+            },
+            {
+              "heading": "Число ветвей",
+              "paragraphs": [
+                "AST сравнивает варианты разбиения по коэффициенту силуэта. Он учитывает близость внутри группы и расстояние до соседней.",
+                "Ограничение на минимальную массу вероятности ветви сохраняет обучающие примеры для редких товаров. Последнее взаимодействие пользователя оставили для теста, предпоследнее для проверки."
+              ]
+            },
+            {
+              "heading": "Редкие товары",
+              "paragraphs": [
+                "На пяти наборах Amazon Review средние Recall@10 и NDCG@10 у AST-V2 выросли на 13,55% и 13,45% относительно сильнейшего конкурента вне AST. Вторая метрика учитывает позицию товара.",
+                "Guy Hadad, Haggai Roitman, Bracha Shapira. Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation. arXiv 2611.11549v1, версия от 8 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Путь в дереве",
+              "Число ветвей",
+              "Редкие товары"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "生成式推薦模型可以像生成一串詞那樣，逐段寫出一個商品編號。編號開頭相同的商品可能屬於同一大類，後面幾段才逐漸區分用途和細節。這樣一來，同一個符號跟在不同前綴後面，其含義也可能隨之改變。",
+          "sections": [
+            {
+              "heading": "把編號看成路徑",
+              "paragraphs": [
+                "研究團隊把編號視作從樹根走到葉節點的路徑。如果要求每一層的每個節點都分出同樣多的子組，品類豐富的分支可能分得太粗，相似度很高的一小組商品卻可能被切得過細。"
+              ]
+            },
+            {
+              "heading": "選擇分支數量",
+              "paragraphs": [
+                "自適應輪廓樹 AST 在每個節點比較幾種劃分方案。輪廓係數同時考慮商品與本組成員的接近程度，以及它和鄰近組的距離。演算法據此選擇分支數，再向下細分。",
+                "對於互動很少的長尾商品，團隊還限制了新分支需要保留的最低機率質量，讓模型有足夠的訓練訊號來學習一條路徑。實驗用每位使用者的最後一次互動做測試，倒數第二次做驗證。"
+              ]
+            },
+            {
+              "heading": "檢驗長尾推薦",
+              "paragraphs": [
+                "在五個 Amazon Review 資料集上，相對最強的非 AST 對照，AST-V2 的平均 Recall@10 提高 13.55%，平均 NDCG@10 提高 13.45%。兩項結果分別衡量目標商品能否進入前十，以及排在靠前位置的程度。",
+                "原文索引　Guy Hadad, Haggai Roitman, Bracha Shapira，《Not All Branches Are Equal: Adaptive Semantic ID Construction for Generative Recommendation》，arXiv 2611.11549v1，2026 年 11 月 8 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "把編號看成路徑",
+              "選擇分支數量",
+              "檢驗長尾推薦"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "dm-call-cumulative-verification",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback",
+          "url": "https://arxiv.org/abs/2611.10977v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10977v1",
+          "url": "https://arxiv.org/pdf/2611.10977v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "用户想查询某一天的日程，模型可能选对了函数，却把日期填成另一天。只要两个日期的格式都合法，常规的参数校验就找不出问题。DM-Call 把格式是否合规和调用是否符合用户意图拆开检查。",
+          "sections": [
+            {
+              "heading": "检查参数格式",
+              "paragraphs": [
+                "系统先在本地对照函数定义，核对必填项、类型等约束。另一个决策模型负责判断是否选对了函数，以及参数是否表达了请求中的条件。整个核对环节都可以在真正调用外部服务之前完成。"
+              ]
+            },
+            {
+              "heading": "判断调用意图",
+              "paragraphs": [
+                "如果候选没有通过，生成模型能看到之前多次尝试留下的格式错误、判断标签和置信信息。这样，模型在修改某个参数时仍能参考前一次选择函数的判断，已经通过的候选则可以结束重试。",
+                "作者用 BFCL 的 3,035 个单轮 Python 样例评测四个生成模型，样例中也有无需调用的请求。与直接生成相比，gpt-5-nano 的整体准确率提高了 10.5 个百分点。"
+              ]
+            },
+            {
+              "heading": "用反馈重试",
+              "paragraphs": [
+                "在 API-Bank 的 156 个首次调用样例中，提升幅度较小，部分组合由其他方法领先。校验和重试需要额外推理时间。选择重试次数时，除了平均耗时，也要看少数需要反复修改的请求会等多久。",
+                "原文索引　Minhyeong Yu, Wonduk Seo, Seunghyun Lee，《DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback》，arXiv 2611.10977v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "检查参数格式",
+              "判断调用意图",
+              "用反馈重试"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A calendar request can specify the wrong day in a perfectly valid date format. Type checking alone will miss it.",
+          "sections": [
+            {
+              "heading": "Validate the schema",
+              "paragraphs": [
+                "DM-Call validates required fields locally. A separate model judges the function choice and arguments against the request."
+              ]
+            },
+            {
+              "heading": "Check intent",
+              "paragraphs": [
+                "Rejected attempts leave a history of schema errors, verdicts and probabilities for the next revision. No external tool needs to run during these checks.",
+                "The team evaluated four generators on 3,035 single-turn Python cases from BFCL, including requests requiring no call. The gain for gpt-5-nano was 10.5 percentage points."
+              ]
+            },
+            {
+              "heading": "Revise the call",
+              "paragraphs": [
+                "Gains were smaller on 156 first calls from API-Bank, where other methods led some comparisons. Retry limits affect both typical and long waits.",
+                "Minhyeong Yu, Wonduk Seo, Seunghyun Lee. DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback. arXiv 2611.10977v1, submitted November 7, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Validate the schema",
+              "Check intent",
+              "Revise the call"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "予定を調べる関数を正しく選んでも、利用者が指定した日とは違う日付を渡すことがある。どちらも書式が正しければ型の検査を通過する。DM-Call は書式と依頼内容の両方を実行前に確認する。",
+          "sections": [
+            {
+              "heading": "書式を確認",
+              "paragraphs": [
+                "まず関数の定義を参照し、必須項目や型をローカルで調べる。別のモデルが関数の選択が妥当か、引数が依頼の条件に合うかをそれぞれ判断する。確認のために実際のサービスを呼び出す必要はない。"
+              ]
+            },
+            {
+              "heading": "依頼の意図と照合",
+              "paragraphs": [
+                "候補が却下されると、過去の試行で見つかった書式の誤り、判定結果、確率をまとめて生成モデルに渡す。引数を直す際に以前の関数選択の評価も参照できる。",
+                "研究チームは BFCL の単一ターンの Python 問題3,035件で四つの生成モデルを比較した。呼び出しが不要な例も含む。gpt-5-nano は直接生成より正解率が10.5ポイント上がった。"
+              ]
+            },
+            {
+              "heading": "判定を使って修正",
+              "paragraphs": [
+                "API-Bank の初回呼び出し156件では改善が小さく、他の方法が上回る場合もあった。再試行の上限を決める際には平均時間に加え、修正が重なる場合の待ち時間も重要になる。",
+                "論文情報　Minhyeong Yu, Wonduk Seo, Seunghyun Lee「DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback」、arXiv 2611.10977v1、2026年11月7日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "書式を確認",
+              "依頼の意図と照合",
+              "判定を使って修正"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Модель может выбрать верную функцию календаря и указать другой день. Оба значения соответствуют формату даты.",
+          "sections": [
+            {
+              "heading": "Проверка формата",
+              "paragraphs": [
+                "DM-Call локально проверяет типы и обязательные поля. Отдельная модель оценивает выбор функции и соответствие аргументов запросу."
+              ]
+            },
+            {
+              "heading": "Сверка с запросом",
+              "paragraphs": [
+                "При отказе генератор получает историю ошибок, решений и вероятностей. Во время проверки внешний сервис не вызывается.",
+                "На 3 035 одношаговых заданиях Python из BFCL сравнили четыре генератора. Были и примеры без вызова. Прирост gpt-5-nano составил 10,5 процентного пункта."
+              ]
+            },
+            {
+              "heading": "Повторная попытка",
+              "paragraphs": [
+                "На 156 первых вызовах API-Bank эффект скромнее, в части сравнений лидируют другие методы. При выборе числа попыток важна и задержка самых долгих запросов.",
+                "Minhyeong Yu, Wonduk Seo, Seunghyun Lee. DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback. arXiv 2611.10977v1, версия от 7 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Проверка формата",
+              "Сверка с запросом",
+              "Повторная попытка"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "使用者想查詢某一天的日程，模型可能選對了函式，卻把日期填成另一天。只要兩個日期的格式都合法，一般的參數驗證就找不出問題。DM-Call 把格式是否合規和呼叫是否符合使用者意圖拆開檢查。",
+          "sections": [
+            {
+              "heading": "檢查參數格式",
+              "paragraphs": [
+                "系統先在本機對照函式定義，核對必填項、型別等約束。另一個決策模型負責判斷是否選對了函式，以及參數是否表達了請求中的條件。整個核對環節都可以在真正呼叫外部服務之前完成。"
+              ]
+            },
+            {
+              "heading": "判斷呼叫意圖",
+              "paragraphs": [
+                "如果候選沒有通過，生成模型能看到之前多次嘗試留下的格式錯誤、判斷標籤和置信資訊。這樣，模型在修改某個參數時仍能參考前一次選擇函式的判斷，已經通過的候選則可以結束重試。",
+                "作者用 BFCL 的 3,035 個單輪 Python 樣例評測四個生成模型，樣例中也有無需呼叫的請求。與直接生成相比，gpt-5-nano 的整體準確率提高了 10.5 個百分點。"
+              ]
+            },
+            {
+              "heading": "用回饋重試",
+              "paragraphs": [
+                "在 API-Bank 的 156 個首次呼叫樣例中，提升幅度較小，部分組合由其他方法領先。驗證和重試需要額外推理時間。選擇重試次數時，除了平均耗時，也要看少數需要反覆修改的請求會等多久。",
+                "原文索引　Minhyeong Yu, Wonduk Seo, Seunghyun Lee，《DM-Call: Decision-Model-Guided Function Calling with Cumulative Verification Feedback》，arXiv 2611.10977v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "檢查參數格式",
+              "判斷呼叫意圖",
+              "用回饋重試"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "dblog-orphan-row-repair",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines",
+          "url": "https://arxiv.org/abs/2611.10810v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10810v1",
+          "url": "https://arxiv.org/pdf/2611.10810v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "源库里一条商品记录已经删除，搜索结果却仍能找到它。如果下游曾漏掉删除事件，重新同步所有现存记录也可能修不好这处偏差。因为源表中已经没有这行数据，再扫描一遍也发不出覆盖它的更新。",
+          "sections": [
+            {
+              "heading": "定位多余记录",
+              "paragraphs": [
+                "DBLog 把表切成若干小块，让快照读取和变更日志交错进行。传统快照可以补齐缺行或改正字段值。论文进一步利用每块数据隐含的另一条信息，即在这次读取的主键范围里，哪些键没有出现。"
+              ]
+            },
+            {
+              "heading": "核对主键范围",
+              "paragraphs": [
+                "扩展方案用新事件把这项信息传给下游，由下游移除范围内多余的行。另一种做法是让外部比对程序提交可疑主键，连接器再独立查询源库，只对确认缺失的键发出修复事件。",
+                "并发写入使判断变得复杂。某个键可能恰好在扫描期间被重新插入。DBLog 用日志中的前后两个标记界定读取窗口，识别期间发生过变更的键，协调快照与实时事件的顺序。"
+              ]
+            },
+            {
+              "heading": "验证并发修复",
+              "paragraphs": [
+                "作者建议结合周期扫描与按需核查，并用两套形式化工具检查算法在给定假设下能否避免错误修复、最终消除差异。部署前还需要结合真实的写入速率和主键分布，测量扫描给源库与下游带来的负担。",
+                "原文索引　Andreas Andreakis，《Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines》，arXiv 2611.10810v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "定位多余记录",
+              "核对主键范围",
+              "验证并发修复"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A deleted product can remain searchable after a missed delete. Copying every surviving row again leaves that stale entry untouched.",
+          "sections": [
+            {
+              "heading": "Locate stale rows",
+              "paragraphs": [
+                "DBLog interleaves chunks of a snapshot with a change log. Each range read also reveals which keys are absent."
+              ]
+            },
+            {
+              "heading": "Check missing keys",
+              "paragraphs": [
+                "An event conveys that absence to the destination. Alternatively, an external checker can submit suspect keys for the connector to verify against the source.",
+                "A key may be reinserted during a scan. Log markers bracket the read so the process can account for concurrent changes."
+              ]
+            },
+            {
+              "heading": "Reconcile concurrent changes",
+              "paragraphs": [
+                "The author recommends combining scheduled scans with targeted checks. The proofs concern correctness under modeled assumptions. Measuring the load on a live database requires workload tests.",
+                "Andreas Andreakis. Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines. arXiv 2611.10810v1, submitted November 7, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Locate stale rows",
+              "Check missing keys",
+              "Reconcile concurrent changes"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "商品を削除したのに検索結果には残っている。削除の通知を同期先が受け取れなかった場合、元の表の全行をもう一度送っても、すでに消えた行については何も届かない。",
+          "sections": [
+            {
+              "heading": "残った行を特定",
+              "paragraphs": [
+                "DBLog は表を小さな範囲に分けて読み、変更ログの処理と交互に進める。従来の方式で欠落した行や値の違いを直せる。著者はさらに、読んだ範囲に存在しなかったキーも特定できる点に着目した。"
+              ]
+            },
+            {
+              "heading": "キーの不在を確認",
+              "paragraphs": [
+                "新しいイベントで不在の情報を送り、同期先に余分な行を削除させる。外部の照合処理が疑わしいキーを提示し、コネクターが元の表で存在を調べ直してから通知する方式もある。",
+                "読み取り中に同じキーが再び挿入される可能性もある。DBLog はログ上の二つの目印で読み取り区間を囲み、その間に更新されたキーを識別して変更の順序を保つ。"
+              ]
+            },
+            {
+              "heading": "同時更新を考慮",
+              "paragraphs": [
+                "著者は定期走査と個別照合の併用を勧める。形式検証で扱ったのは仮定の下での処理の正しさと収束であり、実際の負荷は書き込み頻度やキーの分布に応じて測る必要がある。",
+                "論文情報　Andreas Andreakis「Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines」、arXiv 2611.10810v1、2026年11月7日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "残った行を特定",
+              "キーの不在を確認",
+              "同時更新を考慮"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Если индекс пропустил удаление товара, повторная передача всех оставшихся строк ничего не изменит. Удалённой записи в источнике уже нет.",
+          "sections": [
+            {
+              "heading": "Поиск лишних строк",
+              "paragraphs": [
+                "DBLog чередует чтение частей таблицы с обработкой журнала. Выборка по диапазону позволяет установить и отсутствие ключей."
+              ]
+            },
+            {
+              "heading": "Проверка ключей",
+              "paragraphs": [
+                "Новое событие сообщает получателю, какие строки удалить. Внешняя проверка также может передать подозрительные ключи для сверки с источником.",
+                "Во время чтения ключ может появиться снова. Метки в журнале выделяют интервал, в котором нужно учесть конкурентные изменения."
+              ]
+            },
+            {
+              "heading": "Параллельные изменения",
+              "paragraphs": [
+                "Автор предлагает сочетать периодические обходы с точечными проверками. Доказательства зависят от условий модели. Нагрузку на базу данных нужно измерять отдельно.",
+                "Andreas Andreakis. Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines. arXiv 2611.10810v1, версия от 7 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Поиск лишних строк",
+              "Проверка ключей",
+              "Параллельные изменения"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "源庫裡一條商品記錄已經刪除，搜尋結果卻仍能找到它。如果下游曾漏掉刪除事件，重新同步所有現存記錄也可能修不好這處偏差。因為源表中已經沒有這列資料，再掃描一遍也發不出覆蓋它的更新。",
+          "sections": [
+            {
+              "heading": "定位多餘記錄",
+              "paragraphs": [
+                "DBLog 把表切成若干小塊，讓快照讀取和變更日誌交錯進行。傳統快照可以補齊缺列或改正欄位值。論文進一步利用每塊資料隱含的另一條資訊，即在這次讀取的主索引鍵範圍裡，哪些鍵沒有出現。"
+              ]
+            },
+            {
+              "heading": "核對主索引鍵範圍",
+              "paragraphs": [
+                "擴充方案用新事件把這項資訊傳給下游，由下游移除範圍內多餘的列。另一種做法是讓外部比對程式提交可疑主索引鍵，聯結器再獨立查詢源庫，只對確認缺失的鍵發出修復事件。",
+                "併發寫入使判斷變得複雜。某個鍵可能恰好在掃描期間被重新插入。DBLog 用日誌中的前後兩個標記界定讀取視窗，識別期間發生過變更的鍵，協調快照與實時事件的順序。"
+              ]
+            },
+            {
+              "heading": "驗證併發修復",
+              "paragraphs": [
+                "作者建議結合週期掃描與按需核查，並用兩套形式化工具檢查演算法在給定假設下能否避免錯誤修復、最終消除差異。部署前還需要結合真實的寫入速率和主索引鍵分佈，測量掃描給源庫與下游帶來的負擔。",
+                "原文索引　Andreas Andreakis，《Extending DBLog-Based Incremental Snapshots to Handle Orphan Rows in CDC Pipelines》，arXiv 2611.10810v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "定位多餘記錄",
+              "核對主索引鍵範圍",
+              "驗證併發修復"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "routingtrie-eligible-retrieval",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "RoutingTrie: Metadata Routing for Constrained Generative Retrieval",
+          "url": "https://arxiv.org/abs/2611.11016v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.11016v1",
+          "url": "https://arxiv.org/pdf/2611.11016v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "在商品目录中检索时，用户可能已经指定了某个类别。生成式检索逐步写出代表商品的语义编号，每一步只保留得分较高的几条路径。如果等编号全部生成后再过滤，前几轮留给其他类别的位置就很难补回来。",
+          "sections": [
+            {
+              "heading": "定位筛选损失",
+              "paragraphs": [
+                "目录的前缀树记录哪些编号确实存在。RoutingTrie 在同一棵树旁为不同元数据字段建立索引，让系统在选择下一段编号之前，先查看每条分支下面有没有请求所需的字段值。"
+              ]
+            },
+            {
+              "heading": "检查候选分支",
+              "paragraphs": [
+                "当一种取值覆盖许多分支时，按位记录是否出现可能更省空间。对于少见的取值，只列出相关位置往往更紧凑。作者给出计算存储开销的方法，帮助不同字段选择表示方式。",
+                "解码器把各字段的检查结果合并成一组允许继续探索的标记，再从中选出值得保留的路径。团队用可调节数据分布的 ShopTrie 合成基准，分别测量索引大小以及在 CPU 和 GPU 上检查分支的耗时。"
+              ]
+            },
+            {
+              "heading": "回放真实请求",
+              "paragraphs": [
+                "生产请求回放中，目标项进入前 100 名的比例提高了 28.6 个百分点，达到 96.1%，延迟增加 1.1 毫秒。前者反映给定请求能否找回目标，评估实际使用体验还要看它在这一百项中的具体位置。",
+                "原文索引　Darshan Fofadiya et al.，《RoutingTrie: Metadata Routing for Constrained Generative Retrieval》，arXiv 2611.11016v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "定位筛选损失",
+              "检查候选分支",
+              "回放真实请求"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A shopper may specify a category. If a model filters only after generating item identifiers, other categories can occupy most of its limited search paths.",
+          "sections": [
+            {
+              "heading": "Identify wasted slots",
+              "paragraphs": [
+                "RoutingTrie augments one shared prefix tree with indexes that indicate which field values occur below each edge."
+              ]
+            },
+            {
+              "heading": "Probe branches",
+              "paragraphs": [
+                "Dense bitsets can suit common values. Sparse lists store only matching positions and can save space for rare values.",
+                "Combined checks guide selection of the next paths. Synthetic ShopTrie tests measured storage and CPU and GPU probe costs."
+              ]
+            },
+            {
+              "heading": "Replay requests",
+              "paragraphs": [
+                "In production replay, the target appeared in the top 100 on 96.1% of requests, up 28.6 percentage points, with 1.1 ms added latency. Its exact rank within those results is a separate question.",
+                "Darshan Fofadiya et al.. RoutingTrie: Metadata Routing for Constrained Generative Retrieval. arXiv 2611.11016v1, submitted November 7, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Identify wasted slots",
+              "Probe branches",
+              "Replay requests"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "商品を探す人がすでにカテゴリーを指定しているとする。生成型検索は商品を表す識別子を少しずつ作り、各段階で有力な候補だけを残す。最後に絞り込むと、別のカテゴリーに使った枠を後から取り戻すのは難しい。",
+          "sections": [
+            {
+              "heading": "候補が減る原因",
+              "paragraphs": [
+                "接頭辞木には商品目録に存在する識別子が記録されている。RoutingTrie は共通の木に項目別の索引を添え、枝の先に指定した値があるかを次の候補を選ぶ前に調べる。"
+              ]
+            },
+            {
+              "heading": "枝ごとに条件を照合",
+              "paragraphs": [
+                "多くの枝に現れる値には、該当の有無をビットで記録する方式が向く。一方、まれな値は該当する位置だけを並べた方が容量を節約できる場合がある。",
+                "各項目の判定をまとめて候補の選択に使う。合成データの ShopTrie では、値の分布を変えて索引の容量と CPU、GPU での照合時間を測定した。"
+              ]
+            },
+            {
+              "heading": "実際の要求を再生",
+              "paragraphs": [
+                "実運用の要求を再生した評価では、目当ての商品が上位100件に入る割合が28.6ポイント上昇して96.1%になり、遅延は1.1ミリ秒増えた。その中で何位に並ぶかは別の指標で調べる必要がある。",
+                "論文情報　Darshan Fofadiya et al.「RoutingTrie: Metadata Routing for Constrained Generative Retrieval」、arXiv 2611.11016v1、2026年11月7日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "候補が減る原因",
+              "枝ごとに条件を照合",
+              "実際の要求を再生"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Покупатель может указать категорию заранее. Если фильтровать готовые идентификаторы, другие категории займут часть ограниченных мест ещё при генерации.",
+          "sections": [
+            {
+              "heading": "Потеря кандидатов",
+              "paragraphs": [
+                "RoutingTrie дополняет общее префиксное дерево индексами значений, встречающихся под каждой ветвью."
+              ]
+            },
+            {
+              "heading": "Проверка ветвей",
+              "paragraphs": [
+                "Для частых значений подходят битовые наборы. Для редких выгоднее хранить список подходящих позиций.",
+                "Совместный результат проверок определяет, какие пути оставить. На синтетическом ShopTrie измерили объём индекса и время проверки на CPU и GPU."
+              ]
+            },
+            {
+              "heading": "Повтор запросов",
+              "paragraphs": [
+                "В воспроизведении рабочих запросов цель попала в первую сотню в 96,1% случаев. Выигрыш составил 28,6 процентного пункта при дополнительных 1,1 мс. Позицию внутри сотни нужно оценивать отдельно.",
+                "Darshan Fofadiya et al.. RoutingTrie: Metadata Routing for Constrained Generative Retrieval. arXiv 2611.11016v1, версия от 7 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Потеря кандидатов",
+              "Проверка ветвей",
+              "Повтор запросов"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "在商品目錄中檢索時，使用者可能已經指定了某個類別。生成式檢索逐步寫出代表商品的語意編號，每一步只保留得分較高的幾條路徑。如果等編號全部生成後再過濾，前幾輪留給其他類別的位置就很難補回來。",
+          "sections": [
+            {
+              "heading": "定位篩選損失",
+              "paragraphs": [
+                "目錄的前綴樹記錄哪些編號確實存在。RoutingTrie 在同一棵樹旁為不同後設資料欄位建立索引，讓系統在選擇下一段編號之前，先檢視每條分支下面有沒有請求所需的欄位值。"
+              ]
+            },
+            {
+              "heading": "檢查候選分支",
+              "paragraphs": [
+                "當一種取值覆蓋許多分支時，按位記錄是否出現可能更省空間。對於少見的取值，只列出相關位置往往更緊湊。作者給出計算儲存開銷的方法，幫助不同欄位選擇表示方式。",
+                "解碼器把各欄位的檢查結果合併成一組允許繼續探索的標記，再從中選出值得保留的路徑。團隊用可調節資料分佈的 ShopTrie 合成基準，分別測量索引大小以及在 CPU 和 GPU 上檢查分支的耗時。"
+              ]
+            },
+            {
+              "heading": "回放真實請求",
+              "paragraphs": [
+                "重播正式環境的請求中，目標項進入前 100 名的比例提高了 28.6 個百分點，達到 96.1%，延遲增加 1.1 毫秒。前者反映給定請求能否找回目標，評估實際使用體驗還要看它在這一百項中的具體位置。",
+                "原文索引　Darshan Fofadiya et al.，《RoutingTrie: Metadata Routing for Constrained Generative Retrieval》，arXiv 2611.11016v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "定位篩選損失",
+              "檢查候選分支",
+              "回放真實請求"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "yuanbao-reranker-preference-tiers",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking",
+          "url": "https://arxiv.org/abs/2611.10405v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10405v1",
+          "url": "https://arxiv.org/pdf/2611.10405v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "搜索引擎已经找到一批包含关键词的文档，下一步要把真正回答问题的材料放在前面。难点常常出现在两篇都不够准确的候选之间。一篇可能只缺少关键条件，另一篇则只是碰巧提到了同一个名词。",
+          "sections": [
+            {
+              "heading": "从文档构造问题",
+              "paragraphs": [
+                "Yuanbao-Reranker 团队从文档出发，有时先提炼答案再编写问题，有时指定问题类型。随后检查文档是否支持答案、去除语义重复的样本，并按资料来源和长度分配名额，避免某一类文本占据训练集。"
+              ]
+            },
+            {
+              "heading": "区分近似答案",
+              "paragraphs": [
+                "研究人员从真实检索结果中挑选三档难度的干扰文档，尽量剔除可能同样正确的候选。每组由一个正例和三个负例组成，共整理出 275 万组。",
+                "模型既学习给单篇文档打分，也学习候选之间至少应拉开多少分。两篇负例同样参与比较。当分差已经达到要求，这部分训练就停止推动两者继续分开。"
+              ]
+            },
+            {
+              "heading": "比较模型规模",
+              "paragraphs": [
+                "论文汇总中文、多语言、英文、长文档和代码检索的结果。基于 Qwen3 的 0.6B、4B 和 8B 版本分别得到 70.96、73.63 和 74.21 分。用于提供训练偏好的 8B 教师模型得分为 72.68，与最终训练出的同规模版本分开列出。",
+                "原文索引　Hongyuan Xu et al.，《Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking》，arXiv 2611.10405v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "从文档构造问题",
+              "区分近似答案",
+              "比较模型规模"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Two imperfect documents can differ sharply. One may omit a condition while the other merely shares a keyword.",
+          "sections": [
+            {
+              "heading": "Generate questions",
+              "paragraphs": [
+                "The team generated questions from source texts, checked answer support, removed near duplicates and balanced sources and lengths."
+              ]
+            },
+            {
+              "heading": "Rank distractors",
+              "paragraphs": [
+                "Each group paired one positive with three negatives of varying difficulty drawn from retrieval results.",
+                "Training combines relevance scores with minimum score gaps, including between negatives. A pair stops attracting a penalty when the gap is large enough."
+              ]
+            },
+            {
+              "heading": "Compare model sizes",
+              "paragraphs": [
+                "Across Chinese, multilingual, English, long-document and code retrieval, the 0.6B, 4B and 8B variants scored 70.96, 73.63 and 74.21. The separate 8B teacher scored 72.68.",
+                "Hongyuan Xu et al.. Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking. arXiv 2611.10405v1, submitted November 7, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Generate questions",
+              "Rank distractors",
+              "Compare model sizes"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "検索で見つかった文書を並べ直すとき、正解以外の候補にも差がある。条件を一つだけ満たさない文書と、たまたま同じ単語が出てくるだけの文書をどう区別するかが課題になる。",
+          "sections": [
+            {
+              "heading": "文書から質問を生成",
+              "paragraphs": [
+                "研究チームは先に答えを抽出したり、質問の種類を指定したりして文書から問いを作った。本文で答えを裏付けられるかを確認し、意味の重なる例を除き、出典と長さの偏りを抑えた。"
+              ]
+            },
+            {
+              "heading": "紛らわしい候補を比較",
+              "paragraphs": [
+                "実際の検索結果から正解の可能性があるものを外し、難易度の違う三つの負例を選んだ。一つの正例と合わせて計275万組を用意した。",
+                "個々の文書の関連度と同時に、候補間に最低限必要な点差を学ばせる。負例同士も比較し、十分な差がついた組にはそれ以上の差を求めない。"
+              ]
+            },
+            {
+              "heading": "規模別に評価",
+              "paragraphs": [
+                "中国語、多言語、英語、長文、コードの検索を総合すると、Qwen3 ベースの0.6B、4B、8B 版は順に70.96、73.63、74.21点だった。学習に使った8B の教師モデルの得点は72.68だった。",
+                "論文情報　Hongyuan Xu et al.「Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking」、arXiv 2611.10405v1、2026年11月7日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "文書から質問を生成",
+              "紛らわしい候補を比較",
+              "規模別に評価"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Из двух неполных ответов один может упускать всего одно условие, а второй лишь содержать знакомое слово.",
+          "sections": [
+            {
+              "heading": "Создание вопросов",
+              "paragraphs": [
+                "Авторы составили вопросы по текстам, проверили подтверждение ответов, убрали повторы и выровняли распределение источников и длины."
+              ]
+            },
+            {
+              "heading": "Сравнение кандидатов",
+              "paragraphs": [
+                "К одному верному документу добавили три неподходящих разной сложности из реальной выдачи.",
+                "Модель учится оценивать документ и выдерживать минимальную разницу баллов даже между неверными ответами. При достаточном разрыве штраф исчезает."
+              ]
+            },
+            {
+              "heading": "Оценка моделей",
+              "paragraphs": [
+                "В поиске на китайском, английском и других языках, по длинным текстам и коду версии 0,6B, 4B и 8B набрали 70,96, 73,63 и 74,21 балла. Отдельная модель-учитель 8B получила 72,68.",
+                "Hongyuan Xu et al.. Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking. arXiv 2611.10405v1, версия от 7 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Создание вопросов",
+              "Сравнение кандидатов",
+              "Оценка моделей"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "搜尋引擎已經找到一批包含關鍵詞的文件，下一步要把真正回答問題的材料放在前面。難點常常出現在兩篇都不夠準確的候選之間。一篇可能只缺少關鍵條件，另一篇則只是碰巧提到了同一個名詞。",
+          "sections": [
+            {
+              "heading": "從文件構造問題",
+              "paragraphs": [
+                "Yuanbao-Reranker 團隊從文件出發，有時先提煉答案再編寫問題，有時指定問題型別。隨後檢查文件是否支援答案、去除語意重複的樣本，並按資料來源和長度分配名額，避免某一類文字佔據訓練集。"
+              ]
+            },
+            {
+              "heading": "區分近似答案",
+              "paragraphs": [
+                "研究人員從真實檢索結果中挑選三檔難度的干擾文件，儘量剔除可能同樣正確的候選。每組由一個正例和三個負例組成，共整理出 275 萬組。",
+                "模型既學習給單篇文件打分，也學習候選之間至少應拉開多少分。兩篇負例同樣參與比較。當分差已經達到要求，這部分訓練就停止推動兩者繼續分開。"
+              ]
+            },
+            {
+              "heading": "比較模型規模",
+              "paragraphs": [
+                "論文彙總中文、多語言、英文、長文件和程式碼檢索的結果。基於 Qwen3 的 0.6B、4B 和 8B 版本分別得到 70.96、73.63 和 74.21 分。用於提供訓練偏好的 8B 教師模型得分為 72.68，與最終訓練出的同規模版本分開列出。",
+                "原文索引　Hongyuan Xu et al.，《Yuanbao-Reranker: Document-Grounded Synthesis and Preference Distillation for Text Reranking》，arXiv 2611.10405v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "從文件構造問題",
+              "區分近似答案",
+              "比較模型規模"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "selective-queries-data-formats",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data",
+          "url": "https://arxiv.org/abs/2611.10398v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10398v1",
+          "url": "https://arxiv.org/pdf/2611.10398v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "把整张表加载到内存里做分析，和在几百万行里寻找少量记录，对存储系统提出的要求很不一样。Asra Fathima 将写入时间、存储大小、整表读取时间和条件查询耗时分别测量，让同一种格式的不同访问方式可以直接对照。",
+          "sections": [
+            {
+              "heading": "区分查询与读取",
+              "paragraphs": [
+                "实验涵盖 CSV、gzip 压缩的 CSV、JSON Lines、Pickle、SQLite 和 Parquet。加上只选部分列、建立索引、把筛选条件交给读取器等变化，共得到九种组合。索引允许数据库直接定位候选，过滤下推则让读取器尽早跳过无关数据。"
+              ]
+            },
+            {
+              "heading": "比较九种访问方式",
+              "paragraphs": [
+                "合成数据分四档，最小 5 万行，最大 300 万行。作者分别在配备 24 GB 内存的 Apple Silicon 机器和单核、4 GB 内存的 Linux 虚拟机上重复测试，每组进行 20 次。",
+                "在两台主机的各个规模上，查询少量记录时带索引的 SQLite 耗时最低。让 PyArrow 在读取 Parquet 时执行过滤，也比先把数据全部展开再过滤节省时间。"
+              ]
+            },
+            {
+              "heading": "用真实数据复核",
+              "paragraphs": [
+                "作者还在 147 万行公开电商数据上观察到相同的索引优势。是否值得建立索引，取决于查询频率、条件能排除多少记录，以及后续写入需要承担的维护开销。",
+                "原文索引　Asra Fathima，《Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data》，arXiv 2611.10398v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "区分查询与读取",
+              "比较九种访问方式",
+              "用真实数据复核"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Finding a few records has different costs from loading a table. Asra Fathima measured writes, size, reads and queries separately.",
+          "sections": [
+            {
+              "heading": "Separate reads and queries",
+              "paragraphs": [
+                "Six technologies yielded nine paths, including CSV projection, SQLite indexing and Parquet filter pushdown."
+              ]
+            },
+            {
+              "heading": "Compare access paths",
+              "paragraphs": [
+                "The author ran 20 trials at four synthetic scales on a 24 GB Apple Silicon host and a single-core Linux VM with 4 GB.",
+                "Indexed SQLite led selective access throughout. PyArrow filtering during a Parquet read saved time over materializing everything first."
+              ]
+            },
+            {
+              "heading": "Check real data",
+              "paragraphs": [
+                "The index advantage held on 1.47 million e-commerce records. Query frequency and the cost of maintaining an index also matter when choosing a format.",
+                "Asra Fathima. Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data. arXiv 2611.10398v1, submitted November 7, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Separate reads and queries",
+              "Compare access paths",
+              "Check real data"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "表全体をメモリーに取り込む作業と、数百万行から必要な行だけを探す作業では、効率を左右する要因が違う。著者は書き込み時間、保存容量、読み込み時間、条件付き検索の時間を分けて測定した。",
+          "sections": [
+            {
+              "heading": "読み込みと検索を区別",
+              "paragraphs": [
+                "CSV、gzip 圧縮した CSV、JSON Lines、Pickle、SQLite、Parquet の6種類を使った。特定の列だけを取る方法や索引の有無、読み込み時の絞り込みなどを合わせると9通りになる。"
+              ]
+            },
+            {
+              "heading": "9通りの手法を比較",
+              "paragraphs": [
+                "合成データは5万行から300万行までの4段階で用意した。メモリー24 GB の Apple Silicon 搭載機と、1コアで4 GB の Linux 仮想マシンで各条件を20回試した。",
+                "少数の行を探す場合、どの規模でも索引付き SQLite が最も速かった。Parquet では PyArrow に条件を渡すと全件を展開してから選ぶよりも速かった。"
+              ]
+            },
+            {
+              "heading": "実データで再検証",
+              "paragraphs": [
+                "147万行の電子商取引データでも索引の利点が確認された。実際の選択には検索の頻度や書き込み時の索引の維持費用も関係する。",
+                "論文情報　Asra Fathima「Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data」、arXiv 2611.10398v1、2026年11月7日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "読み込みと検索を区別",
+              "9通りの手法を比較",
+              "実データで再検証"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Автор раздельно измеряла время записи, размер, полное чтение и выборку небольшого числа строк.",
+          "sections": [
+            {
+              "heading": "Чтение и поиск",
+              "paragraphs": [
+                "Для CSV, сжатого CSV, JSON Lines, Pickle, SQLite и Parquet сравнили девять вариантов доступа, включая выбор столбцов, индексы и передачу условий чтения."
+              ]
+            },
+            {
+              "heading": "Девять вариантов",
+              "paragraphs": [
+                "По 20 испытаний провели на четырёх объёмах данных на Apple Silicon с 24 ГБ памяти и одноядерной виртуальной машине Linux с 4 ГБ.",
+                "SQLite с индексом лидировала в выборочном поиске во всех случаях. Фильтрация в PyArrow опережала полное чтение Parquet с последующим отбором."
+              ]
+            },
+            {
+              "heading": "Проверка на реальных данных",
+              "paragraphs": [
+                "На 1,47 млн записей электронной торговли преимущество индекса сохранилось. При выборе стоит учитывать частоту запросов и стоимость обновления индекса.",
+                "Asra Fathima. Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data. arXiv 2611.10398v1, версия от 7 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Чтение и поиск",
+              "Девять вариантов",
+              "Проверка на реальных данных"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "把整張表載入到記憶體裡做分析，和在幾百萬列裡尋找少量記錄，對儲存系統提出的要求很不一樣。Asra Fathima 將寫入時間、儲存大小、整表讀取時間和條件查詢耗時分別測量，讓同一種格式的不同存取方式可以直接對照。",
+          "sections": [
+            {
+              "heading": "區分查詢與讀取",
+              "paragraphs": [
+                "實驗涵蓋 CSV、gzip 壓縮的 CSV、JSON Lines、Pickle、SQLite 和 Parquet。加上只選部分欄位、建立索引、把篩選條件交給讀取器等變化，共得到九種組合。索引允許資料庫直接定位候選，過濾下推則讓讀取器儘早跳過無關資料。"
+              ]
+            },
+            {
+              "heading": "比較九種存取方式",
+              "paragraphs": [
+                "合成資料分四檔，最小 5 萬列，最大 300 萬列。作者分別在配備 24 GB 記憶體的 Apple Silicon 機器和單核、4 GB 記憶體的 Linux 虛擬機器上重複測試，每組進行 20 次。",
+                "在兩臺主機的各個規模上，查詢少量記錄時帶索引的 SQLite 耗時最低。讓 PyArrow 在讀取 Parquet 時執行過濾，也比先把資料全部展開再過濾節省時間。"
+              ]
+            },
+            {
+              "heading": "用真實資料複核",
+              "paragraphs": [
+                "作者還在 147 萬列公開電商資料上觀察到相同的索引優勢。是否值得建立索引，取決於查詢頻率、條件能排除多少記錄，以及後續寫入需要承擔的維護開銷。",
+                "原文索引　Asra Fathima，《Comparing Write, Read, and Query Performance of General-Purpose and Columnar Data Serialization Formats at Increasing Scale: An Empirical Benchmark Study with Statistical Validation on Synthetic and Real-World Data》，arXiv 2611.10398v1，2026 年 11 月 7 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "區分查詢與讀取",
+              "比較九種存取方式",
+              "用真實資料複核"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "lostbench-survey-schema-matching",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "LoStBench: Benchmarking Longitudinal Studies Data Integration",
+          "url": "https://arxiv.org/abs/2611.10242v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10242v1",
+          "url": "https://arxiv.org/pdf/2611.10242v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "想把几十年的调查结果连成一条时间序列，第一步是弄清哪几列在问同一件事。某个问题可能换了编号、改了说法，甚至只向一部分受访者提问。仅凭列名和取值来配对，很容易把重复使用的编码误认成相同含义。",
+          "sections": [
+            {
+              "heading": "寻找可比问题",
+              "paragraphs": [
+                "LoStBench 采用美国全国选举研究 ANES 的公开问卷和领域专家整理的变量对应关系。研究团队把专家判断作为参照，观察算法能否从其他年份的题目中找出可比项。完整的问句提供了简短字段名缺少的语境。"
+              ]
+            },
+            {
+              "heading": "检查空值来源",
+              "paragraphs": [
+                "以职业为例，只有从事农业的人才需要回答有关农场经营的问题。某一轮没有符合条件的受访者时，整列答案可能都是空的，抽取再多样本也无法恢复题意。",
+                "作者在 30 轮调查中统计了 2,056 个题组，其中 670 个至少有一列完全空缺。后续相关实验限定在剩下的 1,386 个题组，读分数时需要留意这个范围。"
+              ]
+            },
+            {
+              "heading": "衡量复核工作量",
+              "paragraphs": [
+                "论文还计算了为找齐正确匹配，审核人员最深要读到候选列表的第几位。即使第一条推荐经常正确，排在末尾的另一个对应项仍可能让人工核对花上很长时间。",
+                "原文索引　Pratik Pokharel et al.，《LoStBench: Benchmarking Longitudinal Studies Data Integration》，arXiv 2611.10242v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "寻找可比问题",
+              "检查空值来源",
+              "衡量复核工作量"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A survey question can change its identifier, wording or audience. Reused response codes can make unrelated variables look alike.",
+          "sections": [
+            {
+              "heading": "Find equivalent questions",
+              "paragraphs": [
+                "LoStBench uses expert mappings from the American National Election Studies to check candidate matches. Full questions carry context absent from short column names."
+              ]
+            },
+            {
+              "heading": "Inspect missing values",
+              "paragraphs": [
+                "For example, a survey wave with no farmers may have no answers about farm management.",
+                "Across 30 waves, 670 of 2,056 groups had an empty column. The authors restricted subsequent comparisons to the other 1,386 groups."
+              ]
+            },
+            {
+              "heading": "Estimate review effort",
+              "paragraphs": [
+                "They also measured how far a reviewer must read to find every valid match. A strong first suggestion can coexist with a second match buried deep in the list.",
+                "Pratik Pokharel et al.. LoStBench: Benchmarking Longitudinal Studies Data Integration. arXiv 2611.10242v1, submitted November 6, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Find equivalent questions",
+              "Inspect missing values",
+              "Estimate review effort"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "数十年分の調査結果を一つの時系列にするには、どの列が同じ内容を尋ねているか確かめる必要がある。番号や表現が変わり、回答者の条件が加わることもある。同じ回答コードを使うだけで別の設問が似て見える場合もある。",
+          "sections": [
+            {
+              "heading": "対応する設問を探す",
+              "paragraphs": [
+                "LoStBench は米国全国選挙調査 ANES の公開資料と専門家の作った対応表を使う。別の年の設問から正しい候補を見つけられるかを調べるとき、短い列名よりも質問文に多くの手掛かりがある。"
+              ]
+            },
+            {
+              "heading": "空欄の原因を調査",
+              "paragraphs": [
+                "例えば農場経営に関する設問は農業従事者だけが答える。該当者がいない年には列全体が空になり、回答例から質問の意味を推測できない。",
+                "30回分の調査に含まれる2,056の設問群のうち670には少なくとも一つ空の列があった。以降の比較には残る1,386群を使った。"
+              ]
+            },
+            {
+              "heading": "確認の手間を測定",
+              "paragraphs": [
+                "論文は正解を全て拾うために人が候補を何位まで読む必要があるかも測った。最初の候補が正しくても、もう一つの対応が下位にあると確認に時間がかかる。",
+                "論文情報　Pratik Pokharel et al.「LoStBench: Benchmarking Longitudinal Studies Data Integration」、arXiv 2611.10242v1、2026年11月6日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "対応する設問を探す",
+              "空欄の原因を調査",
+              "確認の手間を測定"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Номер вопроса, его текст и круг респондентов меняются. Одинаковые коды ответов могут скрывать разные понятия.",
+          "sections": [
+            {
+              "heading": "Поиск соответствий",
+              "paragraphs": [
+                "За основу взяты открытые анкеты American National Election Studies и экспертная таблица соответствий. Полный текст даёт больше контекста, чем имя столбца."
+              ]
+            },
+            {
+              "heading": "Пропуски ответов",
+              "paragraphs": [
+                "Если в выборке нет фермеров, на вопросы об управлении фермой никто не отвечает. Из значений тогда трудно понять содержание поля.",
+                "За 30 волн в 670 из 2 056 групп нашлись пустые столбцы. Дальнейшие сравнения ограничили 1 386 оставшимися группами."
+              ]
+            },
+            {
+              "heading": "Затраты на проверку",
+              "paragraphs": [
+                "Авторы измерили, как далеко нужно просмотреть список, чтобы найти все соответствия. Даже при верной первой подсказке второе совпадение может находиться в конце.",
+                "Pratik Pokharel et al.. LoStBench: Benchmarking Longitudinal Studies Data Integration. arXiv 2611.10242v1, версия от 6 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Поиск соответствий",
+              "Пропуски ответов",
+              "Затраты на проверку"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "想把幾十年的調查結果連成一條時間序列，第一步是弄清哪幾欄在問同一件事。某個問題可能換了編號、改了說法，甚至只向一部分受訪者提問。僅憑欄名和取值來配對，很容易把重複使用的編碼誤認成相同含義。",
+          "sections": [
+            {
+              "heading": "尋找可比問題",
+              "paragraphs": [
+                "LoStBench 採用美國全國選舉研究 ANES 的公開問卷和領域專家整理的變數對應關係。研究團隊把專家判斷作為參照，觀察演算法能否從其他年份的題目中找出可比項。完整的問句提供了簡短欄位名缺少的語境。"
+              ]
+            },
+            {
+              "heading": "檢查空值來源",
+              "paragraphs": [
+                "以職業為例，只有從事農業的人才需要回答有關農場經營的問題。某一輪沒有符合條件的受訪者時，整欄答案可能都是空的，抽取再多樣本也無法恢復題意。",
+                "作者在 30 輪調查中統計了 2,056 個題組，其中 670 個至少有一欄完全空缺。後續相關實驗限定在剩下的 1,386 個題組，讀分數時需要留意這個範圍。"
+              ]
+            },
+            {
+              "heading": "衡量複核工作量",
+              "paragraphs": [
+                "論文還計算了為找齊正確匹配，稽核人員最深要讀到候選清單的第幾位。即使第一條推薦經常正確，排在末尾的另一個對應項仍可能讓人工核對花上很長時間。",
+                "原文索引　Pratik Pokharel et al.，《LoStBench: Benchmarking Longitudinal Studies Data Integration》，arXiv 2611.10242v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "尋找可比問題",
+              "檢查空值來源",
+              "衡量複核工作量"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "mv-ivf-multi-vector-clusters",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering",
+          "url": "https://arxiv.org/abs/2611.09040v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.09040v1",
+          "url": "https://arxiv.org/pdf/2611.09040v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "一条查询可能同时指定产品型号和故障现象。两条线索在长文档中往往相隔很远。多向量检索给每个词元保留独立表示，搜索时分别找到最匹配的片段再把分数相加。这种打分方法叫 MaxSim，逐篇计算的开销很大。",
+          "sections": [
+            {
+              "heading": "保留词元匹配",
+              "paragraphs": [
+                "常见做法是先用一个向量概括整篇文档，选出候选后再细看匹配细节。如果型号在概括时被淡化，相关文档就可能在第一轮落选。MV-IVF 将多向量匹配提前到了选择索引分支的环节。"
+              ]
+            },
+            {
+              "heading": "构建多向量索引",
+              "paragraphs": [
+                "建树时，MV-Lloyd 将相似的文档分组。在每一组内部把所有词元向量放在一起，执行一次普通的向量聚类，得到一组中心向量，用它们概括这个分支。",
+                "查询时，系统同时保留多个得分较高的分支，优先向下探索最有希望的路径。到达叶节点后，再为其中的文档逐篇打分。批量搜索还能让多条查询复用缓存里的数据。"
+              ]
+            },
+            {
+              "heading": "对照批量吞吐量",
+              "paragraphs": [
+                "作者在 BEIR 和 LoTTE 上比较了找回精确检索前十项中九项时的吞吐量。按各测试的几何平均值计算，MV-IVF 每秒处理的查询数分别为 MUVERA 的 2.19 倍、MV-Vamana 的 2.07 倍。单次请求的等待时间另行测量。",
+                "原文索引　Kishen N Gowda et al.，《MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering》，arXiv 2611.09040v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "保留词元匹配",
+              "构建多向量索引",
+              "对照批量吞吐量"
+            ]
+          }
+        },
+        "en": {
+          "lead": "A product code and a fault description may occur far apart. MaxSim finds a match for each query token and adds the scores. Doing this for every document is costly.",
+          "sections": [
+            {
+              "heading": "Match tokens",
+              "paragraphs": [
+                "A single vector used for shortlisting can obscure one clue. MV-IVF keeps token-level comparisons during routing."
+              ]
+            },
+            {
+              "heading": "Group documents",
+              "paragraphs": [
+                "MV-Lloyd groups documents, then pools the token vectors within each group and clusters them to form a set of centers.",
+                "Search explores promising branches first and scores documents at the leaves. Batches can reuse cached data."
+              ]
+            },
+            {
+              "heading": "Compare throughput",
+              "paragraphs": [
+                "On BEIR and LoTTE at 90% Recall-10@10, geometric mean throughput ratios were 2.19 against MUVERA and 2.07 against MV-Vamana. Latency was measured separately.",
+                "Kishen N Gowda et al.. MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering. arXiv 2611.09040v1, submitted November 6, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Match tokens",
+              "Group documents",
+              "Compare throughput"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "製品の型番と不具合の説明が長い文書の別々の場所に現れることがある。MaxSim は検索語を構成する各トークンに最もよく合う箇所を探し、得点を合計する。全件をこの方法で調べるには時間がかかる。",
+          "sections": [
+            {
+              "heading": "語ごとに照合",
+              "paragraphs": [
+                "候補の選択に文書全体を要約した一つのベクトルを使うと、型番のような細部が埋もれ、再評価の対象から外れることがある。MV-IVF は索引をたどる段階から複数の手掛かりを使う。"
+              ]
+            },
+            {
+              "heading": "文書を階層化",
+              "paragraphs": [
+                "MV-Lloyd は似た文書をまとめ、グループ内のトークンのベクトルを集めて通常のクラスタリングを行う。得られた複数の中心がその枝の特徴を表す。",
+                "検索では有望な枝をいくつか残し、得点の高い順に先を調べる。末端に着くと文書ごとに採点する。複数の検索をまとめて処理すればキャッシュの内容を再利用できる。"
+              ]
+            },
+            {
+              "heading": "処理量を比較",
+              "paragraphs": [
+                "BEIR と LoTTE で上位10件の再現率を90%に合わせた実験では、毎秒の処理件数の比は幾何平均で MUVERA の2.19倍、MV-Vamana の2.07倍だった。単独の検索の待ち時間は別に測った。",
+                "論文情報　Kishen N Gowda et al.「MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering」、arXiv 2611.09040v1、2026年11月6日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "語ごとに照合",
+              "文書を階層化",
+              "処理量を比較"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Код изделия и описание дефекта могут встречаться далеко друг от друга. MaxSim находит совпадение для каждого токена и суммирует оценки.",
+          "sections": [
+            {
+              "heading": "Сопоставление токенов",
+              "paragraphs": [
+                "При отборе по одному вектору важная деталь может потеряться. MV-IVF учитывает несколько векторов уже при выборе ветви."
+              ]
+            },
+            {
+              "heading": "Построение индекса",
+              "paragraphs": [
+                "MV-Lloyd объединяет документы в группы и внутри каждой группы разбивает векторы токенов на кластеры. Их центры описывают ветвь.",
+                "Поиск сохраняет несколько путей и оценивает документы в листьях дерева. Обработка пакетами позволяет повторно использовать данные в кеше."
+              ]
+            },
+            {
+              "heading": "Пакетный поиск",
+              "paragraphs": [
+                "В тестах BEIR и LoTTE при полноте 90% для первой десятки среднее геометрическое отношения скоростей составило 2,19 к MUVERA и 2,07 к MV-Vamana. Задержку измеряли отдельно.",
+                "Kishen N Gowda et al.. MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering. arXiv 2611.09040v1, версия от 6 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Сопоставление токенов",
+              "Построение индекса",
+              "Пакетный поиск"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "一條查詢可能同時指定產品型號和故障現象。兩條線索在長文件中往往相隔很遠。多向量檢索給每個詞元保留獨立表示，搜尋時分別找到最匹配的片段再把分數相加。這種打分方法叫 MaxSim，逐篇計算的開銷很大。",
+          "sections": [
+            {
+              "heading": "保留詞元匹配",
+              "paragraphs": [
+                "常見做法是先用一個向量概括整篇文件，選出候選後再細看匹配細節。如果型號在概括時被淡化，相關文件就可能在第一輪落選。MV-IVF 將多向量匹配提前到了選擇索引分支的環節。"
+              ]
+            },
+            {
+              "heading": "構建多向量索引",
+              "paragraphs": [
+                "建樹時，MV-Lloyd 將相似的文件分組。在每一組內部把所有詞元向量放在一起，執行一次普通的向量聚類，得到一組中心向量，用它們概括這個分支。",
+                "查詢時，系統同時保留多個得分較高的分支，優先向下探索最有希望的路徑。到達葉節點後，再為其中的文件逐篇打分。批次搜尋還能讓多條查詢複用快取裡的資料。"
+              ]
+            },
+            {
+              "heading": "對照批次吞吐量",
+              "paragraphs": [
+                "作者在 BEIR 和 LoTTE 上比較了找回精確檢索前十項中九項時的吞吐量。按各測試的幾何平均值計算，MV-IVF 每秒處理的查詢數分別為 MUVERA 的 2.19 倍、MV-Vamana 的 2.07 倍。單次請求的等待時間另行測量。",
+                "原文索引　Kishen N Gowda et al.，《MV-IVF: Multi-Vector Retrieval via Multi-Vector Clustering》，arXiv 2611.09040v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "保留詞元匹配",
+              "構建多向量索引",
+              "對照批次吞吐量"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "drill-vietnamese-article-lineage",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL",
+          "url": "https://arxiv.org/abs/2611.09200v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.09200v1",
+          "url": "https://arxiv.org/pdf/2611.09200v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "检索一条规定时，原条款和修改它的条文可能分散在不同文件里。两段文字的表述差异很大，却需要一起找到。越南法规检索基准 DRiLL 要求系统返回与问题相关的一组条文，这给研究人员提供了检验条文关系是否有用的机会。",
+          "sections": [
+            {
+              "heading": "固定候选条文",
+              "paragraphs": [
+                "为了把变化集中在最后的选择环节，团队为两组选择器提供相同的候选清单、Qwen 对整份清单的判断以及相同的训练设置。两组都只能从已有清单里取舍，清单之外的条文仍要靠上游检索找回。"
+              ]
+            },
+            {
+              "heading": "识别引用与修订",
+              "paragraphs": [
+                "新选择器还会考虑条号和局部格式、同一法律内其他候选提供的支持，以及引用和修订关系。这些特征有时能帮系统补齐配套条文，有时能排除用词相似的干扰项。",
+                "在五个随机种子下，偏重召回的官方 F₂ 指标提高了 1.14 个百分点。按答案所需条文数量分组，需要两条的题目观察到的改善最大。"
+              ]
+            },
+            {
+              "heading": "核对组合效果",
+              "paragraphs": [
+                "新增特征占决策树分裂总增益的 18.20%，其中同法和引用证据较突出。这个比例度量了训练目标下降的来源。若要分清各类关系分别能让测试分数提高多少，还需要逐项移除特征再做比较。",
+                "原文索引　Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen，《Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL》，arXiv 2611.09200v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "固定候选条文",
+              "识别引用与修订",
+              "核对组合效果"
+            ]
+          }
+        },
+        "en": {
+          "lead": "An amendment and the original provision can use different words. A complete answer may require both.",
+          "sections": [
+            {
+              "heading": "Fix the shortlist",
+              "paragraphs": [
+                "The authors kept the candidate articles, listwise Qwen judgments and learning settings fixed. A selector could only recover material present in the shortlist."
+              ]
+            },
+            {
+              "heading": "Trace amendments",
+              "paragraphs": [
+                "They added article identifiers, local form, support from the same law, citations and legislative history.",
+                "The recall-weighted F₂ score rose 1.14 percentage points. Questions needing two articles showed the largest observed gain."
+              ]
+            },
+            {
+              "heading": "Measure selection",
+              "paragraphs": [
+                "New features accounted for 18.20% of tree split gain, a measure of training loss reduction. Isolating their effects on test scores requires separate comparisons.",
+                "Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen. Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL. arXiv 2611.09200v1, submitted November 6, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Fix the shortlist",
+              "Trace amendments",
+              "Measure selection"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "ある規定とそれを改正する条文では、重要な語句が一致しないことがある。両方が必要な質問に対して一方しか拾えないと、検索結果に抜けが生じる。研究チームはベトナムの法令を対象とした DRiLL でこの問題を調べた。",
+          "sections": [
+            {
+              "heading": "候補を固定",
+              "paragraphs": [
+                "比較する二つの手法には、同じ候補一覧とその一覧に対する Qwen の判定を渡した。学習条件もそろえた。先の検索で漏れた条文はこの段階では追加できない。"
+              ]
+            },
+            {
+              "heading": "改正の経緯を照合",
+              "paragraphs": [
+                "新しい選択器は条番号や書式に加え、同じ法律の他の候補との関係、引用、改正の経緯を考慮する。関連条文を補える場合もあれば、よく似た別の条文を除ける場合もあった。",
+                "五つの乱数シードで再現率を重視する F₂ が1.14ポイント上昇した。必要な条文数で分けると、二つ必要な質問で改善幅が最も大きかった。"
+              ]
+            },
+            {
+              "heading": "選択結果を比較",
+              "paragraphs": [
+                "追加した特徴量は決定木の分割による利得の18.20%を占めた。これは学習時の損失の減少に対応する。各特徴がテスト成績に及ぼす効果を調べるには、個別に外した比較が必要になる。",
+                "論文情報　Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen「Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL」、arXiv 2611.09200v1、2026年11月6日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "候補を固定",
+              "改正の経緯を照合",
+              "選択結果を比較"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Текст поправки может сильно отличаться от исходной статьи. Для ответа иногда нужны оба документа.",
+          "sections": [
+            {
+              "heading": "Общий список",
+              "paragraphs": [
+                "Две модели получали одни и те же списки кандидатов и оценки этих списков от Qwen. Условия обучения совпадали."
+              ]
+            },
+            {
+              "heading": "Связи статей",
+              "paragraphs": [
+                "Новая модель учитывала номер статьи, оформление, связи внутри закона, ссылки и поправки. Это помогало найти парную статью или исключить похожую.",
+                "Метрика F₂ с повышенным весом полноты выросла на 1,14 процентного пункта. Наибольший прирост наблюдался в вопросах о двух статьях."
+              ]
+            },
+            {
+              "heading": "Итоги отбора",
+              "paragraphs": [
+                "На новые признаки пришлось 18,20% суммарного выигрыша при разбиениях дерева. Эта доля отражает снижение потерь при обучении. Вклад каждого признака в тестовую оценку требует отдельного сравнения.",
+                "Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen. Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL. arXiv 2611.09200v1, версия от 6 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Общий список",
+              "Связи статей",
+              "Итоги отбора"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "檢索一條規定時，原條款和修改它的條文可能分散在不同檔案裡。兩段文字的表述差異很大，卻需要一起找到。越南法規檢索基準 DRiLL 要求系統返回與問題相關的一組條文，這給研究人員提供了檢驗條文關係是否有用的機會。",
+          "sections": [
+            {
+              "heading": "固定候選條文",
+              "paragraphs": [
+                "為了把變化集中在最後的選擇環節，團隊為兩組選擇器提供相同的候選清單、Qwen 對整份清單的判斷以及相同的訓練設定。兩組都只能從已有清單裡取捨，清單之外的條文仍要靠上游檢索找回。"
+              ]
+            },
+            {
+              "heading": "識別引用與修訂",
+              "paragraphs": [
+                "新選擇器還會考慮條號和區域性格式、同一法律內其他候選提供的支援，以及引用和修訂關係。這些特徵有時能幫系統補齊配套條文，有時能排除用詞相似的干擾項。",
+                "在五個隨機種子下，偏重召回的官方 F₂ 指標提高了 1.14 個百分點。按答案所需條文數量分組，需要兩條的題目觀察到的改善最大。"
+              ]
+            },
+            {
+              "heading": "核對組合效果",
+              "paragraphs": [
+                "新增特徵佔決策樹分裂總增益的 18.20%，其中同法和引用證據較突出。這個比例度量了訓練目標下降的來源。若要分清各類關係分別能讓測試分數提高多少，還需要逐項移除特徵再做比較。",
+                "原文索引　Duc-Vu Nguyen, Ngan Luu-Thuy Nguyen，《Structure and Lineage Evidence for Vietnamese Statutory Article Retrieval on DRiLL》，arXiv 2611.09200v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "固定候選條文",
+              "識別引用與修訂",
+              "核對組合效果"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "sparseup-sparse-encoder-training",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers",
+          "url": "https://arxiv.org/abs/2611.09680v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.09680v1",
+          "url": "https://arxiv.org/pdf/2611.09680v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "倒排索引按词记录哪些文档值得查阅。学习型稀疏检索还允许模型为原文没有出现的词分配权重，帮助召回用词不同的文档。扩展项一多，需要存储和查阅的记录也随之增加，查询速度就可能受到影响。",
+          "sections": [
+            {
+              "heading": "稳定输出分布",
+              "paragraphs": [
+                "研究者在 LateOn 的基础上训练 SPLADE 类编码器，先考察词表中各项原始得分的分布。得分整体偏高会让许多维度同时活跃，偏低又可能留下太少的学习信号。团队通过平移得分来调整训练起点。"
+              ]
+            },
+            {
+              "heading": "限制扩展项",
+              "paragraphs": [
+                "随后，研究者给每个输入位置设置上限，限制它能激活多少个词表项。多个位置的结果合并后，文档仍可保留丰富的词汇，长文和短文的最终索引长度也可以不同。",
+                "另一步把只在大小写或词边界标记上有差别的部分词表项合并，让同一个词的权重更集中，减少重复记录。"
+              ]
+            },
+            {
+              "heading": "分析排序误差",
+              "paragraphs": [
+                "SPARSEUP 在 BEIR 的 13 组测试中取得 56.4 的平均 nDCG@10，这项指标对靠前的相关结果给出更高权重。论文中的错误样例显示，一个词被切成多个片段后，模型仍可能激活拼写相近而语义无关的片段。",
+                "原文索引　Thibault Formal, Pierre Erbacher, Cosimo Rulli，《SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers》，arXiv 2611.09680v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "稳定输出分布",
+              "限制扩展项",
+              "分析排序误差"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Learned sparse retrieval can index terms missing from the text. Extra terms may find more matches but add entries to read and store.",
+          "sections": [
+            {
+              "heading": "Adjust scores",
+              "paragraphs": [
+                "The authors trained a SPLADE-style encoder on LateOn. Shifting raw vocabulary scores helps control how many dimensions activate early in training."
+              ]
+            },
+            {
+              "heading": "Cap expansion",
+              "paragraphs": [
+                "Each position can emit only a limited set of terms. The combined document can still cover a larger vocabulary.",
+                "Folding case and word-boundary variants removes redundant entries."
+              ]
+            },
+            {
+              "heading": "Inspect errors",
+              "paragraphs": [
+                "Mean nDCG@10, which rewards relevant results near the top, reached 56.4 on BEIR-13. Examples still show unrelated fragments activated when a word splits into several tokens.",
+                "Thibault Formal, Pierre Erbacher, Cosimo Rulli. SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers. arXiv 2611.09680v1, submitted November 6, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Adjust scores",
+              "Cap expansion",
+              "Inspect errors"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "転置索引は語ごとに関連する文書を記録する。学習型の疎な検索モデルは、本文に出てこない語にも重みを与え、表現が異なる文書を見つけられる。一方で語を増やすほど、保存して読み出す項目が多くなる。",
+          "sections": [
+            {
+              "heading": "出力分布を調整",
+              "paragraphs": [
+                "研究チームは LateOn を土台に SPLADE 型のモデルを訓練した。語彙ごとの得点が全体に高いと多数の次元が一度に有効になり、低すぎると学習の手掛かりが減る。そこで得点の分布をずらして初期の状態を調整した。"
+              ]
+            },
+            {
+              "heading": "拡張数を制限",
+              "paragraphs": [
+                "次に、入力の各位置から選べる語彙の数を制限した。複数の位置の結果をまとめるので、文書全体では幅広い語を残せる。文書の長さによって索引の項目数も変わる。",
+                "さらに大文字と小文字の違い、単語の境界記号などで分かれていた項目をまとめ、同じ語の重複を減らした。"
+              ]
+            },
+            {
+              "heading": "誤りを分析",
+              "paragraphs": [
+                "上位の関連文書ほど高く評価する nDCG@10 は BEIR の13データセットで平均56.4だった。単語を細かく分割すると、つづりが似ていて意味の違う断片に重みを付ける例も残った。",
+                "論文情報　Thibault Formal, Pierre Erbacher, Cosimo Rulli「SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers」、arXiv 2611.09680v1、2026年11月6日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "出力分布を調整",
+              "拡張数を制限",
+              "誤りを分析"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Разреженная модель может добавить в индекс слова, которых в тексте нет. Это помогает находить другие формулировки, но увеличивает объём записей.",
+          "sections": [
+            {
+              "heading": "Настройка оценок",
+              "paragraphs": [
+                "Авторы обучали модель типа SPLADE на базе LateOn. Сдвиг исходных оценок словаря регулирует число активных измерений в начале обучения."
+              ]
+            },
+            {
+              "heading": "Отбор терминов",
+              "paragraphs": [
+                "Ограничение действует на каждую позицию. После объединения векторов документ может сохранить широкий набор терминов.",
+                "Варианты регистра и границ слов объединяют, чтобы сократить дублирование."
+              ]
+            },
+            {
+              "heading": "Разбор ошибок",
+              "paragraphs": [
+                "На BEIR-13 средняя nDCG@10 составила 56,4. Эта метрика придаёт больший вес первым позициям. Среди ошибок остаются совпадения по сходным, но не связанным по смыслу фрагментам слов.",
+                "Thibault Formal, Pierre Erbacher, Cosimo Rulli. SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers. arXiv 2611.09680v1, версия от 6 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Настройка оценок",
+              "Отбор терминов",
+              "Разбор ошибок"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "倒排索引按詞記錄哪些文件值得查閱。學習型稀疏檢索還允許模型為原文沒有出現的詞分配權重，幫助召回用詞不同的文件。擴充項一多，需要儲存和查閱的記錄也隨之增加，查詢速度就可能受到影響。",
+          "sections": [
+            {
+              "heading": "穩定輸出分佈",
+              "paragraphs": [
+                "研究者在 LateOn 的基礎上訓練 SPLADE 類編碼器，先考察詞表中各項原始得分的分佈。得分整體偏高會讓許多維度同時活躍，偏低又可能留下太少的學習訊號。團隊透過平移得分來調整訓練起點。"
+              ]
+            },
+            {
+              "heading": "限制擴充項",
+              "paragraphs": [
+                "隨後，研究者給每個輸入位置設定上限，限制它能啟用多少個詞表項。多個位置的結果合併後，文件仍可保留豐富的詞彙，長文和短文的最終索引長度也可以不同。",
+                "另一步把只在大小寫或詞邊界標記上有差別的部分詞表項合併，讓同一個詞的權重更集中，減少重複記錄。"
+              ]
+            },
+            {
+              "heading": "分析排序誤差",
+              "paragraphs": [
+                "SPARSEUP 在 BEIR 的 13 組測試中取得 56.4 的平均 nDCG@10，這項指標對靠前的相關結果給出更高權重。論文中的錯誤樣例顯示，一個詞被切成多個片段後，模型仍可能啟用拼寫相近而語意無關的片段。",
+                "原文索引　Thibault Formal, Pierre Erbacher, Cosimo Rulli，《SPARSEUP: Towards Better Recipes for Training Modern Learned Sparse Retrievers》，arXiv 2611.09680v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "穩定輸出分佈",
+              "限制擴充項",
+              "分析排序誤差"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "research",
+      "id": "relief-posts-information-value",
+      "written_at": "2026-12-12",
+      "sources": [
+        {
+          "label": "Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets",
+          "url": "https://arxiv.org/abs/2611.10158v1"
+        },
+        {
+          "label": "arXiv · PDF · 2611.10158v1",
+          "url": "https://arxiv.org/pdf/2611.10158v1"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "一条帖文可能只说某地出现积水，另一条还写清了具体路段和观察时间。两条消息可以属于同一主题，对后续核实工作的帮助却有差别。研究团队据此把社交媒体信息筛选拆成两个任务，观察同一款语言模型在两个环节的表现。",
+          "sections": [
+            {
+              "heading": "识别帖文主题",
+              "paragraphs": [
+                "第一步是在 77,484 条推文中识别十类人道援助信息。研究人员比较了七款语言模型，逐类计算兼顾精确率和召回率的 F1 分数。拥有 80 亿参数的 Qwen3 在其中九类排在首位。"
+              ]
+            },
+            {
+              "heading": "判断信息价值",
+              "paragraphs": [
+                "接下来，研究人员将预测出的类别与原帖一起交给模型，要求它结合语境判断内容能在多大程度上支持后续行动。论文采用六项指标评估这个环节。",
+                "拥有 40 亿参数的 Gemma 3 在多数类别的召回率上领先，意味着它能找回更多被标为有用的消息。复核人员还要关注精确率，它关系到候选队列中有多少消息需要额外排查。"
+              ]
+            },
+            {
+              "heading": "比较漏选与误选",
+              "paragraphs": [
+                "这两个阶段共享分类结果，第一步遗漏的线索可能影响第二步。若要衡量小模型在端侧的实际价值，还需记录特定设备上的处理时间、内存占用，以及人工核对候选所需的时间。",
+                "原文索引　Christopher D. Molek et al.，《Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets》，arXiv 2611.10158v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根据原文整理的流程示意",
+            "steps": [
+              "识别帖文主题",
+              "判断信息价值",
+              "比较漏选与误选"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Two posts may both describe flooding. Only one might give a street and time that a reader could verify.",
+          "sections": [
+            {
+              "heading": "Classify topics",
+              "paragraphs": [
+                "The authors measured F1, which balances precision and recall, in ten aid categories. Qwen3 8B led in nine."
+              ]
+            },
+            {
+              "heading": "Assess usefulness",
+              "paragraphs": [
+                "They then supplied predicted labels alongside each post to assess whether it contained enough detail to inform action. The study used six metrics.",
+                "Gemma 3 4B recovered the largest share of useful posts in most categories. Precision also matters for the size of a review queue."
+              ]
+            },
+            {
+              "heading": "Compare errors",
+              "paragraphs": [
+                "An incorrect label can carry into the second stage. Assessing an edge deployment would also require device timings, memory use and human review effort.",
+                "Christopher D. Molek et al.. Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets. arXiv 2611.10158v1, submitted November 6, 2026."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Process illustrated from the source",
+            "steps": [
+              "Classify topics",
+              "Assess usefulness",
+              "Compare errors"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "ある場所で浸水したという投稿と、通りの名前や確認時刻まで書いた投稿がある。話題は同じでも、次に内容を確認する人が得られる手掛かりには違いがある。研究者は投稿の選別を二つの課題に分けた。",
+          "sections": [
+            {
+              "heading": "話題を分類",
+              "paragraphs": [
+                "まず77,484件の投稿を人道支援に関する10種類の話題に分類した。適合率と再現率の両方を考慮する F1 を7モデルで比べると、9分類で Qwen3 8B が最も高かった。"
+              ]
+            },
+            {
+              "heading": "情報の価値を判定",
+              "paragraphs": [
+                "次に、予測した分類を本文と一緒にモデルに渡し、次の行動の判断に役立つ情報がどれだけあるかを評価した。論文では六つの指標を使って結果を分析した。",
+                "有用とされた投稿をどれだけ拾えたかを表す再現率では、過半の分類で Gemma 3 4B が首位だった。確認作業の負担を考えるには、候補に占める正解の割合も重要になる。"
+              ]
+            },
+            {
+              "heading": "見落としと誤検出を比較",
+              "paragraphs": [
+                "前段の分類を間違えると後段の判断にも影響しうる。端末で使う場合には、実機の処理時間やメモリー使用量、候補を人が確認する時間も測る必要がある。",
+                "論文情報　Christopher D. Molek et al.「Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets」、arXiv 2611.10158v1、2026年11月6日投稿。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "原資料をもとにした流れの図解",
+            "steps": [
+              "話題を分類",
+              "情報の価値を判定",
+              "見落としと誤検出を比較"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Два сообщения могут описывать одно наводнение, но только одно указывает улицу и время наблюдения. Для проверки эта разница существенна.",
+          "sections": [
+            {
+              "heading": "Тема сообщения",
+              "paragraphs": [
+                "В первой задаче авторы измерили F1 для десяти категорий гуманитарной помощи. В девяти победила Qwen3 8B."
+              ]
+            },
+            {
+              "heading": "Ценность сведений",
+              "paragraphs": [
+                "Затем к тексту добавили предсказанную категорию и оценили, достаточно ли сведений для принятия решения. Использовали шесть метрик.",
+                "В большинстве категорий Gemma 3 4B находила наибольшую долю полезных сообщений. Точность определяет, сколько лишних записей попадёт на проверку."
+              ]
+            },
+            {
+              "heading": "Ошибки отбора",
+              "paragraphs": [
+                "Ошибка классификации может повлиять на второй этап. Для оценки работы на устройстве нужны замеры времени, памяти и нагрузки на редактора.",
+                "Christopher D. Molek et al.. Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets. arXiv 2611.10158v1, версия от 6 ноября 2026 года."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема по материалам источника",
+            "steps": [
+              "Тема сообщения",
+              "Ценность сведений",
+              "Ошибки отбора"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "一條貼文可能只說某地出現積水，另一條還寫清了具體路段和觀察時間。兩條訊息可以屬於同一主題，對後續核實工作的幫助卻有差別。研究團隊據此把社交媒體資訊篩選拆成兩個任務，觀察同一款語言模型在兩個環節的表現。",
+          "sections": [
+            {
+              "heading": "識別貼文主題",
+              "paragraphs": [
+                "第一步是在 77,484 則推文中識別十類人道援助資訊。研究人員比較了七款語言模型，逐類計算兼顧精確率和召回率的 F1 分數。擁有 80 億參數的 Qwen3 在其中九類排在首位。"
+              ]
+            },
+            {
+              "heading": "判斷資訊價值",
+              "paragraphs": [
+                "接下來，研究人員將預測出的類別與原貼文一起交給模型，要求它結合語境判斷內容能在多大程度上支援後續行動。論文採用六項指標評估這個環節。",
+                "擁有 40 億參數的 Gemma 3 在多數類別的召回率上領先，意味著它能找回更多被標為有用的訊息。複核人員還要關注精確率，它關係到候選佇列中有多少訊息需要額外排查。"
+              ]
+            },
+            {
+              "heading": "比較漏選與誤選",
+              "paragraphs": [
+                "這兩個階段共享分類結果，第一步遺漏的線索可能影響第二步。若要衡量小模型在端側的實際價值，還需記錄特定裝置上的處理時間、記憶體佔用，以及人工核對候選所需的時間。",
+                "原文索引　Christopher D. Molek et al.，《Edge-Deployable LLMs for Classification and Value-of-Information Ranking of Disaster-Related Tweets》，arXiv 2611.10158v1，2026 年 11 月 6 日提交。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "根據原文整理的流程示意",
+            "steps": [
+              "識別貼文主題",
+              "判斷資訊價值",
+              "比較漏選與誤選"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

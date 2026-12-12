@@ -2,6 +2,22 @@
   "updated_at": "2026-12-12",
   "items": [
     {
+      "id": "kde-frameworks-633-batch-copy",
+      "category": "software",
+      "published_at": "2026-12-11",
+      "collected_at": "2026-12-12",
+      "source": "KDE / Phoronix",
+      "url": "https://kde.org/announcements/frameworks/6/6.33.0/"
+    },
+    {
+      "id": "anthropic-december-research-risk-update",
+      "category": "ai",
+      "published_at": "2026-12-10",
+      "collected_at": "2026-12-12",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/risk-report-updates"
+    },
+    {
       "id": "openai-gpt-63-astra-audio-video-persistent",
       "category": "ai",
       "published_at": "2026-12-11",

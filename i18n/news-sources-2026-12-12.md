@@ -31,3 +31,12 @@
 - 原始发表日期为 12 月 11 日，上海收录及撰写日期为 12 月 12 日。实际打开公告关联的 [OpenAI 原始分享图](https://cdn.openai.com/mdx-assets/53ee3208-92f2-4220-bf6a-045fcc4ed950/d04bac52-f7d9-4cdb-8046-d4de651ee1ea.318c52cd.jpg)，可访问，内容为版本标题和星空图案，未核实复用许可。无封面，正文保留标注的解释性重绘。
 
 已逐语言核对标题、摘要、正文、图注及参考链接的日期、数字、适用范围与归因。公开内容排除推广导购、黄赌毒引流和本机信息。
+
+## 当日补充核验
+
+以下两条完成了早些时候暂缓的核验，均于上海时间 12 月 12 日收录并撰写。
+
+- [KDE Frameworks 6.33.0 发布说明](https://kde.org/announcements/frameworks/6/6.33.0/)与 [Phoronix 报道](https://www.phoronix.com/news/KDE-Frameworks-6.33)对应 12 月 11 日的同一版本。核对 KIO 的批量复制、写时复制与冲突处理、Baloo 的文件更新以及语法高亮库变动。保留支持的文件系统这一条件。官方说明未见展示本次复制变化的适用原图，报道的 KDE 标识为通用配图，未采用封面。
+- [Anthropic 12 月 10 日公告](https://www.anthropic.com/news/risk-report-updates)及其[对齐评估](https://www.anthropic.com/dec-2026-alignment-risk-update)和[自动化研发评估](https://www.anthropic.com/dec-2026-aird-risk-update)合为一条。核对 8 月以来两种评级、内部模型的任务范围和下次前沿预训练的推迟安排，明确评估来自公司自身。[公告原图](https://assets.claude.com/cca912f901ccde07d8e0f9a88b3ad8412bb40949.jpg?fit=max&fm=webp&q=70&w=2560)可访问，为抽象拼贴插画，未核实转载许可，未采用封面。
+
+复核五种语言的标题、摘要、解读和来源。两条均有技术或评估进展，未纳入推广、导购、黄赌毒或引流信息。正文中的流程示意根据来源整理，未使用替代封面。
