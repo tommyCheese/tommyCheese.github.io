@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "items": [
+    {
+      "id": "bcachefs-140-rust-disk-format",
+      "category": "software",
+      "published_at": "2026-12-12",
+      "collected_at": "2026-12-14",
+      "source": "Bcachefs / Phoronix",
+      "url": "https://github.com/koverstreet/bcachefs-tools/releases/tag/v1.40.0"
+    },
     {
       "id": "microsoft-wsl-310-preview-data-safety",
       "category": "software",

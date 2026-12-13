@@ -49255,6 +49255,187 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "bcachefs-140-rust-disk-format",
+      "written_at": "2026-12-14",
+      "sources": [
+        {
+          "label": "Bcachefs · v1.40.0 tag",
+          "url": "https://github.com/koverstreet/bcachefs-tools/releases/tag/v1.40.0"
+        },
+        {
+          "label": "Bcachefs · v1.40.0 changelog",
+          "url": "https://raw.githubusercontent.com/koverstreet/bcachefs-tools/v1.40.0/Changelog.mdwn"
+        },
+        {
+          "label": "Phoronix · Rust migration coverage",
+          "url": "https://www.phoronix.com/news/Bcachefs-100p-Rust"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Bcachefs 项目于 12 月 12 日发布 1.40.0，完成文件系统主体从 C 到 Rust 的迁移。发行记录同时列出了磁盘格式和构建条件的变化。对已有 Bcachefs 的系统来说，影响不仅在源码，也在升级后存盘的数据如何被读取。",
+          "sections": [
+            {
+              "heading": "Rust 迁移改变了实现",
+              "paragraphs": [
+                "项目说明，第一轮代码转换后，开发者重构了异步处理，将原先在 C 中手动传递下一步工作的方式，改为 Rust 原生的异步模型。这样可以在等待存储操作时暂停当前任务，稍后再继续。保留的 C 代码属于随项目提供的内核 Rust 支持适配层。Phoronix 核对了这一例外，发行资料也没有提供支持通用性能提升的独立基准。"
+              ]
+            },
+            {
+              "heading": "磁盘什么时候采用新格式",
+              "paragraphs": [
+                "新格式在文件系统首次需要相关功能时启用。小段数据若直接内嵌在元数据中，现在也可以附带校验和。校验和让系统可以检测内容是否发生损坏。新版还支持每个纠删码条带最多三个校验块，为部分存储块丢失时的恢复提供冗余。",
+                "项目指出，有条带的文件系统升降级时，需要转换部分条带索引，首次挂载会运行一组一致性检查。在大型纠删码文件系统上，这些检查可能耗时。版本说明没有给出适用于所有磁盘布局的时间估计。"
+              ]
+            },
+            {
+              "heading": "自行编译与使用预构建模块",
+              "paragraphs": [
+                "版本记录将最低 Rust 编译器版本从 1.85 提高到 1.89。自己构建模块和通过 DKMS 随内核重建模块时，还需要内核头文件等依赖。已经编译好的模块不要求用户再安装 Rust 编译工具。编译条件与已存数据的格式兼容性需要分别判断。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：版本升级时涉及的判断",
+            "steps": [
+              "确认模块交付方式",
+              "判断是否使用新磁盘格式",
+              "为首次挂载检查预留时间"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The Bcachefs project released 1.40.0 on December 12, concluding the migration of its core filesystem implementation from C to Rust. The changes also reach the disk format and the tools used to build the kernel module. Existing volumes can therefore be affected by more than the change of implementation language.",
+          "sections": [
+            {
+              "heading": "What the migration changed",
+              "paragraphs": [
+                "The changelog says the project followed the initial translation with a refactor. It replaced manually passing along the next step in C with Rust’s asynchronous model, which allows work to pause while waiting for storage and resume later. The remaining C is glue code in the bundled kernel Rust support. Phoronix confirmed that exception in its coverage. The release material gives no independent benchmark showing a general speedup."
+              ]
+            },
+            {
+              "heading": "When a volume adopts the new format",
+              "paragraphs": [
+                "The project says a filesystem adopts the new format when it first needs a feature that uses it. Small pieces of data kept within metadata can now carry checksums so the filesystem can detect damage. The release also supports up to three parity blocks per erasure-coded stripe, providing redundancy for recovering from some missing blocks.",
+                "Upgrading or downgrading a volume with stripes converts part of the stripe indexing, and the first mount runs consistency checks. The changelog warns that these can take a while on a large erasure-coded volume. It gives no duration that applies across disk layouts."
+              ]
+            },
+            {
+              "heading": "Building a module or using one already built",
+              "paragraphs": [
+                "The minimum Rust compiler version moves from 1.85 to 1.89. Building the module manually or rebuilding it for a new kernel with DKMS also needs dependencies such as the kernel headers. A prebuilt module does not require a Rust toolchain on the user’s machine. Build requirements and compatibility with data already on disk are separate checks."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw of the checks involved in an upgrade",
+            "steps": [
+              "Check how the module is supplied",
+              "Determine whether the new disk format is needed",
+              "Account for first-mount consistency checks"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Bcachefsプロジェクトは12月12日、1.40.0を公開した。ファイルシステム本体をCからRustへ移す作業が完了した。変更は実装言語だけでなく、ディスク上の形式とカーネルモジュールをビルドする条件にも及ぶ。",
+          "sections": [
+            {
+              "heading": "移行後に見直した処理",
+              "paragraphs": [
+                "変更履歴によると、最初の移植後に非同期処理を再構成した。Cで次の処理を手動で渡す方式から、ストレージの応答待ちで作業を中断し、後で再開できるRustの非同期モデルに移った。Cが残るのは同梱するカーネルRust対応の接続部分だ。Phoronixもこの範囲を確認している。一般的な高速化を裏付ける独立した測定は示されていない。"
+              ]
+            },
+            {
+              "heading": "新しい形式が使われる条件",
+              "paragraphs": [
+                "ファイルシステムは対応機能を初めて必要とした時点で新形式を使う。メタデータに直接格納する小さなデータにチェックサムを持たせ、破損の検出に使える。消失訂正用の各ストライプでは最大三つのパリティブロックに対応し、一部のブロックが失われた場合の復旧に使う冗長性を持たせられる。",
+                "ストライプを使うボリュームを更新または旧版に戻すと、一部の索引が変換され、初回マウントで整合性検査が行われる。変更履歴は大規模な消失訂正構成では時間がかかり得ると説明する。一律の所要時間は示していない。"
+              ]
+            },
+            {
+              "heading": "モジュールを組み立てる場合",
+              "paragraphs": [
+                "必要なRustコンパイラーの最低版は1.85から1.89になった。自分でモジュールをビルドする場合やDKMSで再ビルドする場合には、カーネルヘッダーなども必要になる。ビルド済みのモジュールを使う場合、手元の環境にRustのビルドツールは不要だ。ビルド条件と既存データの互換性は別々に確認できる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "更新時に必要な確認を示す説明用の再作図",
+            "steps": [
+              "モジュールの配布方法を確認",
+              "新しいディスク形式の使用条件を確認",
+              "初回マウントの検査時間を考慮"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "12 декабря проект Bcachefs выпустил версию 1.40.0, завершив перенос основной реализации файловой системы с C на Rust. Изменения затронули также дисковый формат и сборку модуля ядра. Для существующих томов важен и способ чтения уже записанных данных.",
+          "sections": [
+            {
+              "heading": "Как изменился код",
+              "paragraphs": [
+                "По журналу изменений, за первоначальным переносом последовала переработка асинхронных операций. Вместо ручной передачи следующего действия в C проект использовал асинхронную модель Rust, где работа может приостановиться в ожидании диска и продолжиться позднее. Код на C остался в обвязке комплектной поддержки Rust для ядра. Это исключение отмечает и Phoronix. Независимых замеров общего прироста скорости в материалах выпуска нет."
+              ]
+            },
+            {
+              "heading": "Когда используется новый формат",
+              "paragraphs": [
+                "Файловая система переходит на новый формат, когда обращается к функции, которой он нужен. Небольшие данные внутри метаданных теперь могут иметь контрольную сумму для обнаружения повреждений. Для полос с кодированием стираний доступно до трёх блоков чётности, которые дают избыточность для восстановления части потерянных блоков.",
+                "При повышении или понижении версии тома с такими полосами часть их индексов преобразуется. Первое монтирование запускает проверки согласованности. На крупном томе с кодированием стираний это может занять время. Универсального срока в журнале нет."
+              ]
+            },
+            {
+              "heading": "Сборка и готовый модуль",
+              "paragraphs": [
+                "Минимальная версия компилятора Rust выросла с 1.85 до 1.89. При сборке модуля вручную или через DKMS нужны и другие зависимости, включая заголовки ядра. Для готового модуля инструменты сборки Rust на компьютере пользователя не нужны. Требования к сборке и совместимость уже сохранённых данных проверяются отдельно."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема проверки обновления",
+            "steps": [
+              "Уточнить способ поставки модуля",
+              "Определить условия перехода на новый формат",
+              "Учесть проверки при первом монтировании"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Bcachefs 專案於 12 月 12 日發布 1.40.0，完成檔案系統主體由 C 遷往 Rust。這次也調整磁碟格式及核心模組的建置條件。對已有 Bcachefs 磁碟區的環境，更新後能否讀取資料和實作語言同樣值得關注。",
+          "sections": [
+            {
+              "heading": "移植後如何改寫非同步處理",
+              "paragraphs": [
+                "變更記錄指出，初次轉換之後，開發團隊用 Rust 的非同步模型取代 C 程式中手動傳遞下一個步驟的作法。遇到儲存作業時，工作可先暫停，等結果回來後繼續。仍有少量 C 位於隨附的核心 Rust 支援介接層。Phoronix 也核對了這個範圍，發行資料沒有提供可證明普遍加速的獨立測試。"
+              ]
+            },
+            {
+              "heading": "磁碟何時採用新版格式",
+              "paragraphs": [
+                "檔案系統第一次需要相關功能時才採用新格式。直接儲存在中繼資料的小段內容可以附上校驗和，用來偵測損毀。新版也支援每個抹除編碼條帶最多三個同位區塊，在部分儲存區塊遺失時提供還原所需的冗餘。",
+                "含條帶的磁碟區升級或降級時會轉換部分條帶索引，首次掛載會執行一致性檢查。專案指出，大型抹除編碼檔案系統的檢查可能耗時，但沒有提供適用所有磁碟配置的時間估計。"
+              ]
+            },
+            {
+              "heading": "自行建置與使用預先建置模組",
+              "paragraphs": [
+                "最低 Rust 編譯器版本由 1.85 升至 1.89。自行建置模組或透過 DKMS 配合核心重建時，也需要核心標頭檔等相依項目。若使用已經建置好的模組，使用者端無須另裝 Rust 建置工具。建置條件與磁碟上既有資料的相容性是兩項不同的核對工作。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：升級時需要確認的事項",
+            "steps": [
+              "確認模組取得方式",
+              "檢查新版磁碟格式的啟用條件",
+              "為首次掛載檢查預留時間"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
