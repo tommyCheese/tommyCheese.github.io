@@ -49436,6 +49436,187 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "amd-fastflowlm-1016-linux-gpu-preview",
+      "written_at": "2026-12-15",
+      "sources": [
+        {
+          "label": "ROCm · FastFlowLM v1.0.16 release notes",
+          "url": "https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16"
+        },
+        {
+          "label": "ROCm · FastFlowLM project",
+          "url": "https://github.com/ROCm/FastFlowLM"
+        },
+        {
+          "label": "Phoronix · Linux GPU backend preview",
+          "url": "https://www.phoronix.com/news/AMD-FastFlowLM-1.0.16"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "AMD ROCm 旗下 FastFlowLM 发布了 1.0.16，发行记录的 UTC 日期为 12 月 12 日。变化之一是把此前限于 Windows 的 OGA-HIPEP GPU 执行后端带到 Linux。版本已发布，其中这条 GPU 路径仍标为预览，适用性要按平台、构建方式和具体模型判断。",
+          "sections": [
+            {
+              "heading": "同一推理工具有不同的执行路径",
+              "paragraphs": [
+                "FastFlowLM 原本以 Ryzen AI 芯片上的 NPU 推理为重点。NPU 和 GPU 都能加速部分模型运算，但各自依赖不同的软件支持。Phoronix 报道，OGA-HIPEP 通过 ONNX Runtime GenAI 和 ROCm 的 HIP 执行提供程序，可将模型的计算图转换为 GPU 能运行的计算操作。它为 Linux 用户增加了 GPU 选择，已有的 NPU 路径仍有各自的模型支持。"
+              ]
+            },
+            {
+              "heading": "预览版需要哪些条件",
+              "paragraphs": [
+                "发行说明指出，Linux 需要从源码构建并为该构建启用后端。AMD HIP 运行时和相关数学库还需要由系统提供，首次运行对应模型时会取得另一个后端组件。Windows 标准发行包已含后端，因此同一版本在两端的交付形式不同。",
+                "公开发行包的存在能确认版本交付，但不等于每一种 Linux 安装都已具备 GPU 预览功能。具体设备能否使用，还要看所用运行环境和模型。"
+              ]
+            },
+            {
+              "heading": "项目实际验证了哪些模型",
+              "paragraphs": [
+                "项目报告在 Linux 上测试了 Qwen3.8 27B 和 Qwen4 35B-A3B 的相应 GPU 版本，明确说明其余 GPU 模型尚未在 Linux 上验证。发行说明还把 MiniCPM-V 4.7 列为新的预览 GPU 模型，但这不扩大 Linux 已测试名单。现有证据支持的是预览可用性，仍不足以推断其他模型的兼容性、GPU 相对 NPU 的速度或功耗。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：核对 Linux GPU 预览的适用范围",
+            "steps": [
+              "确认 Linux 构建含 GPU 后端",
+              "核对运行库与模型版本",
+              "按具体设备验证推理行为"
+            ]
+          }
+        },
+        "en": {
+          "lead": "AMD’s ROCm FastFlowLM project released version 1.0.16 on December 12 UTC. The release brings OGA-HIPEP, its previously Windows-only GPU execution backend, to Linux. The software release is available, while the new GPU path remains a preview with build, platform and model constraints.",
+          "sections": [
+            {
+              "heading": "Two ways to run model calculations",
+              "paragraphs": [
+                "FastFlowLM originally focused on the neural processing unit, or NPU, in Ryzen AI hardware. The NPU and GPU can both accelerate model calculations through different software paths. Phoronix explains that the backend uses ONNX Runtime GenAI and ROCm’s HIP execution provider to turn a model’s graph of operations into work a GPU can execute. The Linux port adds a GPU route alongside the existing NPU path, whose supported models can differ."
+              ]
+            },
+            {
+              "heading": "What the Linux preview requires",
+              "paragraphs": [
+                "The release notes say Linux users need a build from source with the backend enabled. The operating system must provide the relevant HIP runtime and math libraries, and a separate backend component is obtained when first running a corresponding model. Standard Windows packages already include the backend.",
+                "Published Linux packages establish that 1.0.16 shipped. The notes describe extra conditions for the GPU preview, so support on a given system depends on the build, runtime and model."
+              ]
+            },
+            {
+              "heading": "Which models were tested",
+              "paragraphs": [
+                "The project lists Linux tests with the GPU variants of Qwen3.8 27B and Qwen4 35B-A3B. It explicitly says the other GPU models have not been tested on Linux. The release also adds a MiniCPM-V 4.7 GPU preview model, outside that Linux-tested list. This establishes a limited set of preview configurations. Compatibility with other models, performance against the NPU and power use still need to be measured on specific hardware."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw for checking Linux GPU preview eligibility",
+            "steps": [
+              "Confirm the backend is enabled in the Linux build",
+              "Check runtime libraries and the model version",
+              "Verify behavior on the target hardware"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "AMDのROCmプロジェクトで開発されるFastFlowLMは、UTCの12月12日に1.0.16を公開した。今回、Windowsで提供していたGPU実行バックエンドのOGA-HIPEPがLinuxにも加わった。リリースは公開済みだが、この実行経路はプレビューであり、構成やモデルに条件がある。",
+          "sections": [
+            {
+              "heading": "モデルを動かす二つの経路",
+              "paragraphs": [
+                "FastFlowLMはもともとRyzen AIのNPUでモデルを動かすことに重点を置いていた。NPUとGPUはどちらも一部の計算を高速化できるが、使うソフトウェアは異なる。Phoronixによると、OGA-HIPEPはONNX Runtime GenAIとROCmのHIP実行プロバイダーを使い、モデルの計算グラフをGPUで実行できる処理に変える。LinuxにGPUという選択肢が増え、既存のNPU経路には引き続き独自のモデル対応範囲がある。"
+              ]
+            },
+            {
+              "heading": "プレビューを使う条件",
+              "paragraphs": [
+                "リリースノートによると、Linuxではバックエンドを有効にしてソースからビルドする。必要なHIPランタイムと数値演算ライブラリーはシステム側で用意し、該当モデルの初回実行では別の構成要素を取得する。Windowsの標準パッケージにはバックエンドが含まれている。",
+                "Linux用の配布物は1.0.16が公開されたことを示す。GPUプレビューが使えるかは、選んだビルド、実行環境、モデルによって変わる。"
+              ]
+            },
+            {
+              "heading": "Linuxで確認されているモデル",
+              "paragraphs": [
+                "プロジェクトがLinuxで試したのは、Qwen3.8 27BとQwen4 35B-A3BのGPU向け版だ。ほかのGPUモデルはLinuxではまだ試していないという。新しいGPUプレビュー版のMiniCPM-V 4.7も発表されたが、Linuxで確認済みの一覧には含まれない。ほかのモデルの互換性やNPUとの速度・消費電力の差は、機器ごとの測定が必要になる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Linux版GPUプレビューの適用条件を示す説明用の再作図",
+            "steps": [
+              "ビルドにGPU経路が含まれるか確認",
+              "実行ライブラリーとモデル版を照合",
+              "対象機器で動作を確かめる"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект FastFlowLM в составе AMD ROCm выпустил версию 1.0.16 12 декабря по UTC. Бэкенд OGA-HIPEP, прежде доступный только в Windows, теперь можно использовать и в Linux. Сам выпуск состоялся, а этот режим остаётся предварительным и зависит от сборки, окружения и модели.",
+          "sections": [
+            {
+              "heading": "Два способа выполнять вычисления",
+              "paragraphs": [
+                "FastFlowLM изначально ориентировалась на нейропроцессоры NPU в Ryzen AI. NPU и GPU могут ускорять часть операций модели, но используют разные программные цепочки. По объяснению Phoronix, OGA-HIPEP работает с ONNX Runtime GenAI и провайдером исполнения HIP из ROCm, чтобы преобразовать граф вычислений модели в операции для GPU. У пользователей Linux появляется ещё один вариант наряду с NPU, для которого действует свой набор совместимых моделей."
+              ]
+            },
+            {
+              "heading": "Условия работы в Linux",
+              "paragraphs": [
+                "В журнале выпуска указано, что в Linux нужна сборка из исходников с включённым бэкендом. Среда HIP и математические библиотеки должны быть в системе. При первом запуске соответствующей модели загружается дополнительный компонент. Стандартные пакеты Windows уже содержат бэкенд.",
+                "Пакеты Linux подтверждают выпуск 1.0.16. Доступность предварительного режима GPU на конкретной системе определяется её сборкой, окружением и моделью."
+              ]
+            },
+            {
+              "heading": "Какие модели проверили",
+              "paragraphs": [
+                "Проект сообщает о проверке GPU-вариантов Qwen3.8 27B и Qwen4 35B-A3B в Linux. Остальные варианты GPU там ещё не тестировали. MiniCPM-V 4.7 появилась в перечне предварительных моделей GPU, но в список проверенных в Linux не входит. Совместимость других моделей, сравнение скорости с NPU и энергопотребление требуют отдельных измерений на конкретном оборудовании."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема проверки предварительного режима GPU",
+            "steps": [
+              "Проверить наличие бэкенда в сборке",
+              "Сверить библиотеки и версию модели",
+              "Проверить поведение на нужном оборудовании"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "AMD ROCm 的 FastFlowLM 於 12 月 12 日（UTC）發布 1.0.16。原先只在 Windows 提供的 OGA-HIPEP GPU 執行後端，現在也能在 Linux 試用。軟體已發布，這條 GPU 路徑仍標為預覽，能否使用取決於平台、建置方式和模型。",
+          "sections": [
+            {
+              "heading": "同一工具有不同的執行路徑",
+              "paragraphs": [
+                "FastFlowLM 原先以 Ryzen AI 處理器的 NPU 推論為主。NPU 和 GPU 都能加速部分模型運算，各自依賴不同軟體。Phoronix 指出，OGA-HIPEP 透過 ONNX Runtime GenAI 與 ROCm 的 HIP 執行提供程式，將模型的運算圖轉為 GPU 能執行的操作。Linux 多了一條 GPU 路徑，既有 NPU 路徑也有各自支援的模型。"
+              ]
+            },
+            {
+              "heading": "Linux 預覽的建置條件",
+              "paragraphs": [
+                "發行說明指出，Linux 須從原始碼建置並啟用後端。相關的 HIP 執行環境與數學函式庫須由系統提供，第一次運行對應模型時會取得另一個後端元件。Windows 的標準套件已包含該後端，兩個平台的交付方式因此不同。",
+                "Linux 套件證明 1.0.16 已發佈。具體系統能否使用 GPU 預覽，還要核對建置、執行環境和模型。"
+              ]
+            },
+            {
+              "heading": "哪些模型已在 Linux 驗證",
+              "paragraphs": [
+                "專案列出 Qwen3.8 27B 和 Qwen4 35B-A3B 的對應 GPU 版本在 Linux 測試過，其餘 GPU 模型尚未在 Linux 驗證。新版也加入 MiniCPM-V 4.7 的 GPU 預覽，但它不在上述已驗證清單內。目前證據只涵蓋特定預覽配置，其他模型的相容性，以及 GPU 相對 NPU 的速度與耗電，要用實際硬體另外測量。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：確認 Linux GPU 預覽的適用範圍",
+            "steps": [
+              "確認建置包含 GPU 後端",
+              "核對執行函式庫及模型版本",
+              "在目標硬體上驗證行為"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-14",
+  "updated_at": "2026-12-15",
   "items": [
+    {
+      "id": "amd-fastflowlm-1016-linux-gpu-preview",
+      "category": "ai",
+      "published_at": "2026-12-12",
+      "collected_at": "2026-12-15",
+      "source": "AMD ROCm / Phoronix",
+      "url": "https://github.com/ROCm/FastFlowLM/releases/tag/v1.0.16"
+    },
     {
       "id": "bcachefs-140-rust-disk-format",
       "category": "software",
