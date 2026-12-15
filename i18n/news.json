@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-15",
+  "updated_at": "2026-12-16",
   "items": [
+    {
+      "id": "openai-skydive-macos-desktop-rollout",
+      "category": "ai",
+      "published_at": "2026-12-14",
+      "collected_at": "2026-12-16",
+      "source": "OpenAI / Axios",
+      "url": "https://openai.com/index/meet-skydive/"
+    },
     {
       "id": "amd-fastflowlm-1016-linux-gpu-preview",
       "category": "ai",

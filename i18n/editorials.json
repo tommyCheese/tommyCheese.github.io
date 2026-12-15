@@ -49617,6 +49617,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "openai-skydive-macos-desktop-rollout",
+      "written_at": "2026-12-16",
+      "sources": [
+        {
+          "label": "OpenAI · Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive/"
+        },
+        {
+          "label": "OpenAI Help Center · Using Skydive on your Mac",
+          "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac"
+        },
+        {
+          "label": "OpenAI · ChatGPT release notes",
+          "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"
+        },
+        {
+          "label": "Axios · A day using Skydive",
+          "url": "https://www.axios.com/2026/12/15/openai-skydive-review-future-computing"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "OpenAI 于 12 月 14 日开始在 macOS 版 ChatGPT 中推出 Skydive。用户可以用语音或文字描述任务，让它在已有应用中单击、输入或导航，也可以请它只在屏幕上指出下一步。它为桌面软件增加了一种交互方式，其中的操作会作用于用户正在使用的应用。",
+          "sections": [
+            {
+              "heading": "从间隔截图到连续观察",
+              "paragraphs": [
+                "OpenAI 说，此前的电脑操作方式会在动作之间多次请求截图。Skydive 在会话中接收整个桌面的实时画面，执行操作时也可以观察应用变化。用户可在同一次会话中切换语音和文字，并看到它给出的屏幕标注。应用和网站本身的响应时间仍会影响任务完成速度。"
+              ]
+            },
+            {
+              "heading": "权限、接管与资料保留",
+              "paragraphs": [
+                "使用前需要授权查看屏幕和与应用交互。用户可移动鼠标接管、调整光标速度或停止会话。OpenAI 表示，发送消息或永久删除文件等某些操作前，系统会暂停并请用户查看。",
+                "OpenAI 说不会保留屏幕图像、视频或麦克风原始音频，但当安全检查标记问题时，可能保留请求或语音的文字转录、屏幕内容的文字摘要及操作记录。这项区别关系到读者如何理解会话中的隐私边界。"
+              ]
+            },
+            {
+              "heading": "谁能使用，哪些效果已有观察",
+              "paragraphs": [
+                "首批覆盖欧洲经济区、英国和瑞士以外的 Pro 用户，以及 ChatGPT 已提供服务地区的 Business Premium 席位，仍是分批推出。Windows 被列为后续计划。Axios 记者实际试用一天，报道了处理日历和撰写稿件的经历，可作为使用实例。单次试用无法给出不同应用或任务的普遍成功率。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解释性重绘：桌面会话中的输入、执行与接管",
+            "steps": [
+              "授权并用语音或文字提出任务",
+              "观察桌面动作与屏幕标注",
+              "在需要时复核、接管或停止"
+            ]
+          }
+        },
+        "en": {
+          "lead": "OpenAI began rolling out Skydive in the ChatGPT app for macOS on December 14. Users can describe a task by voice or text and have it click, type or navigate in existing apps. They can also ask it to point out a control on the screen. The feature adds a way to interact with desktop software whose actions affect the apps already in use.",
+          "sections": [
+            {
+              "heading": "Watching the desktop as actions happen",
+              "paragraphs": [
+                "OpenAI says its earlier computer-use systems requested screenshots between actions. Skydive receives a continuous view of the full desktop during a session, including while actions are running. A user can switch between speech and text and see on-screen annotations. The speed of the underlying app or website still limits the workflow."
+              ]
+            },
+            {
+              "heading": "Permission, intervention and retention",
+              "paragraphs": [
+                "The feature needs permission to view the screen and interact with apps. Users can take over by moving the mouse, adjust cursor speed or stop the session. OpenAI says Skydive pauses for review before certain actions, including sending a message or permanently deleting files.",
+                "OpenAI says it does not retain raw screen images, video or microphone audio. If a safety check flags a concern, it may retain a transcript, a text summary of screen content and a record of actions. That distinction matters when deciding what to expose during a session."
+              ]
+            },
+            {
+              "heading": "Who gets it and what has been observed",
+              "paragraphs": [
+                "The initial rollout covers Pro outside the European Economic Area, UK and Switzerland, and Business Premium seats where ChatGPT is available. Windows is planned for later. An Axios reporter used Skydive for one day and described handling calendar entries and writing an article. That is a firsthand example. It leaves success rates across different apps and tasks unmeasured."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw of input, desktop actions and user intervention",
+            "steps": [
+              "Grant permission and describe a task",
+              "Watch the actions and screen annotations",
+              "Review, take over or stop when needed"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "OpenAIは12月14日、macOS版ChatGPTでSkydiveの提供を始めた。音声や文字で作業を伝えると、既存アプリでクリック、入力、移動を行う。次に使うボタンを画面上で示すよう頼むこともできる。実行された操作は、開いているアプリの状態に反映される。",
+          "sections": [
+            {
+              "heading": "操作中も画面を連続して見る",
+              "paragraphs": [
+                "OpenAIによると、以前のコンピューター操作ではアクションの間にスクリーンショットを取り直していた。Skydiveはセッション中にデスクトップ全体の映像を連続して受け取り、操作中も画面の変化を見られる。利用者は音声と文字を切り替え、画面上の注釈も見られる。アプリやウェブサイト自体の応答時間は作業速度に影響する。"
+              ]
+            },
+            {
+              "heading": "操作の権限と残り得る記録",
+              "paragraphs": [
+                "画面の閲覧とアプリ操作には許可が必要だ。マウスを動かして操作を引き継いだり、カーソル速度を変えたり、セッションを終了したりできる。OpenAIは、メッセージ送信やファイルの完全削除など一部の操作の前に、一時停止して確認を求めるとしている。",
+                "同社は画面画像、動画、マイク音声の元データを保持しないという。安全確認で問題が検知された場合は、文字起こし、画面内容の文章要約、操作記録を保持する場合がある。"
+              ]
+            },
+            {
+              "heading": "提供範囲と試用で確認されたこと",
+              "paragraphs": [
+                "初期対象は欧州経済領域、英国、スイス以外のPro利用者と、ChatGPT提供地域のBusiness Premium席で、順次展開となる。Windowsは今後の予定だ。Axiosの記者は一日試し、予定の処理や記事執筆に使ったと報じた。個別の使用例であり、さまざまなアプリやタスクの成功率を測定したものではない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "入力から操作の確認までを示す説明用の再作図",
+            "steps": [
+              "許可を与え音声や文字で依頼",
+              "操作と画面上の注釈を見る",
+              "必要に応じて確認し操作を引き継ぐ"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "14 декабря OpenAI начала внедрять Skydive в приложении ChatGPT для macOS. Голосом или текстом можно поручить ему нажимать кнопки, вводить текст и перемещаться по интерфейсу. Можно также попросить указать нужный элемент на экране. Выполненные действия меняют состояние уже открытых приложений.",
+          "sections": [
+            {
+              "heading": "Непрерывное наблюдение за экраном",
+              "paragraphs": [
+                "По словам OpenAI, прежний способ управления компьютером опирался на снимки экрана между действиями. Skydive получает непрерывное изображение всего рабочего стола во время сеанса и видит изменения прямо в ходе действий. Пользователь может переключаться между голосом и текстом и видеть пояснения поверх экрана. Скорость работы всё ещё зависит от отклика приложений и сайтов."
+              ]
+            },
+            {
+              "heading": "Разрешения, остановка и хранение данных",
+              "paragraphs": [
+                "Для просмотра экрана и действий в приложениях нужны разрешения. Управление можно перехватить движением мыши, скорость указателя можно изменить, а сеанс остановить. OpenAI сообщает, что перед некоторыми действиями, например отправкой сообщения или окончательным удалением файлов, Skydive останавливается для проверки пользователем.",
+                "Компания заявляет, что не хранит исходные изображения экрана, видео или запись микрофона. Если проверка безопасности выявит проблему, она может сохранить расшифровку, текстовое описание экрана и журнал действий."
+              ]
+            },
+            {
+              "heading": "Кто получит доступ и что проверено",
+              "paragraphs": [
+                "В первую группу вошли пользователи Pro за пределами Европейской экономической зоны, Великобритании и Швейцарии, а также владельцы мест Business Premium там, где доступен ChatGPT. Версия для Windows запланирована. Журналист Axios испытал функцию в течение дня при работе с календарём и подготовке статьи. Это практический пример, по которому нельзя оценить общую долю успешных действий в разных программах."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сеанса управления рабочим столом",
+            "steps": [
+              "Выдать разрешения и описать задачу",
+              "Следить за действиями и подсказками",
+              "При необходимости проверить результат или остановить сеанс"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "OpenAI 於 12 月 14 日開始在 macOS 版 ChatGPT 推出 Skydive。使用者可以用語音或文字描述任務，讓它在現有應用程式中點選、輸入或導覽，也能請它在畫面上指出下一步。這為桌面軟體加入一種操作方式，實際動作會影響正在使用的應用程式。",
+          "sections": [
+            {
+              "heading": "從間隔截圖改為連續觀察",
+              "paragraphs": [
+                "OpenAI 說，先前的電腦操作方式會在動作之間重新擷取畫面。Skydive 在工作階段中接收整個桌面的即時畫面，執行動作時也能看到應用程式變化。使用者可以切換語音和文字，並看到疊加在螢幕上的標註。應用程式及網站自身的回應時間仍會影響速度。"
+              ]
+            },
+            {
+              "heading": "授權、接管與資料保留",
+              "paragraphs": [
+                "使用前需要授權查看螢幕和操作應用程式。使用者可以移動滑鼠接管、調整游標速度或停止工作階段。OpenAI 表示，傳送訊息或永久刪除檔案等部分動作會先暫停並請使用者檢視。",
+                "OpenAI 稱，螢幕影像、影片及麥克風原始音訊不會被保留。若安全檢查標記問題，可能保留文字轉錄、螢幕內容的文字摘要及動作紀錄。"
+              ]
+            },
+            {
+              "heading": "哪些帳號可用，以及試用確認了什麼",
+              "paragraphs": [
+                "首批涵蓋歐洲經濟區、英國與瑞士以外的 Pro 使用者，以及 ChatGPT 已提供服務地區的 Business Premium 席位，採分批推出。Windows 列為後續計畫。Axios 記者實際試用一天，報導處理行事曆及撰寫稿件的經驗。這提供了具體使用案例，仍無法用來推算各種應用程式及任務的整體成功率。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "解釋性重繪：桌面工作階段中的輸入、執行與接管",
+            "steps": [
+              "授權並以語音或文字提出任務",
+              "查看操作和螢幕標註",
+              "視需要檢視、接管或停止"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
