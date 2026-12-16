@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-16",
+  "updated_at": "2026-12-17",
   "items": [
+    {
+      "id": "anthropic-arm-mhs-device-discovery",
+      "category": "ai",
+      "published_at": "2026-12-16",
+      "collected_at": "2026-12-17",
+      "source": "Anthropic / Arm / HHMI Janelia / SiliconANGLE",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+    },
+    {
+      "id": "freebsd-152-stable-packaged-base",
+      "category": "software",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-17",
+      "source": "FreeBSD Project / Phoronix",
+      "url": "https://www.freebsd.org/releases/15.2R/announce/"
+    },
     {
       "id": "openai-skydive-macos-desktop-rollout",
       "category": "ai",

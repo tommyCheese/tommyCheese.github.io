@@ -49802,6 +49802,381 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "anthropic-arm-mhs-device-discovery",
+      "written_at": "2026-12-17",
+      "sources": [
+        {
+          "label": "Anthropic announcement",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-arm"
+        },
+        {
+          "label": "Arm announcement",
+          "url": "https://newsroom.arm.com/news/arm-anthropic-model-hardware-standard"
+        },
+        {
+          "label": "MHS preview and device capabilities",
+          "url": "https://www.anthropic.com/news/model-hardware-standard-research-preview"
+        },
+        {
+          "label": "SiliconANGLE reporting",
+          "url": "https://siliconangle.com/2026/12/16/anthropic-brings-arm-onboard-to-advance-the-model-hardware-standard-for-physical-ai-devices/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "12 月 16 日，Anthropic 和 Arm 确认，Arm 与 Anthropic、HHMI Janelia Research Campus 共同开发了模型硬件标准 MHS。8 月开启的研究预览起初面向部分实验室和制造商。这次公告说明了早期仪器接入如何扩展到联网的机器人、摄像头和嵌入式传感器。",
+          "sections": [
+            {
+              "heading": "从单台仪器到一组设备",
+              "paragraphs": [
+                "实验室和工厂通常需要为不同厂商的设备分别编写接入逻辑。Arm 贡献的 Device Connect 提供了一套描述设备能力的办法，也使经过授权的智能体可以在网络上找到设备并协调工作。共用接口有望减少重复对接，设备仍需可编程并完成适配。",
+                "早期预览把设备的测量能力、可调参数和操作限制交给驱动程序声明。以温度为例，测量本身由传感器完成，代理程式通过设备接口请求读数。在 12 月的公告中，Anthropic 用可在传感器内的芯片上运行 MHS 举例说明，小型装置也可接入，读数不一定要经独立电脑中转。"
+              ]
+            },
+            {
+              "heading": "设备决定哪些动作可以执行",
+              "paragraphs": [
+                "接入后，智能体可读取设备提供的能力描述，再提出操作请求。设备所有者设置哪些智能体可以连接、能请求什么，设备自身继续执行安全限制。这样，跨设备协调和单台机器的控制责任各有明确归属。"
+              ]
+            },
+            {
+              "heading": "演示和产品交付各到哪一步",
+              "paragraphs": [
+                "据 Arm 公告，Universal Robots 已演示通过 MHS 由智能体编写机器人程序，并计划在 PolyScope X 中提供相关选项。AWS 正为 Strands Agents 加入原生支持，Oracle 仍在探索云端协调设备。现阶段仍是伙伴参与的研究预览，现有演示也只验证了所展示的任务。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示智能体向联网设备请求动作时的权限和安全边界。",
+            "steps": [
+              "设备公开能力",
+              "授权智能体发现设备",
+              "智能体请求动作",
+              "设备执行自身安全限制"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 16, Anthropic and Arm confirmed that Arm co-developed the Model Hardware Standard, or MHS, with Anthropic and HHMI’s Janelia Research Campus. The research preview opened in August for selected labs and manufacturers. The new announcement explains how the work on individual instruments extends to networked robots, cameras and embedded sensors.",
+          "sections": [
+            {
+              "heading": "From individual instruments to groups of devices",
+              "paragraphs": [
+                "Labs and factories often have to integrate each manufacturer’s equipment separately. Arm contributed Device Connect, which provides a common way to describe device capabilities and helps authorized agents discover and coordinate devices across a network. A shared interface could reduce repeated integration work, while equipment still needs a programmable interface and an adapter.",
+                "The original preview used a driver to describe what each instrument could measure, which parameters could be adjusted and what limits applied. For temperature sensing, the sensor takes the measurement and the agent requests a reading through the device interface. Anthropic cites running MHS on a chip inside the sensor as an example of how even small devices can connect without a separate computer relaying those readings."
+              ]
+            },
+            {
+              "heading": "How devices retain control",
+              "paragraphs": [
+                "An agent can read the capabilities a connected device exposes and request a supported action. Equipment owners decide which agents can connect and which actions they can request. The devices still enforce their own safety limits, giving equipment operators a defined role even when an agent coordinates the workflow."
+              ]
+            },
+            {
+              "heading": "What has been demonstrated",
+              "paragraphs": [
+                "Arm says Universal Robots demonstrated an agent authoring robot programs through MHS and plans to offer the option in PolyScope X. AWS is adding native support to Strands Agents, and Oracle is exploring cloud-based coordination. MHS is still a partner research preview, and the demonstrations establish what worked for the tasks shown."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site showing permissions and device safety limits on an action request.",
+            "steps": [
+              "Device describes its capabilities",
+              "Authorized agent finds the device",
+              "Agent requests an action",
+              "Device enforces its safety limits"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "12月16日、AnthropicとArmは、ArmがAnthropicおよびHHMIジャネリア研究キャンパスとモデルハードウェア標準（MHS）を共同開発したと公表した。8月に始まった研究プレビューは一部の研究所と製造事業者が対象だった。今回の発表では、個別の実験機器をつなぐ仕組みを、ネットワーク上のロボットやカメラ、組み込みセンサーへ広げる方法が示された。",
+          "sections": [
+            {
+              "heading": "個別の機器からネットワーク全体へ",
+              "paragraphs": [
+                "研究所や工場では、メーカーごとに機器を接続する仕組みが必要になることが多い。Armが提供したDevice Connectは、機器の機能を共通の形式で記述し、権限のあるエージェントがネットワーク上で機器を見つけて連携させるための仕組みだ。共通インターフェースで接続作業を減らせる可能性がある。機器にはプログラム可能な接続口と対応するアダプターが必要になる。",
+                "初期プレビューでは、測定可能な量、調整できる値、操作上の制限をドライバーが機器ごとに記述する。温度を測る場合、測定はセンサーが担当し、エージェントは機器のインターフェースを通じて測定値を要求する。Anthropicはセンサー内部のチップ上でMHSを動かす構成を例示した。その構成では、測定値を中継するための別のコンピューターは不要になる。"
+              ]
+            },
+            {
+              "heading": "操作を許可する仕組み",
+              "paragraphs": [
+                "エージェントは接続先が公開する機能を読み取り、対応する操作を要求する。どのエージェントに接続や操作要求を許すかは機器の所有者が定め、安全上の制限は各機器が適用する。全体の作業をエージェントが調整する場合も、現場側で個々の機器の動作範囲を設定できる。"
+              ]
+            },
+            {
+              "heading": "デモと製品化の進み具合",
+              "paragraphs": [
+                "Armによると、Universal RobotsはMHSを通じてエージェントがロボット用プログラムを作成するデモを行い、PolyScope Xへの選択機能の追加を計画している。AWSはStrands Agentsへの組み込み対応を進め、Oracleはクラウドでの機器連携を検討中だ。現段階ではパートナー向け研究プレビューであり、デモで確認できるのは実演された作業の範囲だ。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "操作要求に適用される権限と機器の安全制限を示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "機器が機能を公開",
+              "権限のあるエージェントが機器を検出",
+              "エージェントが操作を要求",
+              "機器が安全制限を適用"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "16 декабря Anthropic и Arm подтвердили, что Arm участвовала в разработке Model Hardware Standard (MHS) вместе с Anthropic и исследовательским центром Janelia при HHMI. Исследовательская версия открылась в августе для отдельных лабораторий и производителей. Новое объявление поясняет, как подключение отдельных приборов расширяется на камеры, роботов и встроенные датчики в сети.",
+          "sections": [
+            {
+              "heading": "От прибора к группе устройств",
+              "paragraphs": [
+                "В лабораториях и на заводах оборудование разных производителей часто приходится интегрировать по отдельности. Технология Device Connect от Arm даёт общий способ описывать возможности устройств и помогает авторизованным агентам находить их в сети и координировать их работу. Единый интерфейс может сократить повторяющуюся работу, при этом прибору по-прежнему нужны программируемый интерфейс и адаптер.",
+                "В ранней версии драйвер устройства описывал, что прибор измеряет, какие параметры регулируются и какие ограничения действуют. Например, датчик сам измеряет температуру, а агент запрашивает показания через интерфейс устройства. Anthropic приводит запуск MHS на микросхеме внутри датчика как пример, при котором отдельный компьютер для передачи показаний не нужен."
+              ]
+            },
+            {
+              "heading": "Где проверяются ограничения",
+              "paragraphs": [
+                "Агент считывает опубликованное устройством описание возможностей и запрашивает поддерживаемое действие. Владелец задаёт, какие агенты могут подключаться и какие действия им позволено запрашивать. Собственные ограничения безопасности применяет устройство, поэтому управление рабочим процессом сохраняет установленную оператором границу."
+              ]
+            },
+            {
+              "heading": "От демонстрации к продуктам",
+              "paragraphs": [
+                "По данным Arm, Universal Robots показала, как агент через MHS создаёт программы для роботов, и планирует добавить эту возможность в PolyScope X. AWS добавляет встроенную поддержку в Strands Agents, а Oracle изучает координацию устройств из облака. Стандарт пока тестируют с партнёрами, а демонстрации подтверждают работу только в показанных задачах."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает, как разрешения и ограничения устройства применяются к запросу действия.",
+            "steps": [
+              "Устройство описывает возможности",
+              "Авторизованный агент находит устройство",
+              "Агент запрашивает действие",
+              "Устройство применяет ограничения безопасности"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "12 月 16 日，Anthropic 與 Arm 證實，Arm 和 Anthropic、HHMI Janelia Research Campus 共同開發了模型硬體標準 MHS。8 月開放的研究預覽起初面向部分實驗室和製造商。這次公告說明了如何把早期的儀器串接方式，擴展到網路上的機器人、攝影機與嵌入式感測器。",
+          "sections": [
+            {
+              "heading": "從單一儀器擴展到多部設備",
+              "paragraphs": [
+                "實驗室與工廠往往需要為不同廠牌的設備分別開發串接程式。Arm 貢獻的 Device Connect 提供共通方式描述裝置能力，也讓獲得授權的代理程式能在網路上找到裝置、協調作業。共用介面有望減少重複串接，設備仍須具備可程式化的介面及相應的轉接功能。",
+                "早期預覽由驅動程式描述儀器可量測的項目、可調整的參數與操作限制。以溫度為例，感測器負責量測，代理程式則透過裝置介面要求讀值。Anthropic 在公告中以直接在感測器內的晶片上執行 MHS 為例，說明小型裝置也能接入，讀值可省去由另一台電腦轉送的步驟。"
+              ]
+            },
+            {
+              "heading": "裝置如何約束操作",
+              "paragraphs": [
+                "代理程式讀取裝置公開的功能描述，再提出裝置支援的操作請求。設備擁有者設定哪些代理程式可以連線及要求哪些操作，裝置本身繼續執行安全限制。即使代理程式協調整體工作，現場操作人員依然可以界定每部設備的動作範圍。"
+              ]
+            },
+            {
+              "heading": "展示與產品支援的進度",
+              "paragraphs": [
+                "依 Arm 公告，Universal Robots 已展示代理程式如何透過 MHS 編寫機器人程式，並計畫在 PolyScope X 提供這項選擇。AWS 正為 Strands Agents 加入原生支援，Oracle 則仍在探索從雲端協調裝置。這仍是由合作夥伴參與的研究預覽，現有展示驗證的是實際演示的任務。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現操作請求受到的授權與裝置安全限制。",
+            "steps": [
+              "裝置公開能力",
+              "獲授權的代理程式找到裝置",
+              "代理程式提出操作請求",
+              "裝置執行安全限制"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "freebsd-152-stable-packaged-base",
+      "written_at": "2026-12-17",
+      "sources": [
+        {
+          "label": "FreeBSD release announcement",
+          "url": "https://www.freebsd.org/releases/15.2R/announce/"
+        },
+        {
+          "label": "FreeBSD 15.2 release notes",
+          "url": "https://www.freebsd.org/releases/15.2R/relnotes/"
+        },
+        {
+          "label": "FreeBSD 15.2 errata",
+          "url": "https://www.freebsd.org/releases/15.2R/errata/"
+        },
+        {
+          "label": "Phoronix reporting",
+          "url": "https://www.phoronix.com/news/FreeBSD-15.2-RELEASE"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "FreeBSD 发布工程团队于 12 月 15 日宣布 FreeBSD 15.2-RELEASE 可用。这是 stable/15 分支的第三个正式版本。此前报道的 RC2 面向最后一轮测试，本次增量是稳定版正式交付，以及最终发行说明明确的安装与主机认证默认设置。",
+          "sections": [
+            {
+              "heading": "基础系统纳入软件包管理",
+              "paragraphs": [
+                "FreeBSD 15.0 已支持把基础系统拆成可管理的软件包，做法也称 pkgbase。15.2 安装器将它从技术预览转为推荐选项，传统发行集合仍可选。开发者也能在 Linux 和 macOS 主机上跨平台构建基础系统软件包，不过发行说明仍将这条路径标为实验性。",
+                "发行说明把这部分变化限定在以基础系统软件包安装的系统。传统发行集合在安装器中被标为旧方式，项目计划在 16.0 默认停用该选项。对于准备新部署的人，眼下的变化是推荐安装选项已经切换。跨平台构建则是另一项能力，适用于需要从其他操作系统准备 FreeBSD 基础包的环境。"
+              ]
+            },
+            {
+              "heading": "主机密钥用来验证服务器身份",
+              "paragraphs": [
+                "OpenSSH 更新至 10.6p2。15.2 会自动创建结合 ML-DSA-44 和 Ed25519 的混合主机密钥。主机密钥用于帮助 SSH 客户端验证服务器身份。实际使用的算法取决于客户端与服务器共同支持的选项，这项变化的范围是主机身份验证。"
+              ]
+            },
+            {
+              "heading": "硬件支持随驱动而异",
+              "paragraphs": [
+                "官方发行说明还列出 Wi‑Fi 休眠唤醒修复和网络驱动更新。800 Gb/s 以太网及 ConnectX-9 支持归在 mlx5 驱动下。这个数字描述特定硬件的链路等级，发布资料未给出适用于所有网卡或工作负载的吞吐指标。项目另行维护硬件兼容说明与勘误。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示 SSH 客户端验证服务器身份的过程。",
+            "steps": [
+              "服务端提供主机密钥",
+              "双方选择共同支持的算法",
+              "客户端验证服务器身份"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 15 the FreeBSD Release Engineering Team announced the availability of FreeBSD 15.2-RELEASE, the third production release from stable/15. The previously covered RC2 was for a final round of testing. The new milestone is stable availability, with final release notes spelling out changes to installation and host authentication.",
+          "sections": [
+            {
+              "heading": "The base system moves into package management",
+              "paragraphs": [
+                "FreeBSD 15.0 introduced support for managing the core operating system as packages, often called pkgbase. The 15.2 installer moves it from technology preview to the recommended choice, with traditional distribution sets still available. Developers can also cross-build base packages on Linux and macOS hosts, a path that remains experimental.",
+                "The release notes scope these changes to systems installed using base packages. The installer labels distribution sets legacy, and the project plans to disable that option by default in 16.0. For new deployments, the immediate change is the installer’s recommendation. Cross-building is a separate capability for environments that prepare FreeBSD base packages from another operating system."
+              ]
+            },
+            {
+              "heading": "Host keys authenticate servers",
+              "paragraphs": [
+                "The release updates OpenSSH to 10.6p2 and automatically creates a hybrid host key combining ML-DSA-44 and Ed25519. Host keys let an SSH client verify the server’s identity. The algorithm used depends on what both client and server support. The change applies to host authentication."
+              ]
+            },
+            {
+              "heading": "Hardware support depends on the driver",
+              "paragraphs": [
+                "The release notes also list Wi‑Fi suspend and resume fixes alongside network driver updates. Support for 800 Gb/s Ethernet and ConnectX-9 is listed under the mlx5 driver. The figure describes a link class for specific hardware. The release material gives no throughput figure for all adapters or workloads. The project maintains separate hardware compatibility notes and errata."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site showing how an SSH client authenticates a server.",
+            "steps": [
+              "Server presents a host key",
+              "Client and server agree on an algorithm",
+              "Client verifies the server’s identity"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "FreeBSDのリリースエンジニアリングチームは12月15日、stable/15系列で3番目の正式版となるFreeBSD 15.2-RELEASEの提供を発表した。先に報じたRC2は最終試験向けの候補版だった。今回の進展は安定版の提供が始まり、インストールやホスト認証の変更が最終リリースノートで明示されたことだ。",
+          "sections": [
+            {
+              "heading": "基本システムをパッケージで管理",
+              "paragraphs": [
+                "FreeBSD 15.0は、OSの基本部分をパッケージとして管理するpkgbaseに対応していた。15.2のインストーラーでは技術プレビューから推奨方式に移り、従来の配布セットも選択できる。LinuxとmacOSをビルド環境にして基本システムのパッケージを作る方法も追加されたが、この経路は実験段階にある。",
+                "リリースノートでは、この変更の対象を基本システムのパッケージで導入する環境としている。インストーラーは従来の配布セットを旧方式と表示し、プロジェクトは16.0で標準では選べない状態にする計画だ。新規導入で今回変わるのは推奨方式である。クロスビルドは、別のOS上でFreeBSDの基本パッケージを準備する環境向けの別機能だ。"
+              ]
+            },
+            {
+              "heading": "ホスト鍵は接続先を認証する",
+              "paragraphs": [
+                "OpenSSHは10.6p2に更新され、ML-DSA-44とEd25519を組み合わせたハイブリッドホスト鍵が自動で作成される。ホスト鍵はSSHクライアントが接続先サーバーを確認するためのものだ。実際に使う方式はクライアントとサーバーが共通で対応する選択肢に依存する。今回の変更はホスト認証に適用される。"
+              ]
+            },
+            {
+              "heading": "ハードウェア対応はドライバー別",
+              "paragraphs": [
+                "リリースノートにはWi‑Fiのスリープ復帰時の修正やネットワークドライバーの更新も掲載された。800 Gb/s EthernetとConnectX-9への対応はmlx5ドライバーの項目にある。この値は特定の機器のリンク規格を示す。すべてのアダプターや用途で得られるスループットは示されていない。プロジェクトは機器の互換性情報と正誤表を別途公開している。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "SSHクライアントがサーバーを認証する流れを示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "サーバーがホスト鍵を提示",
+              "双方が共通の方式を選択",
+              "クライアントがサーバーを認証"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "15 декабря команда выпуска FreeBSD объявила о доступности FreeBSD 15.2-RELEASE, третьей стабильной версии ветки stable/15. Ранее описанная RC2 предназначалась для завершающего тестирования. Теперь опубликована стабильная версия, а окончательные примечания к выпуску уточняют изменения в установке и аутентификации серверов.",
+          "sections": [
+            {
+              "heading": "Базовая система под управлением пакетов",
+              "paragraphs": [
+                "FreeBSD 15.0 уже поддерживала управление базовой системой через пакеты, известное как pkgbase. В установщике 15.2 этот способ перешёл из технической предварительной версии в рекомендованный режим. Традиционные наборы дистрибутива по-прежнему доступны. Разработчики также могут собирать пакеты базовой системы на Linux и macOS в экспериментальном режиме.",
+                "Примечания к выпуску относят эти изменения к системам, устанавливаемым из базовых пакетов. Установщик помечает прежние наборы дистрибутива устаревшими, а проект планирует отключить их по умолчанию в 16.0. Для новых установок сейчас меняется рекомендуемый вариант. Кросс-сборка нужна для отдельной задачи — подготовки базовых пакетов FreeBSD в другой операционной системе."
+              ]
+            },
+            {
+              "heading": "Для чего нужны ключи хоста",
+              "paragraphs": [
+                "OpenSSH обновлён до 10.6p2. Система автоматически создаёт гибридный ключ хоста, объединяющий ML-DSA-44 и Ed25519. Ключ хоста помогает клиенту SSH удостовериться в подлинности сервера. Используемый алгоритм зависит от возможностей обеих сторон. Изменение относится к аутентификации хоста."
+              ]
+            },
+            {
+              "heading": "Поддержка оборудования зависит от драйвера",
+              "paragraphs": [
+                "В примечаниях к выпуску указаны исправления Wi‑Fi при выходе из сна и обновления сетевых драйверов. Ethernet на 800 Гбит/с и ConnectX-9 упоминаются в разделе драйвера mlx5. Эта скорость характеризует класс линии связи для конкретного оборудования. Общих результатов измерения пропускной способности для всех адаптеров или нагрузок документация не приводит. Списки совместимого оборудования и известных ошибок ведутся отдельно."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает, как клиент SSH проверяет подлинность сервера.",
+            "steps": [
+              "Сервер предъявляет ключ хоста",
+              "Стороны согласуют общий алгоритм",
+              "Клиент проверяет подлинность сервера"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "FreeBSD 發行工程團隊於 12 月 15 日宣布 FreeBSD 15.2-RELEASE 已可取得。這是 stable/15 分支的第三個正式版。先前報導的 RC2 用於最後一輪測試，這次則是穩定版正式釋出，並由最終發行說明確認安裝與主機驗證的變更。",
+          "sections": [
+            {
+              "heading": "基礎系統納入套件管理",
+              "paragraphs": [
+                "FreeBSD 15.0 已支援以套件管理基礎系統，這種方式也稱為 pkgbase。15.2 安裝程式將它從技術預覽改為建議選項，仍可選用傳統發行套件集。開發者也能在 Linux 和 macOS 主機上跨平台建置基礎系統套件，發行說明仍將這項功能標示為實驗性。",
+                "發行說明將這部分變動限定在使用基礎系統套件安裝的系統。安裝程式把傳統發行套件集標為舊方式，專案計畫在 16.0 預設停用該選項。對準備部署新系統的人來說，這次改變的是安裝時的建議選項。跨平台建置是另一項功能，適用於需要在其他作業系統上準備 FreeBSD 基礎套件的環境。"
+              ]
+            },
+            {
+              "heading": "主機金鑰用來驗證伺服器身分",
+              "paragraphs": [
+                "OpenSSH 更新至 10.6p2，系統會自動建立結合 ML-DSA-44 與 Ed25519 的混合式主機金鑰。主機金鑰可協助 SSH 用戶端驗證伺服器身分。實際採用的演算法取決於用戶端與伺服器共同支援的選項。這次變更適用於主機驗證。"
+              ]
+            },
+            {
+              "heading": "硬體支援取決於驅動程式",
+              "paragraphs": [
+                "官方發行說明也列出 Wi‑Fi 睡眠喚醒修正與網路驅動程式更新。800 Gb/s 乙太網路和 ConnectX-9 的支援列於 mlx5 驅動程式項下。此數字表示特定硬體的鏈路等級，發行資料未提供適用於所有網路卡或工作負載的傳輸量數據。專案另外維護硬體相容性說明及勘誤。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，說明 SSH 用戶端驗證伺服器身分的流程。",
+            "steps": [
+              "伺服器提供主機金鑰",
+              "雙方選擇共同支援的演算法",
+              "用戶端驗證伺服器身分"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
