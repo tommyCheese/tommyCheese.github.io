@@ -50177,6 +50177,205 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "google-gemini-decision-2-multimodal-api",
+      "written_at": "2026-12-18",
+      "sources": [
+        {
+          "label": "Google DeepMind announcement",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+        },
+        {
+          "label": "Google AI Studio Decisions API",
+          "url": "https://aistudio.google.com/docs/decisions-api"
+        },
+        {
+          "label": "Google Cloud Decisions API overview",
+          "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions"
+        },
+        {
+          "label": "Artificial Analysis Decision Index v2.1",
+          "url": "https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index"
+        },
+        {
+          "label": "On The Wire leaderboard review",
+          "url": "https://onthewire.ai/article/google-releases-gemini-decision-2-saying-it-ties-for-the-top-spot-on-artificial-"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Google DeepMind 于 12 月 15 日发布 Gemini Decision 2。对需要从一份材料中核对多项条件的软件来说，这次更新提供了一条专门的接口：开发者给出问题和选项，服务返回结构化的判断结果。例如，同一份 PDF 可以同时检查是否签署、是否出现特定条款，以及条款符合评分标准的程度。",
+          "sections": [
+            {
+              "heading": "同一份材料回答多个固定问题",
+              "paragraphs": [
+                "Decisions API 接受文字、图片、音频、视频和 PDF。是非题会返回肯定判断的概率，选择题给出各选项的概率，评分题可返回各等级的概率和按这些概率计算的分数。这些结果可以交给业务程序作筛选、排序或人工复核。常规生成接口不支持这款模型。",
+                "开发者可以对同一个输入提交成组的问题，省去为每个判断分别发送整份材料的步骤。结果仍取决于问题的表述、选项能否覆盖实际情况以及模型判断的质量。高置信度的输出也可能出错。"
+              ]
+            },
+            {
+              "heading": "如何读懂 79 分",
+              "paragraphs": [
+                "Google 公告列出的 Artificial Analysis Decision Index 整数分从上一代的 66 上升到 79。该指数综合六项评测，涉及文件判断和抽取、知识、推理、工具选择以及问题改写时的稳定性。79 是按权重合成的指数分，不能直接理解为任意任务都有 79% 的正确率。",
+                "On The Wire 查阅 12 月 16 日的榜单资料，报告未取整分数为 Gemini Decision 2 的 78.63 和 Fastino GLiDE v1.3 的 79.14。两者取整后均为 79。Google 所报 120 至 170 毫秒是厂商给出的端到端 API 延迟范围，公告没有把它作为所有媒体长度或并发条件下的承诺。"
+              ]
+            },
+            {
+              "heading": "调用渠道和预览边界",
+              "paragraphs": [
+                "模型已通过 Google AI Studio 的 Decisions API 提供，Gemini for business 仍是公开预览。Google Cloud 文档说明，企业预览暂未承诺数据驻留，也不支持批量推理服务。单次请求可以携带多个问题，这与面向一批独立请求的批量推理是两种能力。含有敏感材料的场景还需核对相应的数据处理条款。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示固定问题如何变成结构化判断结果。",
+            "steps": [
+              "提交一份材料",
+              "附上多个固定问题",
+              "返回选项概率或评分",
+              "应用筛选、排序或转人工"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Google DeepMind released Gemini Decision 2 on December 15. It gives software that needs several judgments about the same piece of material a dedicated interface. Developers supply the questions and options, and the service returns structured results. A document workflow, for example, could check one PDF for a signature, a particular clause and how closely the clause meets a defined rubric.",
+          "sections": [
+            {
+              "heading": "Several judgments about one input",
+              "paragraphs": [
+                "The Decisions API accepts text, images, audio, video and PDFs. A yes-or-no question returns a probability for the affirmative answer, a choice question returns probabilities for the available options, and a rubric can return a distribution across levels and a score derived from it. Applications can use the answers for filtering, ranking or review. The model is unavailable on the regular text generation endpoint.",
+                "Submitting a group of questions against the same input saves developers from sending the entire material separately for each judgment. The results still depend on question wording, whether the options cover the case and how well the model judges it. A confident assessment can still be wrong."
+              ]
+            },
+            {
+              "heading": "What the score of 79 measures",
+              "paragraphs": [
+                "Google’s announcement gives a rounded Artificial Analysis Decision Index score of 79, up from 66 for Gemini Decision 1. The index weighs six evaluations, including document decisions and extraction, knowledge, reasoning, tool selection and consistency when questions are reworded. Its 79 is a composite index score and does not mean 79% accuracy on any given task.",
+                "On The Wire reported scores of 78.63 for Gemini Decision 2 and 79.14 for Fastino’s GLiDE v1.3 before rounding, based on leaderboard data it read on December 16. Both round to 79. Google reports 120 to 170 milliseconds of end-to-end API latency, a range the announcement does not promise across all media lengths or concurrency levels."
+              ]
+            },
+            {
+              "heading": "Where it is available",
+              "paragraphs": [
+                "The model is available via the Decisions API in Google AI Studio. Gemini for business offers a public preview. Google Cloud’s documentation says the business preview does not include a data residency commitment or support batch inference. Asking several questions in one request is distinct from submitting a batch of independent requests. Workflows with sensitive inputs also depend on the applicable data handling terms."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site showing how fixed questions produce structured judgments.",
+            "steps": [
+              "Submit one input",
+              "Attach predefined questions",
+              "Receive probabilities or scores",
+              "Filter, rank or route for human review"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Google DeepMindは12月15日にGemini Decision 2を公開した。1つの資料について複数の条件を調べたいソフトウェアに向けた専用インターフェースを備える。開発者が質問や選択肢を指定すると、サービスは構造化した判定結果を返す。例えば、同じPDFについて署名の有無、特定の条項の有無、採点基準への適合度をまとめて調べられる。",
+          "sections": [
+            {
+              "heading": "1つの入力に複数の判定を行う",
+              "paragraphs": [
+                "Decisions APIはテキスト、画像、音声、動画、PDFに対応する。二択の質問では肯定の確率、選択問題では各選択肢の確率、段階評価では各段階の確率とそこから計算したスコアを受け取れる。アプリは結果を絞り込み、順位付け、人による確認に利用できる。このモデルは通常の文章生成用エンドポイントでは使えない。",
+                "同じ入力に複数の質問を添えれば、判定のたびに資料を送り直す手間を省ける。結果は質問の表現、選択肢が実際のケースを網羅しているか、モデルがどれだけ適切に判定できるかに左右される。確信度が高い判定でも誤りは起こり得る。"
+              ]
+            },
+            {
+              "heading": "79点が示すもの",
+              "paragraphs": [
+                "Googleによると、Artificial Analysis Decision Indexの整数表示は前モデルの66点から79点に上がった。文書判定と情報抽出、知識、推論、ツールの選択、質問を言い換えた際の一貫性など、6つの評価を重み付きで合成した指標だ。79点は、任意の作業で正答率が79％になるという意味ではない。",
+                "On The Wireが12月16日に確認した順位表の丸め前の値は、Gemini Decision 2が78.63点、FastinoのGLiDE v1.3が79.14点だった。整数に丸めるといずれも79点になる。Googleの120～170ミリ秒はAPI全体の遅延について同社が公表した範囲で、あらゆるメディアの長さや同時実行条件で保証される値ではない。"
+              ]
+            },
+            {
+              "heading": "提供形態とプレビューの制約",
+              "paragraphs": [
+                "Google AI StudioではDecisions APIを通じて提供され、Gemini for businessでは公開プレビューとなる。Google Cloudの文書によると、企業向けプレビューはデータ所在地を保証せず、バッチ推論にも対応しない。1回のリクエストで複数の質問をする機能と、別々のリクエストを一括処理する機能は区別される。機密資料を扱う場合は該当するデータ処理条件も関係する。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "固定した質問が構造化された判定結果になる流れを示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "資料を1つ送る",
+              "あらかじめ定めた質問を添える",
+              "確率やスコアを受け取る",
+              "絞り込み、順位付け、人による確認に使う"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "15 декабря Google DeepMind выпустила Gemini Decision 2. Модель рассчитана на программы, которым нужно проверить один материал сразу по нескольким условиям. Разработчик задаёт вопросы и варианты, а сервис возвращает структурированный результат. Например, в одном PDF можно проверить наличие подписи и конкретного пункта договора, а также оценить соответствие пункта заданной шкале.",
+          "sections": [
+            {
+              "heading": "Несколько проверок одного материала",
+              "paragraphs": [
+                "Decisions API принимает текст, изображения, аудио, видео и PDF. На вопрос «да или нет» сервис возвращает вероятность утвердительного ответа, для выбора между вариантами он оценивает каждый вариант, а для шкалы даёт вероятности по уровням и рассчитанный из них балл. Приложение может фильтровать и ранжировать материалы или отправлять их на проверку человеку. Обычный интерфейс генерации текста эту модель не поддерживает.",
+                "Несколько вопросов можно передать вместе с одним материалом, поэтому повторно отправлять его для каждой проверки не требуется. Качество результата зависит от формулировок, полноты вариантов и способности модели оценить конкретный случай. Даже уверенный ответ может быть ошибочным."
+              ]
+            },
+            {
+              "heading": "Что означает результат в 79 баллов",
+              "paragraphs": [
+                "В сообщении Google приведён округлённый результат по Artificial Analysis Decision Index: 79 баллов против 66 у предыдущей версии. В индекс взвешенно входят шесть оценок, среди них работа с документами и извлечение сведений, знания, рассуждение, выбор инструментов и устойчивость к переформулировкам. Итоговые 79 баллов не означают точность 79% в произвольной задаче.",
+                "По данным таблицы, которую On The Wire проверила 16 декабря, до округления Gemini Decision 2 получила 78,63 балла, а GLiDE v1.3 компании Fastino — 79,14. Оба значения округляются до 79. Задержка от 120 до 170 миллисекунд — опубликованный Google диапазон для полного вызова API. В анонсе нет обещания, что он сохранится при любой длине медиа и параллельной нагрузке."
+              ]
+            },
+            {
+              "heading": "Доступ и условия предварительной версии",
+              "paragraphs": [
+                "Модель доступна через Decisions API в Google AI Studio и в открытой предварительной версии Gemini for business. Согласно документации Google Cloud, для корпоративной предварительной версии нет обязательства по территориальному размещению данных и поддержки пакетного вывода. Несколько вопросов в одном запросе и обработка пакета отдельных запросов — разные возможности. При работе с чувствительными материалами также важны действующие условия обработки данных."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает, как заданные вопросы превращаются в структурированные оценки.",
+            "steps": [
+              "Передать один материал",
+              "Добавить заданные вопросы",
+              "Получить вероятности или баллы",
+              "Отфильтровать, ранжировать или передать на проверку"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Google DeepMind 於 12 月 15 日發布 Gemini Decision 2。需要針對同一份材料核對多項條件的軟體，可透過專用介面提交問題和選項，再接收結構化判斷結果。例如，文件流程可同時檢查一份 PDF 是否簽署、是否含有指定條款，以及條款與評分標準的符合程度。",
+          "sections": [
+            {
+              "heading": "用同一份材料回答多個固定問題",
+              "paragraphs": [
+                "Decisions API 接受文字、圖片、音訊、影片與 PDF。是非題回傳肯定答案的機率，選擇題提供各選項的機率，評分題可回傳各等級的機率及據以計算的分數。應用程式可用這些結果篩選、排序或交由人工複核。一般的文字生成端點無法呼叫這款模型。",
+                "把一組問題和同一份輸入一起送出，可省去每次判斷都重新傳送整份材料的步驟。結果仍取決於題目措辭、選項是否涵蓋實際情況，以及模型的判斷品質。信心程度很高的輸出也可能有誤。"
+              ]
+            },
+            {
+              "heading": "79 分如何解讀",
+              "paragraphs": [
+                "Google 公告中的 Artificial Analysis Decision Index 整數分數，從上一代的 66 分提高至 79 分。指數加權整合六項評測，包含文件判斷與擷取、知識、推理、工具選擇和改寫問題時的一致性。79 是綜合指數分數，不能解讀為任意任務都可達到 79% 正確率。",
+                "On The Wire 根據 12 月 16 日查看的排行榜資料指出，未四捨五入前，Gemini Decision 2 為 78.63 分，Fastino GLiDE v1.3 為 79.14 分，取整後皆為 79。Google 公布的 120 至 170 毫秒是廠商報告的端到端 API 延遲範圍，公告未承諾在所有媒體長度或並行條件下都能達成。"
+              ]
+            },
+            {
+              "heading": "呼叫管道與預覽限制",
+              "paragraphs": [
+                "模型可透過 Google AI Studio 的 Decisions API 使用，Gemini for business 則為公開預覽。Google Cloud 文件說明，企業預覽尚未承諾資料落地，也不支援批次推論。單次請求中可包含多個問題，與成批處理各自獨立的請求是兩種能力。若輸入包含敏感資料，也須核對適用的資料處理條款。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現固定問題如何轉成結構化判斷。",
+            "steps": [
+              "提交一份材料",
+              "附上多個預設問題",
+              "接收選項機率或評分",
+              "篩選、排序或交由人工處理"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

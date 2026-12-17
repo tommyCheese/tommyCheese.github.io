@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-17",
+  "updated_at": "2026-12-18",
   "items": [
+    {
+      "id": "google-gemini-decision-2-multimodal-api",
+      "category": "ai",
+      "published_at": "2026-12-15",
+      "collected_at": "2026-12-18",
+      "source": "Google DeepMind / Artificial Analysis / On The Wire",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/"
+    },
     {
       "id": "anthropic-arm-mhs-device-discovery",
       "category": "ai",
