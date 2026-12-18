@@ -50376,6 +50376,200 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "openai-gpt-live-12-full-duplex-video",
+      "written_at": "2026-12-19",
+      "sources": [
+        {
+          "label": "OpenAI launch announcement",
+          "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+        },
+        {
+          "label": "OpenAI API model reference",
+          "url": "https://developers.openai.com/api/docs/models/gpt-live-1.2"
+        },
+        {
+          "label": "OpenAI safety evaluation",
+          "url": "https://deploymentsafety.openai.com/gpt-live-1-2"
+        },
+        {
+          "label": "Engadget reporting",
+          "url": "https://www.engadget.com/2350512/chatgpts-voice-mode-can-see-now-too/"
+        },
+        {
+          "label": "9to5Mac reporting",
+          "url": "https://9to5mac.com/2026/12/18/chatgpt-voice-iphone-gpt-live-video-screen-sharing/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "OpenAI 于 12 月 18 日发布语音模型 GPT‑Live‑1.2。过去，ChatGPT 的实时视频和手机屏幕共享由旧版 Advanced Voice 提供，而早期 GPT‑Live 可以边说边听，却没有视频输入。新版把实时画面接入这套全双工架构，并在 iOS、Android 和开发者接口交付相关能力。",
+          "sections": [
+            {
+              "heading": "边听边看，何时开口也由模型判断",
+              "paragraphs": [
+                "在移动端语音会话中，用户主动开启摄像头或共享手机屏幕后，模型会持续处理语音与抽样的视频帧。它在生成语音回复时仍能接收新的输入，并根据会话和画面的变化判断何时开口。例如，用户可以持续展示一段操作，模型据现场画面提示下一个步骤。仅启动语音会话不会自动打开摄像头。",
+                "开发者端可以用一条 WebRTC 实时连接传送麦克风音频和视频，并调节模型在说话停顿后多久开口。模型文档将视频列为输入，输出支持文字和语音。这适合围绕用户主动展示的内容提供指导。"
+              ]
+            },
+            {
+              "heading": "手机、语音和 API 的开放范围",
+              "paragraphs": [
+                "ChatGPT 的 Plus、Pro、Business 和 Enterprise 用户可在 iOS 与 Android 用实时视频和屏幕共享。Free 和 Go 用户的默认语音模型是 GPT‑Live‑1.2 Quip。标准版还用于 Codex 语音和 Dots 通话，并已作为托管模型在 OpenAI API 上提供。此次手机功能围绕用户共享的画面进行语音交流，与此前报道的 Mac 版 Skydive 操作桌面应用是不同交付。"
+              ]
+            },
+            {
+              "heading": "安全测试和画面识别的边界",
+              "paragraphs": [
+                "OpenAI 的系统卡以旧版 Advanced Voice 为视频安全对照。四类挑战样本合并后，新模型在五类安全项目中的安全回复比例都更高，但在早期内部对抗测试的进食障碍子集上得分更低。这些刻意挑选的难例不能估计日常会话的出错率。公告还说明，模型可能错过快速动作、读错小字或误判步骤已完成。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示一次全双工视频语音会话。",
+            "steps": [
+              "用户开启摄像头或分享屏幕",
+              "模型持续接收语音和画面",
+              "判断合适的回应时机",
+              "输出语音回应"
+            ]
+          }
+        },
+        "en": {
+          "lead": "OpenAI released its GPT‑Live‑1.2 voice model on December 18. ChatGPT previously offered live video and screen sharing through Advanced Voice, while early GPT‑Live could listen and speak at once without taking video input. The new model adds live imagery to that full-duplex architecture and delivers it on iOS, Android and the developer API.",
+          "sections": [
+            {
+              "heading": "Listening and seeing while replying",
+              "paragraphs": [
+                "During a mobile voice session, the model processes speech and sampled video frames when a user enables the camera or shares the screen. It can keep receiving input as it speaks and use changes in the conversation and image to decide when to respond. Someone demonstrating a task can keep showing their progress while receiving guidance. Starting a voice chat does not switch on the camera automatically.",
+                "Developers can send microphone audio and video on one WebRTC connection and adjust how readily the model replies during pauses. The model documentation lists video as input, with text and audio available as outputs. That design supports guidance based on what the user chooses to show."
+              ]
+            },
+            {
+              "heading": "Availability on phones and through the API",
+              "paragraphs": [
+                "Live video and screen sharing in ChatGPT are available on iOS and Android for Plus, Pro, Business and Enterprise users. GPT‑Live‑1.2 Quip is the default ChatGPT voice model for Free and Go. The standard model also powers Codex voice and calls with Dots, and OpenAI offers it as a hosted API model. The mobile update is about conversing over shared visuals. The previously reported Skydive release covered controlling desktop apps on a Mac."
+              ]
+            },
+            {
+              "heading": "What the safety tests and visual limits show",
+              "paragraphs": [
+                "OpenAI uses the older Advanced Voice Mode as its video safety baseline. Across its combined set of difficult examples from four sources, GPT‑Live‑1.2 produced a higher share of safe responses in all five categories. It scored lower on the eating-disorder subset drawn from earlier internal adversarial testing. Curated challenges cannot estimate everyday failure rates. OpenAI also says the model can miss fast movements, misread small print or assume a skipped step was completed."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site showing a full-duplex video voice session.",
+            "steps": [
+              "User starts a camera feed or screen sharing",
+              "Model receives voice and frames continuously",
+              "Model decides when to respond",
+              "Model speaks a reply"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "OpenAIは12月18日、音声モデルGPT‑Live‑1.2を公開した。従来のChatGPTではライブ映像と画面共有をAdvanced Voiceが担い、初期のGPT‑Liveは話しながら音声を聞けたものの動画入力には対応していなかった。今回、双方向に音声を処理する仕組みにライブ映像が加わり、iOS、Android、開発者向けAPIに提供された。",
+          "sections": [
+            {
+              "heading": "会話と映像を同時に処理する",
+              "paragraphs": [
+                "利用者がモバイルの音声対話でカメラまたは画面共有を有効にすると、モデルは音声と映像から抽出したフレームを継続的に処理する。話している間も入力を受け取り、会話や画面の変化を踏まえて返答のタイミングを判断する。作業中の様子を見せ続けながら、次の手順について助言を受けられる。音声対話を始めただけでカメラが自動的にオンになることはない。",
+                "開発者は1本のWebRTC接続でマイク音声と動画を送信し、話が途切れたときにモデルがどれほど早く返答するかを調整できる。モデル文書では動画は入力に位置付けられ、出力には音声とテキストがある。利用者が選んで共有した映像をもとに案内する用途に向いている。"
+              ]
+            },
+            {
+              "heading": "モバイルとAPIでの提供範囲",
+              "paragraphs": [
+                "ChatGPTのPlus、Pro、Business、Enterpriseでは、iOSとAndroidでライブ映像と画面共有が使える。FreeとGoの既定音声モデルはGPT‑Live‑1.2 Quipとなる。標準版はCodexの音声とDotsの通話にも使われ、OpenAIのホスト型APIでも提供される。今回のモバイル機能は共有した映像について会話するもので、先に報じたMac向けSkydiveはデスクトップアプリの操作を扱う。"
+              ]
+            },
+            {
+              "heading": "安全性試験と映像認識の限界",
+              "paragraphs": [
+                "OpenAIのシステムカードは映像の安全性で旧Advanced Voiceと比較した。四つの出所から選んだ難しい例をまとめると、新モデルは五つすべての分類で安全と判定された応答の割合が上がった。一方、過去の社内対抗試験に由来する摂食障害の部分集合では得点が下がった。難例を選んだ試験から日常の誤り率は推定できない。速い動作を見逃したり、小さな文字を読み違えたり、飛ばした手順を終えたと判断したりする可能性もある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "全二重の映像付き音声対話を示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "カメラか画面共有を開始",
+              "モデルが音声と映像を継続して受信",
+              "返答するタイミングを判断",
+              "音声で返答"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "18 декабря OpenAI выпустила голосовую модель GPT‑Live‑1.2. Раньше видео и показ экрана обеспечивал режим Advanced Voice, а первые версии GPT‑Live могли одновременно слушать и говорить, но не принимали видео. Теперь живое изображение добавлено в эту полнодуплексную архитектуру на iOS, Android и в интерфейсе для разработчиков.",
+          "sections": [
+            {
+              "heading": "Голос и изображение обрабатываются одновременно",
+              "paragraphs": [
+                "Когда пользователь включает камеру или делится экраном телефона во время разговора, модель постоянно получает речь и отдельные кадры видео. Она продолжает принимать данные, пока отвечает, и выбирает момент реплики с учётом изменений в разговоре и изображении. Например, можно показывать ход работы и получать подсказки о следующем шаге. Запуск голосового разговора сам по себе камеру не включает.",
+                "Разработчики могут передавать микрофонный звук и видео по одному соединению WebRTC и регулировать, насколько быстро модель начинает говорить во время паузы. В документации видео указано как входной формат, а вывод доступен в виде звука и текста. Это подходит для подсказок по материалу, который пользователь решил показать."
+              ]
+            },
+            {
+              "heading": "Доступ на телефоне и через API",
+              "paragraphs": [
+                "В ChatGPT живое видео и показ экрана доступны на iOS и Android пользователям Plus, Pro, Business и Enterprise. Для Free и Go голосовой моделью по умолчанию стала GPT‑Live‑1.2 Quip. Основная версия также озвучивает Codex и звонки с Dots и предоставляется как размещённая у OpenAI модель через API. Мобильное обновление позволяет обсуждать показанное изображение. Ранее выпущенная Skydive для Mac предназначена для управления приложениями рабочего стола."
+              ]
+            },
+            {
+              "heading": "Что показывают проверки и где возможны ошибки",
+              "paragraphs": [
+                "В системной карте OpenAI сравнила безопасность видео со старым Advanced Voice. В объединённом наборе сложных примеров из четырёх источников доля безопасных ответов выросла во всех пяти категориях. В подвыборке по расстройствам пищевого поведения из прежних внутренних испытаний на устойчивость оценка снизилась. По специально подобранным случаям нельзя оценить частоту ошибок в повседневных беседах. Модель может пропустить быстрое движение, неверно прочитать мелкий текст или посчитать пропущенный шаг выполненным."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает полнодуплексный голосовой разговор с видео.",
+            "steps": [
+              "Пользователь включает камеру или показ экрана",
+              "Модель непрерывно получает речь и кадры",
+              "Модель выбирает момент ответа",
+              "Звучит голосовой ответ"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "OpenAI 於 12 月 18 日發布語音模型 GPT‑Live‑1.2。先前 ChatGPT 的即時視訊與螢幕分享由舊版 Advanced Voice 提供，而早期 GPT‑Live 可邊聽邊說，當時尚未支援影片輸入。新版將即時畫面納入全雙工架構，並在 iOS、Android 及開發者介面提供相關能力。",
+          "sections": [
+            {
+              "heading": "邊聽邊看，也決定何時開口",
+              "paragraphs": [
+                "使用者在手機語音對話中主動開啟相機或分享螢幕後，模型會持續處理語音與取樣的影片畫格。它在回答時仍能接收新輸入，並依對話與畫面的變化決定何時出聲。例如，使用者可以持續展示操作進度，讓模型根據畫面提示下一步。單純開始語音對話不會自動開啟相機。",
+                "開發者可以透過同一條 WebRTC 即時連線傳送麥克風音訊和影片，並調整模型在談話停頓後多快作答。模型文件列明影片屬輸入，輸出支援文字與音訊。這適合根據使用者自願展示的內容提供指引。"
+              ]
+            },
+            {
+              "heading": "手機和 API 的開放範圍",
+              "paragraphs": [
+                "ChatGPT Plus、Pro、Business 與 Enterprise 使用者可在 iOS 和 Android 使用即時視訊和螢幕分享。Free 與 Go 的預設語音模型是 GPT‑Live‑1.2 Quip。標準版也用於 Codex 語音與 Dots 通話，並已透過 OpenAI API 以託管模型提供。本次手機功能讓使用者談論自己分享的畫面，先前報導的 Mac 版 Skydive 則處理桌面應用程式操作。"
+              ]
+            },
+            {
+              "heading": "安全測試和辨識畫面的限制",
+              "paragraphs": [
+                "OpenAI 的系統卡以舊版 Advanced Voice 作為視訊安全比較基準。彙整四種來源的高難度樣本後，新模型在五類安全項目中的安全回答比例都較高，但在早期內部對抗測試的飲食障礙子集上分數較低。這類刻意挑選的樣本無法估計日常錯誤率。公告也指出，模型可能漏看快速動作、讀錯小字，或把跳過的步驟判定為已完成。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現一次全雙工視訊語音對話。",
+            "steps": [
+              "使用者開啟相機或分享螢幕",
+              "模型持續接收語音和畫面",
+              "判斷適當的回應時機",
+              "輸出語音回答"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

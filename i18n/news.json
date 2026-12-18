@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "items": [
+    {
+      "id": "openai-gpt-live-12-full-duplex-video",
+      "category": "ai",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-19",
+      "source": "OpenAI / Engadget / 9to5Mac",
+      "url": "https://openai.com/index/introducing-gpt-live-1-2/"
+    },
     {
       "id": "google-gemini-decision-2-multimodal-api",
       "category": "ai",
