@@ -50570,6 +50570,192 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "anthropic-next-opus-pretraining-research-safeguards",
+      "written_at": "2026-12-20",
+      "sources": [
+        {
+          "label": "Anthropic safeguards announcement",
+          "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+        },
+        {
+          "label": "Anthropic December risk assessment update",
+          "url": "https://www.anthropic.com/news/risk-report-updates"
+        },
+        {
+          "label": "Reuters coverage of the safeguards",
+          "url": "https://www.investing.com/news/stock-market-news/anthropic-expands-claude-safeguards-to-block-pretraining-research-5096077"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Anthropic 于 12 月 18 日公布 Claude 的两项 AI 研发限制。下一款 Opus 将在使用时拦截特定的大语言模型预训练研究请求。公司也说明，自 Fable 5.2 发布以来，已经对公开模型的训练作出针对性调整，希望放缓模型在这类研发任务上的进步。两项措施分别作用于请求处理和模型训练。",
+          "sections": [
+            {
+              "heading": "下一款 Opus 会拦截哪些请求",
+              "paragraphs": [
+                "预训练是模型从大量样本中学习基础规律的初始训练阶段。按公告，计划中的规则覆盖预训练数据、分词器、模型架构、优化器和规模扩展研究，适用于不同规模的大语言模型。一般编程和非大语言模型的机器学习不在目标范围内。大部分强化学习和底层计算内核工作也不在下一款 Opus 的这批拦截范围内。",
+                "Anthropic 表示，应用内触发规则会提示用户，并自动切换至较早的 Claude 模型。API 开发者可以选择启用这一回退。公司预期边界判断会误拦部分合规研究，尤其是紧邻大语言模型训练的任务。公告描述的是下一款 Opus 的行为，尚无该版本上线后的误拦数据。"
+              ]
+            },
+            {
+              "heading": "训练调整为何是另一项措施",
+              "paragraphs": [
+                "请求拦截是在使用时判断输入，训练调整则在模型发布前改变它掌握的能力。Anthropic 想将公开模型在相关研发上的能力保持在接近 Opus 5.5 的水平，因为公司担心能用更少算力训练高性能模型的技术会迅速传播。公告同时确认，公司用于自身研究的模型没有上述公开模型限制。"
+              ]
+            },
+            {
+              "heading": "效果目前能核对到什么",
+              "paragraphs": [
+                "Anthropic 报告对比了 Fable 5.2 与未采用该训练调整的版本，称两者的幻觉、一般编程和传统机器学习成绩差异在测试噪声范围内。这是公司在指定测试中的比较，尚不能反映不同用户工作负载的变化，也未验证下一款 Opus 的拦截准确性。12 月 10 日公告评估的是内部模型风险，本次新增的是未来公开模型的拦截安排及既有训练调整的说明。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，说明 Anthropic 公布的应用内请求检查与回退安排。",
+            "steps": [
+              "下一款 Opus 接收请求",
+              "检查是否涉及预训练研究",
+              "拦截时显示提示",
+              "应用切换至较早版本"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 18, Anthropic described two restrictions on using Claude for AI research. Its next Opus model will block certain language-model pretraining requests. The company also disclosed targeted changes it has made to public-model training since Fable 5.2 to slow improvements on this kind of work. The measures apply at different points, when a request is handled and when the model is trained.",
+          "sections": [
+            {
+              "heading": "Which requests the next Opus will block",
+              "paragraphs": [
+                "Pretraining is the initial stage in which a model learns general patterns from large amounts of data. The planned restrictions cover pretraining data, tokenizers, model architecture, optimizers and scaling research for large language models of any size. General coding and machine learning outside LLMs are outside the stated target. Most reinforcement learning and compute-kernel work also falls outside the next Opus blocks.",
+                "Anthropic says its apps will show when a block applies and automatically fall back to an earlier Claude model. API developers can opt into that behavior. The company expects false positives, especially on work close to LLM training. The post describes the next Opus release, and there are no figures from its rollout for how often legitimate requests will be blocked."
+              ]
+            },
+            {
+              "heading": "How the training change differs",
+              "paragraphs": [
+                "A request block applies at the time of use. A training change shapes the model’s capabilities before release. Anthropic says it aims to keep public models close to Opus 5.5 on the affected research tasks because it is concerned that techniques for training capable models with less compute could spread quickly. The company says its internal research models do not have these public-model restrictions."
+              ]
+            },
+            {
+              "heading": "What the evidence covers",
+              "paragraphs": [
+                "Anthropic compared Fable 5.2 with a version trained without the adjustments. It says differences on hallucination, general coding and traditional machine learning were within test noise. This comparison comes from company tests and does not establish the effect on other workloads or the accuracy of the next Opus blocks. The December 10 announcement assessed risks from internal models. The December 18 disclosure describes a future public-model restriction and training adjustments already made."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site of the request check and fallback Anthropic describes for its apps.",
+            "steps": [
+              "Next Opus receives a request",
+              "Check whether it concerns pretraining research",
+              "Display a notice if blocked",
+              "The app falls back to an earlier model"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Anthropicは12月18日、Claudeを使ったAI研究に対する二つの制限を公表した。次期Opusは、大規模言語モデルの事前学習に関する一部の依頼を利用時に遮断する。同社はFable 5.2公開以降、公開モデルがこうした研究で急速に性能を伸ばさないよう、学習方法も調整してきた。二つの措置は依頼の処理時とモデルの学習時にそれぞれ作用する。",
+          "sections": [
+            {
+              "heading": "次期Opusが遮断する範囲",
+              "paragraphs": [
+                "事前学習は、モデルが大量のデータから基本的なパターンを習得する最初の段階だ。予定される制限は、規模を問わず大規模言語モデルの事前学習データ、トークナイザー、モデル構造、最適化手法、規模拡大の研究を対象とする。一般的なプログラミングや大規模言語モデル以外の機械学習は対象外で、強化学習や計算カーネルに関する作業も大半は次期Opusのこの制限に含まれない。",
+                "同社によると、アプリは遮断時に通知を表示し、旧版のClaudeに自動で切り替える。API開発者はこの切り替えを任意で有効にできる。特に言語モデルの学習に近い領域では、正当な依頼を誤って止める場合があると同社は見込む。次期Opusの実運用における誤判定率は示されていない。"
+              ]
+            },
+            {
+              "heading": "学習方法の調整との違い",
+              "paragraphs": [
+                "依頼の遮断は利用時に働く。学習方法の調整は公開前にモデルの能力を形作る。同社は、より少ない計算資源で高性能モデルを学習できる技術が急速に広まることを懸念し、該当分野で公開モデルの能力がOpus 5.5を大きく上回らないようにする方針だ。社内研究向けモデルには同じ制限をかけていないという。"
+              ]
+            },
+            {
+              "heading": "公表された比較の範囲",
+              "paragraphs": [
+                "AnthropicはFable 5.2と学習調整を施していない版を比較し、事実に反する出力、一般的なコード作成、従来の機械学習で差は試験のばらつきの範囲内だったと報告した。同社の指定した試験に基づく比較で、別の作業への影響や次期Opusの遮断精度は分からない。12月10日の公表は社内モデルのリスク評価で、今回は公開モデルの予定と適用済みの調整が明らかになった。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "アプリでの依頼確認と旧版への切り替えを示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "次期Opusが依頼を受け取る",
+              "事前学習研究に該当するか確認",
+              "遮断時に通知",
+              "アプリが旧版に切り替える"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "18 декабря Anthropic объявила о двух ограничениях на использование Claude для исследований ИИ. Следующая Opus будет блокировать часть запросов об исследованиях предобучения языковых моделей. Компания также рассказала, что со времени выпуска Fable 5.2 целенаправленно меняет обучение публичных моделей, чтобы замедлить улучшение в таких задачах. Меры действуют на разных этапах: при обработке запроса и при обучении модели.",
+          "sections": [
+            {
+              "heading": "Какие запросы затронет следующая Opus",
+              "paragraphs": [
+                "Предобучение — начальный этап, на котором модель усваивает общие закономерности на больших объёмах данных. Планируемые ограничения охватывают данные предобучения, токенизаторы, архитектуры, оптимизаторы и исследования масштабирования языковых моделей любого размера. Обычное программирование и машинное обучение вне больших языковых моделей не входят в заявленную область. Большинство задач обучения с подкреплением и работы с вычислительными ядрами также не затронуты этой мерой в следующей Opus.",
+                "Anthropic сообщает, что приложение покажет уведомление и автоматически переключится на более раннюю Claude. В API разработчики смогут включить этот режим по выбору. Компания ожидает ошибочных блокировок, особенно в задачах, близких к обучению языковых моделей. Частоту ложных срабатываний после выпуска следующей Opus пока не измерили в открытых данных."
+              ]
+            },
+            {
+              "heading": "Чем отличается изменение обучения",
+              "paragraphs": [
+                "Блокировка действует при запросе. Изменение обучения формирует возможности модели до выпуска. Anthropic хочет удерживать публичные модели примерно на уровне Opus 5.5 в этих задачах, поскольку опасается быстрого распространения способов обучать мощные модели с меньшими вычислительными затратами. Компания уточняет, что для её внутренних исследовательских моделей эти ограничения не действуют."
+              ]
+            },
+            {
+              "heading": "Что подтверждено тестами",
+              "paragraphs": [
+                "Anthropic сравнила Fable 5.2 с вариантом без корректировок обучения. По её данным, различия в частоте вымышленных фактов, обычном программировании и традиционном машинном обучении укладывались в разброс результатов испытаний. Этот внутренний тест не устанавливает, как изменятся другие рабочие нагрузки и насколько точно сработают будущие блокировки. Сообщение от 10 декабря оценивало риски внутренних моделей. Новая публикация описывает будущие правила для публичной модели и уже внесённые изменения обучения."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает проверку запроса и переключение в приложении Claude.",
+            "steps": [
+              "Следующая Opus получает запрос",
+              "Проверка связи с предобучением",
+              "При блокировке появляется уведомление",
+              "Приложение переключается на раннюю версию"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Anthropic 於 12 月 18 日公布 Claude 的兩項 AI 研發限制。下一款 Opus 會在使用階段攔截部分涉及大型語言模型預訓練研究的請求。該公司也說明，自 Fable 5.2 發布以來，已針對公開模型調整訓練，希望放慢它在這類工作上的進步。兩項措施分別作用於處理請求和訓練模型的階段。",
+          "sections": [
+            {
+              "heading": "下一款 Opus 會攔截哪些請求",
+              "paragraphs": [
+                "預訓練是讓模型從大量資料學習基本規律的初始階段。預定規則涵蓋預訓練資料、斷詞器、模型架構、最佳化方法及規模擴展研究，適用於各種規模的大型語言模型。一般程式設計與大型語言模型以外的機器學習並非目標。大多數強化學習及底層運算核心工作也不在下一款 Opus 這一批攔截的範圍內。",
+                "Anthropic 表示，應用程式遇到攔截時會顯示通知並自動切換至較早的 Claude 模型。API 開發者可選擇啟用這個機制。公司預期部分正當研究會被誤攔，尤其是與大型語言模型訓練相近的工作。目前尚無下一款 Opus 上線後的誤攔數據。"
+              ]
+            },
+            {
+              "heading": "訓練調整有何不同",
+              "paragraphs": [
+                "請求攔截在使用時生效，訓練調整則在模型公開前塑造它的能力。Anthropic 說，它希望公開模型在相關研發工作維持接近 Opus 5.5 的水準，原因是擔心可用更少運算資源訓練高效能模型的技術迅速傳播。公司也確認，自身研究用的模型未套用這些公開模型限制。"
+              ]
+            },
+            {
+              "heading": "已知證據的範圍",
+              "paragraphs": [
+                "Anthropic 比較 Fable 5.2 和未套用訓練調整的版本，表示虛構事實、一般程式設計和傳統機器學習的分數差異在測試雜訊範圍內。此為公司在特定測試中的比較，尚不能推定其他工作負載的表現，也未驗證下一款 Opus 的攔截準確率。12 月 10 日的公告評估內部模型風險，本次新增公開模型的未來規則及已採用的訓練調整。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現 Anthropic 公布的應用程式請求檢查與版本切換。",
+            "steps": [
+              "下一款 Opus 接收請求",
+              "檢查是否涉及預訓練研究",
+              "攔截時顯示通知",
+              "應用程式切換至較早版本"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

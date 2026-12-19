@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "items": [
+    {
+      "id": "anthropic-next-opus-pretraining-research-safeguards",
+      "category": "ai",
+      "published_at": "2026-12-18",
+      "collected_at": "2026-12-20",
+      "source": "Anthropic / Reuters",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
     {
       "id": "openai-gpt-live-12-full-duplex-video",
       "category": "ai",
