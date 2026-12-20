@@ -50756,6 +50756,196 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "aomedia-svt-av2-encoder-public-testing",
+      "written_at": "2026-12-21",
+      "sources": [
+        {
+          "label": "Phoronix report on public availability",
+          "url": "https://www.phoronix.com/news/SVT-AV2-Available"
+        },
+        {
+          "label": "AOMedia SVT-AV2 implementation and status",
+          "url": "https://github.com/AOMediaCodec/SVT-AV2"
+        },
+        {
+          "label": "AOMedia SVT-AV2 changelog",
+          "url": "https://github.com/AOMediaCodec/SVT-AV2/blob/master/CHANGELOG.md"
+        },
+        {
+          "label": "VideoCardz reporting and early test context",
+          "url": "https://videocardz.com/newz/aomedia-releases-open-source-svt-av2-video-encoder"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "12 月 19 日，Phoronix 报道开放媒体联盟（AOMedia）的 SVT‑AV2 已可公开测试。项目变更记录将 v0.1‑rc2 标注为 12 月 15 日。这次公开的是运行在 CPU 上的早期 AV2 编码工具，包含可嵌入应用的库和独立使用的程序。AV2 规范此前已发布，联盟也已有 AVM 参考实现，此次增加的是面向实际编码流程的软件实现。",
+          "sections": [
+            {
+              "heading": "把 AV2 编码工具接入 SVT",
+              "paragraphs": [
+                "项目沿用 SVT‑AV1 的多线程流水线，用不同阶段分析画面、估计运动、选择压缩方式和控制码率。开发者将 AVM 中的 AV2 编码工具移植到该架构，再调整不同预设下的搜索过程。预设决定编码器愿意投入多少计算来寻找合适的压缩方式，因此会影响速度和输出质量。",
+                "代码采用 BSD‑3‑Clause‑Clear 许可。项目文档列出 Linux、macOS 和 Windows 的构建支持，以及 x86‑64 与 64 位 Arm 的优化路径。当前版本接受 8 位和 10 位原始视频数据，将编码结果写为 IVF 或原始 AV2 数据单元。"
+              ]
+            },
+            {
+              "heading": "点播可试，实时功能仍在开发",
+              "paragraphs": [
+                "候选版已经支持点播常用的随机访问预测结构。低延迟和全帧内模式仍属实验功能，实时模式尚未开放。对于需要直播或视频通话的团队，这一状态比项目的长期目标更能说明当前是否可用。HDR 元数据、胶片颗粒合成和无损编码同样尚未支持。"
+              ]
+            },
+            {
+              "heading": "兼容性证据与性能边界",
+              "paragraphs": [
+                "项目报告以 AVM v1.0.0 参考解码器核对码流，并要求解码结果与编码器内部重建的画面逐位一致。这是测试中的格式兼容性检查，不能推出所有播放器都已支持。VideoCardz 引用的早期速度比较只用了一个视频片段，不能推广到所有内容、处理器和线程配置。项目还提示，输出、程序选项和库接口在候选阶段仍可能变化。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示候选版从视频帧到可核对 AV2 码流的流程。",
+            "steps": [
+              "读取原始视频帧",
+              "按预设分析画面和运动",
+              "压缩并输出 AV2 码流",
+              "用参考解码器核对重建画面"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 19, Phoronix reported that the Alliance for Open Media’s SVT‑AV2 encoder was publicly available for testing. The project changelog dates v0.1‑rc2 to December 15. The early software encoder runs on CPUs and includes a library for applications and a standalone tool. AOMedia had already published the AV2 specification and its AVM reference implementation. SVT‑AV2 adds another implementation aimed at practical encoding workflows.",
+          "sections": [
+            {
+              "heading": "Putting AV2 tools into the SVT pipeline",
+              "paragraphs": [
+                "The project inherits SVT‑AV1’s multithreaded pipeline, which analyzes pictures, estimates motion, selects coding modes and controls the bitrate in stages. Developers ported AV2 coding tools from AVM and adjusted the search process for different presets. A preset controls how much work the encoder spends finding a suitable compression choice, affecting speed and output quality.",
+                "The code uses the BSD‑3‑Clause‑Clear license. The project documents builds for Linux, macOS and Windows and optimized paths for x86‑64 and 64-bit Arm. This candidate takes 8-bit and 10-bit raw video and emits compressed data as IVF or raw AV2 units."
+              ]
+            },
+            {
+              "heading": "On-demand encoding works, real-time mode is pending",
+              "paragraphs": [
+                "The candidate supports random-access prediction, a structure used for video on demand. Low-delay and all-intra modes are experimental, and real-time mode is unavailable. Teams working on live streams or video calls should distinguish those future goals from the current feature set. HDR metadata, film grain synthesis and lossless encoding are also pending."
+              ]
+            },
+            {
+              "heading": "What has been checked",
+              "paragraphs": [
+                "The project reports checking output with the AVM v1.0.0 reference decoder and requiring its decoded pictures to match the encoder’s own reconstructed pictures bit for bit. That checks the format under the test conditions, while players need their own decoder support. Early speed comparisons cited by VideoCardz used a single clip and cannot establish results across content, processors or thread counts. The project also says output, tool options and the library interface can change during the candidate stage."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site of how the candidate encodes frames and checks the result.",
+            "steps": [
+              "Read raw video frames",
+              "Analyze pictures and motion according to the preset",
+              "Write a compressed AV2 stream",
+              "Check reconstructed pictures with the reference decoder"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "12月19日、PhoronixはAlliance for Open Media（AOMedia）のSVT‑AV2が公開され、試せるようになったと報じた。変更履歴にはv0.1‑rc2の日付として12月15日が記載されている。CPUで動く初期のAV2エンコーダーで、アプリに組み込むライブラリーと単独で使えるツールを備える。公開済みのAV2仕様とAVM参照実装に続き、実際のエンコード工程を想定したソフトウェア実装が加わった。",
+          "sections": [
+            {
+              "heading": "SVTの処理工程にAV2を組み込む",
+              "paragraphs": [
+                "SVT‑AV1のマルチスレッド処理を継承し、映像分析、動きの推定、符号化方式の選択、ビットレート制御を段階ごとに行う。開発者は参照実装AVMからAV2の符号化機能を移植し、プリセットに応じて探索を調整した。プリセットは圧縮方式を探すための計算量を変え、処理速度や画質に影響する。",
+                "コードのライセンスはBSD‑3‑Clause‑Clear。文書ではLinux、macOS、Windowsでのビルドと、x86‑64および64ビットArm向けの最適化を案内する。候補版は8ビットと10ビットの非圧縮映像を入力し、IVFまたは生のAV2データ単位を出力する。"
+              ]
+            },
+            {
+              "heading": "オンデマンドで使える範囲",
+              "paragraphs": [
+                "候補版はオンデマンド配信で使われるランダムアクセス予測構造をサポートする。低遅延と全フレーム内符号化は実験段階で、リアルタイムモードは使えない。ライブ配信やビデオ通話はプロジェクトの目標に含まれるが、現時点で使える機能とは区別が必要だ。HDRメタデータ、フィルム粒子の合成、可逆圧縮にも未対応となる。"
+              ]
+            },
+            {
+              "heading": "互換性検証と速度比較の限界",
+              "paragraphs": [
+                "プロジェクトはAVM v1.0.0の参照デコーダーで出力を検証し、復号した映像とエンコーダー内部で再構成した映像のビット単位の一致を求めている。これは試験条件下の形式検証であり、プレーヤー側にも対応デコーダーが必要だ。VideoCardzが紹介した初期の速度比較は動画1本に限られ、別の映像やCPU、スレッド数には一般化できない。候補版の間は出力、ツールの選択肢、ライブラリーのAPIも変わり得る。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "映像フレームの符号化と検証を示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "非圧縮の映像フレームを読む",
+              "プリセットに沿って映像と動きを分析",
+              "圧縮したAV2を出力",
+              "参照デコーダーで再構成映像を確認"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "19 декабря Phoronix сообщила, что кодировщик SVT‑AV2 от Alliance for Open Media (AOMedia) стал доступен для открытого тестирования. В журнале изменений кандидат v0.1‑rc2 датирован 15 декабря. Ранняя реализация работает на центральном процессоре и включает библиотеку для приложений и отдельную программу. Спецификация AV2 и эталонная реализация AVM уже были опубликованы. Новый проект добавляет реализацию для практических процессов кодирования.",
+          "sections": [
+            {
+              "heading": "Инструменты AV2 в архитектуре SVT",
+              "paragraphs": [
+                "Проект наследует многопоточный конвейер SVT‑AV1: он поэтапно анализирует изображение, оценивает движение, выбирает способы кодирования и управляет битрейтом. Разработчики перенесли инструменты AV2 из AVM и настроили поиск для разных профилей. Профиль определяет, сколько вычислений можно потратить на выбор способа сжатия, что влияет на скорость и качество.",
+                "Код распространяется по BSD‑3‑Clause‑Clear. Документация описывает сборку для Linux, macOS и Windows и оптимизации для x86‑64 и 64-разрядной Arm. Этот кандидат принимает несжатое видео с глубиной 8 или 10 бит и выводит сжатые данные в IVF либо напрямую в виде блоков AV2."
+              ]
+            },
+            {
+              "heading": "Видео по запросу и режим реального времени",
+              "paragraphs": [
+                "Кандидат поддерживает структуру предсказания со случайным доступом, применяемую для видео по запросу. Режимы с малой задержкой и кодированием каждого кадра отдельно остаются экспериментальными. Режим реального времени недоступен. Прямые трансляции и видеосвязь пока относятся к целям проекта. Метаданные HDR, синтез кинозерна и кодирование без потерь также ещё не поддерживаются."
+              ]
+            },
+            {
+              "heading": "Что проверено на практике",
+              "paragraphs": [
+                "Проект проверяет поток эталонным декодером AVM v1.0.0 и требует побитового совпадения декодированных кадров с кадрами, восстановленными внутри кодировщика. Это проверка формата в тестовых условиях, а проигрывателям всё равно нужна поддержка декодирования. В раннем сравнении скорости, упомянутом VideoCardz, использовали один ролик. Результат нельзя переносить на другие материалы, процессоры и число потоков. До стабильного выпуска могут измениться выходные данные, параметры и интерфейс библиотеки."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает кодирование кадров и проверку результата.",
+            "steps": [
+              "Прочитать несжатые кадры",
+              "Проанализировать изображение и движение по профилю",
+              "Записать сжатый поток AV2",
+              "Сверить восстановленные кадры эталонным декодером"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "12 月 19 日，Phoronix 報導開放媒體聯盟（AOMedia）的 SVT‑AV2 已可公開測試。專案變更紀錄將 v0.1‑rc2 標為 12 月 15 日。這款在 CPU 上運作的早期 AV2 編碼器包含可嵌入應用程式的函式庫與獨立工具。AV2 規格及聯盟的 AVM 參考實作先前已公開，這次新增的是面向實際編碼流程的軟體實作。",
+          "sections": [
+            {
+              "heading": "將 AV2 編碼工具納入 SVT",
+              "paragraphs": [
+                "專案沿用 SVT‑AV1 的多執行緒管線，分階段進行畫面分析、動作估計、編碼方式選擇與位元率控制。開發者將 AVM 裡的 AV2 編碼工具移植至這套架構，再依不同預設組合調整搜尋方式。預設組合決定編碼器願意投入多少運算來尋找適當的壓縮方式，因此會影響速度和輸出品質。",
+                "原始碼採 BSD‑3‑Clause‑Clear 授權。文件列出 Linux、macOS 與 Windows 的建置支援，以及 x86‑64 與 64 位元 Arm 的最佳化路徑。候選版接受 8 位元與 10 位元原始視訊，輸出為 IVF 或原始 AV2 資料單元。"
+              ]
+            },
+            {
+              "heading": "隨選視訊已可試用，即時功能仍在開發",
+              "paragraphs": [
+                "候選版支援隨選視訊常用的隨機存取預測結構。低延遲與全畫格內編碼仍屬實驗功能，即時模式尚未開放。直播和視訊通話雖列入專案目標，目前的適用範圍仍以候選版功能為準。HDR 中繼資料、底片顆粒合成和無損編碼也尚未支援。"
+              ]
+            },
+            {
+              "heading": "相容性檢查與效能證據的界線",
+              "paragraphs": [
+                "專案以 AVM v1.0.0 參考解碼器核對輸出，要求解碼結果和編碼器內部重建的畫面逐位元一致。這是測試條件下的格式檢查，播放器本身仍須支援解碼。VideoCardz 引用的早期速度比較只用了一段影片，不能推廣至所有素材、處理器與執行緒設定。候選階段的輸出、工具選項與函式庫介面也仍可能改變。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現從視訊畫格到核對 AV2 位元流的流程。",
+            "steps": [
+              "讀取原始視訊畫格",
+              "依預設組合分析畫面與動作",
+              "輸出壓縮後的 AV2 位元流",
+              "以參考解碼器核對重建畫面"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

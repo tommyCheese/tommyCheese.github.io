@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "items": [
+    {
+      "id": "aomedia-svt-av2-encoder-public-testing",
+      "category": "software",
+      "published_at": "2026-12-19",
+      "collected_at": "2026-12-21",
+      "source": "AOMedia / Phoronix / VideoCardz",
+      "url": "https://www.phoronix.com/news/SVT-AV2-Available"
+    },
     {
       "id": "anthropic-next-opus-pretraining-research-safeguards",
       "category": "ai",
