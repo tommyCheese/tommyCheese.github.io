@@ -50946,6 +50946,196 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "linux-74-final-amdgpu-hdmi21-nvme-io",
+      "written_at": "2026-12-22",
+      "sources": [
+        {
+          "label": "Linux Kernel Archives",
+          "url": "https://www.kernel.org/"
+        },
+        {
+          "label": "Linux v7.4 tag",
+          "url": "https://github.com/torvalds/linux/releases/tag/v7.4"
+        },
+        {
+          "label": "KernelNewbies Linux 7.4 change overview",
+          "url": "https://kernelnewbies.org/Linux_7.4"
+        },
+        {
+          "label": "Phoronix release report",
+          "url": "https://www.phoronix.com/news/Linux-7.4-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Linux 内核项目于 12 月 20 日发布 7.4 正式版。此前站内报道的是这一轮测试中的 rc6，重点是 NVMe 兼容性处理。这次上游完成了候选阶段并发布正式源码，同时交付显示链路、设备间数据搬运和新硬件支持等变化。各发行版何时采用，取决于各自的验证与发布节奏。",
+          "sections": [
+            {
+              "heading": "兼容的 AMD 显示链路默认启用 FRL",
+              "paragraphs": [
+                "AMDGPU 默认启用 HDMI 2.1 的固定速率链路 FRL。它提供更高的视频传输带宽，在显卡、屏幕和连接链路均兼容时，可支持例如 4K、120 Hz 的组合。这次更新也加入 HDMI 2.1 可变刷新率和自动低延迟模式支持，实际可用的分辨率、刷新率及显示特性仍取决于具体硬件。"
+              ]
+            },
+            {
+              "heading": "让部分设备数据绕过内存中的中转拷贝",
+              "paragraphs": [
+                "io_uring 是 Linux 的异步输入输出接口，DMA‑BUF 用于在兼容设备之间共享缓冲区。7.4 增加了让应用通过 io_uring 在 DMA‑BUF 与块设备之间发起读写的能力。对于使用合适设备的应用，例如要把 GPU 缓冲区写入存储的程序，它可省去经主内存进行的中转复制。",
+                "当前的块设备支持限于 NVMe。普通文件系统路径需要另行支持，应用也需要明确使用这条路径。这个变化提供的是新的数据传输方式，具体性能要看设备、驱动和访问方式。"
+              ]
+            },
+            {
+              "heading": "新硬件能启动到哪里",
+              "paragraphs": [
+                "Phoronix 报道，Apple M4 和 A18 Pro 的上游支持仍处于早期，当前主要是启动到控制台，为驱动开发提供基础。能够启动说明部分初始化路径已具备，日常桌面使用还需要更多设备支持和发行版集成。7.4 已正式发布，kernel.org 当时将其列为 mainline，长期维护版的地位需看单独公告。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，说明受支持的设备间输入输出路径。",
+            "steps": [
+              "应用提交 io_uring 请求",
+              "驱动共享 DMA‑BUF 缓冲区",
+              "受支持的 NVMe 块设备读写",
+              "应用接收完成通知"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The Linux kernel project released version 7.4 on December 20. Our earlier coverage of this cycle focused on NVMe compatibility work in rc6. Upstream has now completed the release-candidate cycle and published final source, including changes to display links, device-to-device data movement and support for new hardware. Linux distributions will adopt it on their own schedules.",
+          "sections": [
+            {
+              "heading": "FRL comes on by default for compatible AMD displays",
+              "paragraphs": [
+                "AMDGPU now enables the HDMI 2.1 Fixed Rate Link by default. This signaling mode offers more video bandwidth, enabling combinations such as 4K at 120 Hz where the graphics hardware, display and connection support it. The release also adds HDMI 2.1 variable refresh rate and Auto Low Latency Mode support. Actual display modes depend on the hardware in the chain."
+              ]
+            },
+            {
+              "heading": "A path that skips an intermediate copy",
+              "paragraphs": [
+                "io_uring is Linux’s asynchronous I/O interface. DMA‑BUF lets compatible devices share buffers. Linux 7.4 lets applications use io_uring to read or write between such buffers and block devices. With suitable hardware, a program can move data from a GPU buffer to storage without an intermediate copy through system memory.",
+                "The block-device support currently covers NVMe. Ordinary filesystem access needs separate support, and applications must use the new path explicitly. The performance effect depends on the devices, drivers and access pattern."
+              ]
+            },
+            {
+              "heading": "What initial hardware support means",
+              "paragraphs": [
+                "Phoronix reports that upstream Apple M4 and A18 Pro support is at an early stage, focused on booting to a console to enable further driver work. A console boot demonstrates some of the required initialization. Everyday desktop use needs more device support and distribution integration. The kernel.org listing calls the final 7.4 release mainline. Long-term maintenance is a separate designation."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site of I/O between supported devices.",
+            "steps": [
+              "Application submits an io_uring request",
+              "Drivers share a DMA‑BUF buffer",
+              "Supported NVMe block device transfers data",
+              "Application receives completion"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Linuxカーネルプロジェクトは12月20日、7.4の正式版を公開した。以前取り上げたrc6では、候補版でのNVMe互換性修正が主な話題だった。今回は候補版の段階を終え、ディスプレイ接続、デバイス間の転送、新しいハードウェア対応を含む正式なソースが公開された。ディストリビューションごとの採用時期は、それぞれの検証と公開予定によって決まる。",
+          "sections": [
+            {
+              "heading": "対応するAMD環境でFRLを標準で使う",
+              "paragraphs": [
+                "AMDGPUはHDMI 2.1の固定レートリンク（FRL）を既定で有効にした。伝送帯域が広がり、グラフィックス機器、ディスプレイ、接続経路が対応していれば、例えば4K・120 Hzを利用できる。HDMI 2.1の可変リフレッシュレートと自動低遅延モードへの対応も加わった。利用できる表示モードは機器の組み合わせによる。"
+              ]
+            },
+            {
+              "heading": "メインメモリーを経由するコピーを減らす",
+              "paragraphs": [
+                "io_uringはLinuxの非同期入出力インターフェースで、DMA‑BUFは対応機器間でバッファーを共有する仕組みだ。7.4ではアプリケーションがio_uringを使ってバッファーとブロックデバイスの間で読み書きできる。対応機器ならGPUのバッファーからストレージへ、メインメモリーに中間コピーを作らずデータを送れる。",
+                "ブロックデバイス側は現時点でNVMeに限られる。通常のファイルシステム経路には別途対応が必要で、アプリケーションも新しい経路を明示的に使う必要がある。性能への影響は機器、ドライバー、アクセス方法に左右される。"
+              ]
+            },
+            {
+              "heading": "初期のハードウェア対応でできること",
+              "paragraphs": [
+                "Phoronixによると、Apple M4とA18 Proの上流対応は初期段階で、主にコンソールまで起動して今後のドライバー開発を進めるためのものだ。起動できれば初期化の一部が機能していることは分かるが、日常のデスクトップ利用には機器対応とディストリビューションへの統合がさらに必要だ。kernel.orgの正式版7.4の区分はmainlineであり、長期保守版の指定は別に行われる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "対応機器間の入出力経路を示す、当サイトによる説明用の再作図。",
+            "steps": [
+              "アプリがio_uringで要求を送る",
+              "ドライバーがDMA‑BUFを共有",
+              "対応NVMeブロックデバイスが転送",
+              "アプリが完了通知を受け取る"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "20 декабря проект ядра Linux выпустил версию 7.4. Ранее мы освещали исправления совместимости NVMe в тестовой rc6. Теперь цикл предварительных версий завершён и опубликован итоговый исходный код с обновлениями вывода изображения, передачи данных между устройствами и поддержки оборудования. Дистрибутивы будут внедрять ядро по собственным графикам проверки и выпуска.",
+          "sections": [
+            {
+              "heading": "FRL для совместимых устройств AMD",
+              "paragraphs": [
+                "Драйвер AMDGPU теперь по умолчанию включает Fixed Rate Link для HDMI 2.1. Более высокая пропускная способность позволяет, например, выводить 4K при 120 Гц, если это поддерживают графическое устройство, экран и соединение. Добавлена также поддержка переменной частоты обновления и автоматического режима малой задержки. Доступные режимы зависят от оборудования."
+              ]
+            },
+            {
+              "heading": "Передача без промежуточной копии",
+              "paragraphs": [
+                "io_uring — интерфейс асинхронного ввода-вывода Linux, а DMA‑BUF позволяет совместимым устройствам совместно использовать буфер. В 7.4 приложение может через io_uring читать и записывать данные между таким буфером и блочным устройством. При подходящем оборудовании это позволяет передать данные из буфера GPU в хранилище без промежуточной копии в оперативной памяти.",
+                "На стороне блочных устройств пока поддерживается NVMe. Для обычного доступа через файловую систему нужна отдельная поддержка. Приложению требуется явно использовать новый путь. Влияние на скорость зависит от устройств, драйверов и характера доступа."
+              ]
+            },
+            {
+              "heading": "Что означает начальная поддержка оборудования",
+              "paragraphs": [
+                "По данным Phoronix, поддержка Apple M4 и A18 Pro в основном ядре пока ориентирована на загрузку до консоли, чтобы продолжить разработку драйверов. Такая загрузка подтверждает работу части инициализации. Для повседневной работы нужны дополнительные драйверы и интеграция в дистрибутивы. На kernel.org итоговая версия 7.4 находится в разделе mainline. Статус долгосрочной поддержки присваивается отдельно."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта показывает ввод и вывод между совместимыми устройствами.",
+            "steps": [
+              "Приложение отправляет запрос io_uring",
+              "Драйверы совместно используют буфер DMA‑BUF",
+              "Устройство NVMe передаёт данные",
+              "Приложение получает уведомление о завершении"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Linux 核心專案於 12 月 20 日發布 7.4 正式版。先前本站報導這一輪測試中的 rc6，主要是 NVMe 相容性修正。上游如今結束候選階段並發布正式原始碼，帶來顯示鏈路、裝置間資料搬移及新硬體支援等變更。各發行版會依自己的驗證與發布時程採用。",
+          "sections": [
+            {
+              "heading": "相容的 AMD 顯示鏈路預設啟用 FRL",
+              "paragraphs": [
+                "AMDGPU 預設啟用 HDMI 2.1 固定速率鏈路 FRL。它提供更高的影像傳輸頻寬，顯示卡、螢幕及連線都相容時，可支援例如 4K、120 Hz 的組合。此版也加入 HDMI 2.1 可變更新率和自動低延遲模式支援。實際可用的顯示模式取決於硬體組合。"
+              ]
+            },
+            {
+              "heading": "讓部分裝置資料省去記憶體中繼複製",
+              "paragraphs": [
+                "io_uring 是 Linux 的非同步輸入輸出介面，DMA‑BUF 可讓相容裝置共用緩衝區。7.4 讓應用程式透過 io_uring 在此類緩衝區與區塊裝置間讀寫資料。使用相容硬體時，程式可把 GPU 緩衝區中的資料送往儲存裝置，省去經主記憶體中繼的複製。",
+                "區塊裝置目前僅支援 NVMe。一般檔案系統路徑需另行支援，應用程式也須明確使用新路徑。實際效能取決於裝置、驅動程式與存取方式。"
+              ]
+            },
+            {
+              "heading": "初期支援的硬體可用到哪裡",
+              "paragraphs": [
+                "Phoronix 報導，Apple M4 和 A18 Pro 的上游支援仍在初期，主要可開機至主控台，供後續驅動程式開發。開機表示部分初始化已可運作，日常桌面使用還需更多裝置支援和發行版整合。kernel.org 將正式發布的 7.4 列為 mainline，長期維護資格須另外指定。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解釋性重繪，呈現相容裝置間的輸入輸出路徑。",
+            "steps": [
+              "應用程式提交 io_uring 請求",
+              "驅動程式共用 DMA‑BUF 緩衝區",
+              "相容的 NVMe 區塊裝置傳輸資料",
+              "應用程式收到完成通知"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

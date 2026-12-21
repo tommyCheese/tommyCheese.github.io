@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-21",
+  "updated_at": "2026-12-22",
   "items": [
+    {
+      "id": "linux-74-final-amdgpu-hdmi21-nvme-io",
+      "category": "software",
+      "published_at": "2026-12-20",
+      "collected_at": "2026-12-22",
+      "source": "Linux Kernel Archives / Phoronix",
+      "url": "https://github.com/torvalds/linux/releases/tag/v7.4"
+    },
     {
       "id": "aomedia-svt-av2-encoder-public-testing",
       "category": "software",
