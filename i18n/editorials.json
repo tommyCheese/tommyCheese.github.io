@@ -51136,6 +51136,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "anthropic-claude-opus-sonnet-56-release",
+      "written_at": "2026-12-23",
+      "sources": [
+        {
+          "label": "Anthropic · release and evaluation",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Claude Platform · model changelog",
+          "url": "https://claude.com/changelog/claude-opus-5-6-and-sonnet-5-6"
+        },
+        {
+          "label": "Claude Platform · API fallback documentation",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/refusals-and-fallback/reference/fallback-models"
+        },
+        {
+          "label": "Reuters · release coverage via CNA",
+          "url": "https://www.channelnewsasia.com/business/anthropic-launches-claude-56-models-tighter-safeguards-6730536"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Anthropic 于 12 月 21 日发布 Opus 5.6 和 Sonnet 5.6。此前本站报道的是下一代 Opus 将限制部分大语言模型预训练研究，本次的新进展是两款 5.6 模型正式上线，开发者可以调用，免费版用户也开始默认使用新版 Sonnet。",
+          "sections": [
+            {
+              "heading": "托管 API 的上线范围",
+              "paragraphs": [
+                "两款模型均通过 Claude Platform 的托管 API 提供，公告也列出 AWS、Google Cloud 和 Microsoft Foundry。此次交付是调用服务，公告没有提供可部署到自行管理的服务器的权重。两款模型在 API 中的推理过程始终开启，沿用明确关闭推理的旧请求会报错。"
+              ]
+            },
+            {
+              "heading": "视觉任务的改善与证据边界",
+              "paragraphs": [
+                "Anthropic 让两代 Opus 使用鼠标和键盘拼同一幅拼图，时间上限相同，且不给参考图。5.6 在五次中完成五次，每次用时 13 至 17 分钟。5.5 五次均未完成。这是厂商在一道题上的重复试验，能说明该设置下的差异，尚不能推断它们在其他界面或视觉任务上的成功率。",
+                "同一公告介绍了将文字要求转成可调整、可导出的模型的 Claude 3D Builds。公告中的拼图实验展示的是电脑操作能力，未验证导出的物件能否直接满足制造要求。"
+              ]
+            },
+            {
+              "heading": "请求触发筛查后会怎样",
+              "paragraphs": [
+                "Anthropic 称，部分高风险请求会被自动识别，并可能转交早期模型或被拒绝。Claude 应用自动使用相应的转交机制，API 另有开发者可配置的回退选项。厂商承认识别规则可能误拦正当工作，因此涉及敏感主题的团队还需要区分新版作答、回退作答和拒绝。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示请求筛查与回退。",
+            "steps": [
+              "请求进入所选 5.6 模型",
+              "系统识别可能需要拦截的请求",
+              "继续作答、按配置回退或拒绝"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Anthropic released Opus 5.6 and Sonnet 5.6 on December 21. Earlier coverage focused on planned restrictions for some language-model pretraining research on the next Opus. The new development is public access to both 5.6 models and a switch to the new Sonnet for free Claude accounts.",
+          "sections": [
+            {
+              "heading": "Where the models are available",
+              "paragraphs": [
+                "Anthropic serves both models through the Claude Platform API and also lists AWS, Google Cloud and Microsoft Foundry. The release makes hosted inference available. Downloadable weights for self-hosting were absent from the announcement. Thinking is always enabled in the API for these models, so older requests that explicitly turn it off will fail."
+              ]
+            },
+            {
+              "heading": "What the visual comparison measured",
+              "paragraphs": [
+                "Anthropic had both Opus generations solve the same jigsaw puzzle using a mouse and keyboard, with the same time limit and no reference image. Opus 5.6 finished all five attempts, taking 13 to 17 minutes each time. Opus 5.5 finished none. These are vendor-run repetitions of one exercise, so they give a comparison in that setup with no general success rate for other visual tasks or interfaces.",
+                "The same announcement introduces Claude 3D Builds, which turns a written description into a model users can refine and export. The jigsaw test illustrates computer operation. It does not establish whether an exported object is ready to manufacture."
+              ]
+            },
+            {
+              "heading": "What happens when screening intervenes",
+              "paragraphs": [
+                "Anthropic says automated screening can redirect some high-risk requests to an earlier model or decline them. Claude apps handle fallback automatically, while the API has a developer-configurable fallback option. The company acknowledges that screening can also affect legitimate work. For teams working near the policy boundaries, it matters whether the named model answered, an older model took over, or the request was declined."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory reconstruction by this site of request screening and fallback.",
+            "steps": [
+              "Submit a request to the selected 5.6 model",
+              "Screen requests for restrictions",
+              "Answer, fall back as configured, or decline"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Anthropicは12月21日にOpus 5.6とSonnet 5.6を公開した。本サイトが先に報じたのは、次期Opusで大規模言語モデルの事前学習に関する一部の研究を制限する方針だった。今回は両モデルの提供が実際に始まり、無料版Claudeでも新しいSonnetが標準になった。",
+          "sections": [
+            {
+              "heading": "ホスティング型APIの提供範囲",
+              "paragraphs": [
+                "両モデルはClaude PlatformのAPIで利用でき、発表にはAWS、Google Cloud、Microsoft Foundryも記載されている。提供形態は運営側のサーバーで推論するサービスで、自社運用向けにダウンロードできる重みの公開は案内されていない。両モデルともAPIでは推論過程が常に有効で、明示的に無効化する従来のリクエストはエラーになる。"
+              ]
+            },
+            {
+              "heading": "視覚課題で確かめたこと",
+              "paragraphs": [
+                "Anthropicは新旧のOpusに、同じ制限時間で完成見本を見せず、マウスとキーボードで同じジグソーパズルを解かせた。5.6は5回すべてで完成し、各回13〜17分を要した。5.5は5回とも完成できなかった。メーカーが一つの課題を繰り返した試験であり、別の画面や視覚課題での成功率までは分からない。",
+                "同時に発表したClaude 3D Buildsでは、文章で指定した形をモデルにして、修正や書き出しができる。パズルの実験で見たのは画面操作で、書き出した物体がそのまま製造できるかは検証されていない。"
+              ]
+            },
+            {
+              "heading": "審査に該当したリクエストの扱い",
+              "paragraphs": [
+                "一部の高リスクなリクエストは自動判定によって旧モデルに切り替わるか、拒否される場合があるとAnthropicは説明している。Claudeアプリでは切り替えが自動で、APIでは開発者がフォールバックを設定できる。同社は正当な作業も誤って制限され得ると認めており、該当分野では新モデルと旧モデルのどちらが応答したか、あるいは拒否されたかを区別する必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "リクエストの審査と切り替えを示す本サイトの解説用再構成。",
+            "steps": [
+              "選んだ5.6モデルに依頼",
+              "制限の対象となるかを判定",
+              "応答、設定に従った切り替え、または拒否"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Anthropic выпустила Opus 5.6 и Sonnet 5.6 21 декабря. Ранее мы писали о намерении ограничить в следующей версии Opus отдельные исследования по предварительному обучению языковых моделей. Теперь обе модели доступны разработчикам, а новый Sonnet стал стандартным для бесплатных аккаунтов Claude.",
+          "sections": [
+            {
+              "heading": "Как предоставляется доступ",
+              "paragraphs": [
+                "Обе модели работают через API Claude Platform. Anthropic также указала AWS, Google Cloud и Microsoft Foundry. Речь идёт об облачном сервисе, а скачиваемые веса для самостоятельного развёртывания в анонсе не предлагались. Режим рассуждения в API у обеих моделей всегда включён, поэтому старые запросы, явно отключающие его, завершаются ошибкой."
+              ]
+            },
+            {
+              "heading": "Что проверяли в визуальном задании",
+              "paragraphs": [
+                "В тесте Anthropic две версии Opus собирали один и тот же пазл мышью и клавиатурой, без образца и с одинаковым лимитом времени. Версия 5.6 справилась во всех пяти попытках, затратив от 13 до 17 минут на каждую. Версия 5.5 не завершила ни одной. Компания повторяла одно упражнение, поэтому по результату нельзя вычислить вероятность успеха в других визуальных задачах или интерфейсах.",
+                "Одновременно Anthropic представила Claude 3D Builds. Сервис превращает текстовое описание в модель, которую можно уточнить и экспортировать. Опыт с пазлом проверял управление интерфейсом и ничего не говорит о пригодности экспортированного объекта к производству."
+              ]
+            },
+            {
+              "heading": "Как срабатывает проверка запроса",
+              "paragraphs": [
+                "По словам Anthropic, автоматическая проверка может передать часть запросов повышенного риска более ранней модели или отклонить их. В приложениях Claude переключение происходит автоматически, а в API его может настроить разработчик. Компания признаёт возможность ошибочных срабатываний на допустимых задачах. В таких случаях важно различать ответ новой модели, ответ после переключения и отказ."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная реконструкция сайта, показывающая проверку и переключение модели.",
+            "steps": [
+              "Запрос поступает в выбранную модель 5.6",
+              "Система проверяет ограничения",
+              "Ответ, переключение по настройке или отказ"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Anthropic 於 12 月 21 日發布 Opus 5.6 與 Sonnet 5.6。本站先前報導下一代 Opus 將限制部分大型語言模型的預訓練研究。這次兩款 5.6 模型均正式提供給開發者，免費版 Claude 也開始預設使用新版 Sonnet。",
+          "sections": [
+            {
+              "heading": "託管 API 的上線範圍",
+              "paragraphs": [
+                "兩款模型均透過 Claude Platform 的託管 API 提供，公告也列出 AWS、Google Cloud 與 Microsoft Foundry。這次上線的是模型呼叫服務，公告未提供可自行部署的權重。兩款模型在 API 的推理過程一律啟用，沿用明確關閉推理的舊請求會出現錯誤。"
+              ]
+            },
+            {
+              "heading": "視覺測試揭示什麼",
+              "paragraphs": [
+                "Anthropic 讓新舊 Opus 用滑鼠和鍵盤完成同一幅拼圖，時限相同，且都看不到參考圖。5.6 五次均完成，每次花 13 至 17 分鐘。5.5 五次均未完成。這是廠商對同一題的重複測試，可呈現該設定下的差異，無法據此估算其他視覺任務或介面的成功率。",
+                "同一公告介紹了 Claude 3D Builds，可以將文字描述轉成可修改、匯出的模型。拼圖實驗展示的是電腦介面操作能力，並未驗證匯出的物件是否可直接製造。"
+              ]
+            },
+            {
+              "heading": "請求觸發篩檢後的處理",
+              "paragraphs": [
+                "Anthropic 表示，自動篩檢可能把部分高風險請求交給較早的模型，也可能拒絕。Claude 應用程式會自動處理切換，API 則提供開發者可設定的備援選項。廠商指出正常工作也可能遭誤判，相關團隊應區分由新版回答、由舊版接手，以及遭到拒絕三種結果。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現請求篩檢與備援切換。",
+            "steps": [
+              "請求送入選定的 5.6 模型",
+              "系統判斷是否涉及限制",
+              "回答、按設定切換或拒絕"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
