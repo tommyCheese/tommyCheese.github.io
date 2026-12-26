@@ -1,6 +1,6 @@
 # 2026-12-27 今日要闻来源与复核
 
-新增 2 条，撤下 0 条，新增五语言正文 2 篇，历史正文补写 0 篇，待补 0 篇。累计新闻 130 条。两条分别来自 Ruby 和 LZ4 两个开源项目，主题为编程语言运行时与无损压缩工具，均按 12 月 25 日上游发布、12 月 27 日上海收录及撰写归档。
+累计新增 3 条，撤下 0 条，新增五语言正文 3 篇，历史正文补写 0 篇，待补 0 篇。累计新闻 131 条。本日覆盖 Ruby、LZ4 两个开源项目以及蚂蚁集团 inclusionAI，主题分别为编程语言运行时、无损压缩和开放模型权重。
 
 ## 优先巡检
 
@@ -34,3 +34,11 @@
 - 官方发行页无事件封面。打开 Phoronix 正文的[对照图](https://www.phoronix.net/image.php?id=2026&image=lz4_112)，其图注与本次版本、前版的性能对照对应，未确认转载或嵌入授权。无封面。五语言正文、解释图与外链经逐项复核。
 
 两篇均通过内容与隐私人工复核，保留发布证据、实测范围与明确归因，排除推广引导、无关内容及私密信息。
+
+## 03:02 补查与新增 ant-ling-33-flash-open-weights
+
+- 上海时间约 03:02 再查 [Anthropic 新闻目录](https://www.anthropic.com/news)及 [OpenAI 新闻目录](https://openai.com/news/)，衔接 02:21 的检查。两站可见最新条目仍分别为 12 月 21 日 Claude 5.6 发布及 12 月 23 日的 Animating worlds 与 A Sonnet for Another Machine，无新增可见公告。再查 Claude Platform 和 OpenAI 开发者的发行记录，未独立确认此间另有模型交付。复查 Kimi、DeepSeek、Qwen、智谱、MiniMax、Seed、DeepMind 上文列出的入口；通义博客及 Gemini API 发行页所见仍不足以证明完整覆盖，待补查。开源及产业候选继续按实际交付筛选。
+- [蚂蚁集团公告](https://www.antgroup.com/en/news-media/press-releases/1798263000000)及[同一公告的公开分发版本](https://www.sttinfo.fi/tiedote/72617663/ant-group-open-sources-ling-33-flash-with-major-agentic-gains-and-up-to-275x-throughput-at-the-same-model-scale?lang=en)标明 12 月 26 日正式发布。[Pandaily 同日报道](https://pandaily.com/ant-group-inclusionai-ling-3-3-flash-multimodal-moe-open-source)交叉核对该事件。记录的是公告日，仓库中的文件上传可早于正式公告。上海收录及撰写日期为 12 月 27 日，无同版本旧条目。
+- [模型卡](https://huggingface.co/inclusionAI/Ling-3.3-flash)和[实际文件清单](https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main)核对 MIT 标注、权重分片、输入类型、原生上下文与满上下文部署示例。GDP.pdf 数据按模型卡的整题满足要求比例记录。吞吐量来自厂商公告的长上下文小节，注明八块 H20‑3E、相同时延条件、128K 至 256K 词元输入和推测解码。正文归因为团队测试，未外推到通用硬件或单次延迟。
+- 打开模型卡内的[版本配图](https://mdn.alipayobjects.com/huamei_qa8qxu/afts/img/A%2A4QxcQrBlTiAAAAAAQXAAAAgAemJ7AQ/original)、[评测图](https://cdn-uploads.huggingface.co/production/uploads/65d6aba7dee9f442f8ea7ded/N2klVniZjhw4hYyYGe42S.png)与 [Pandaily 报道图](https://cms-image.pandaily.com/1/pick3_ant_ling_3_3_flash_open_source_cecacb6d60.jpg)。相关图像为版本宣传视觉或模型评测资料，无可单独核验的转载或嵌入授权，未采用。发布无封面，正文保留解释性重绘。
+- 五语言公开字段、来源及图注均人工复核，沿用事实、归因和限制，排除推广引导、黄赌毒及私密信息。

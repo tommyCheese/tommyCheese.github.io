@@ -51680,6 +51680,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "ant-ling-33-flash-open-weights",
+      "written_at": "2026-12-27",
+      "sources": [
+        {
+          "label": "Ant Group · release and throughput conditions",
+          "url": "https://www.antgroup.com/en/news-media/press-releases/1798263000000"
+        },
+        {
+          "label": "inclusionAI · technical model card",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+        },
+        {
+          "label": "inclusionAI · published weight files",
+          "url": "https://huggingface.co/inclusionAI/Ling-3.3-flash/tree/main"
+        },
+        {
+          "label": "Pandaily · release coverage",
+          "url": "https://pandaily.com/ant-group-inclusionai-ling-3-3-flash-multimodal-moe-open-source"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "12 月 26 日，蚂蚁集团正式宣布发布 Ling‑3.3‑flash。Hugging Face 仓库可见分片模型权重，开发者可以下载并自行运行。它延续前一版 Ling‑3.2‑flash 的参数规模，本次实质变化是新权重交付，以及团队在文档处理与长输入部署方面报告的结果。",
+          "sections": [
+            {
+              "heading": "权重交付意味着什么",
+              "paragraphs": [
+                "这款模型采用混合专家结构，总参数约 5600 亿，每个词元激活约 250 亿参数。系统会按输入选择部分计算模块，因此每步参与计算的参数少于全模型的总量。部署时仍要为整个模型安排存储与分片，活跃参数量不能直接当作显存需求。",
+                "模型卡标注 MIT 许可，说明输入可包含文字、图片与视频，原生上下文约为 100 万词元。该数字表示模型允许处理的序列长度，不表示每个部署都能用同样的硬件达到这一上限。模型卡为满长度服务列出八块单卡显存约 141 GB 级别的 GPU 配置。"
+              ]
+            },
+            {
+              "heading": "文档评测衡量什么",
+              "paragraphs": [
+                "团队在 GDP.pdf 专业文档任务集上报告，新版有 38.0% 的任务满足全部要求，前一版为 24.8%。这里的分母是该基准的任务，得分也不是逐字段正确率。结果说明新版本在这套判分规则下完成了更多整题，生产文档的格式、长度和合格标准仍可能不同。"
+              ]
+            },
+            {
+              "heading": "长输入吞吐的实验条件",
+              "paragraphs": [
+                "厂商在八块 H20‑3E GPU 上使用 DSpark 推测解码，并比较相同延迟约束下的代码生成。输入为 128K 至 256K 词元时，最大请求吞吐达到此前版本的 2.75 倍。该数字描述给定配置下可处理的请求量，不能用作单条请求提速或其他硬件表现的保证。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示混合专家模型的输入与计算。",
+            "steps": [
+              "接收文本、图像或视频",
+              "按输入为各词元选择计算模块",
+              "合并模块结果并生成输出"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Ant Group formally announced Ling‑3.3‑flash on December 26. The Hugging Face repository lists weight shards that developers can download and serve themselves. The model keeps the scale of Ling‑3.2‑flash. The release adds a new set of weights and reports changes in document work and long-input serving.",
+          "sections": [
+            {
+              "heading": "What the weights make available",
+              "paragraphs": [
+                "Ling‑3.3‑flash uses a mixture of experts. Of roughly 560 billion parameters, about 25 billion are active for each token. The model selects which parts do the work for a token. A deployment still has to store and distribute the entire model, so active parameter count cannot stand in for memory requirements.",
+                "The model card lists the MIT license and supports text, images and video in a native context of about one million tokens. That number describes how much input and context the model can handle, and hardware needs still depend on how it is served. For the full context, the card gives a configuration with eight GPUs in the 141 GB memory class."
+              ]
+            },
+            {
+              "heading": "What the document test counts",
+              "paragraphs": [
+                "On GDP.pdf, a professional document benchmark, the developers report that the model met every requirement on 38.0% of tasks, compared with 24.8% for its predecessor. The denominator is benchmark tasks, so this is a complete-task measure. The formats, lengths and acceptance criteria of production documents can differ."
+              ]
+            },
+            {
+              "heading": "Conditions behind the throughput claim",
+              "paragraphs": [
+                "Ant compared code generation on eight H20‑3E GPUs using DSpark speculative decoding under the same latency constraints. At 128K to 256K input tokens, it reports maximum request throughput at 2.75 times that of the previous version. This concerns how many requests the system can sustain in that setup. It does not give the speedup for a single request or for different hardware."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site of input and computation in a mixture-of-experts model.",
+            "steps": [
+              "Receive text, images or video",
+              "Select compute modules for each token",
+              "Combine results and generate output"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Ant Groupは12月26日にLing‑3.3‑flashの提供を正式発表した。Hugging Faceには分割された重みが並び、開発者が取得して自ら運用できる。旧版のLing‑3.2‑flashと同じ規模で、新しい重みに加え、文書処理と長い入力の配信に関する結果が公表された。",
+          "sections": [
+            {
+              "heading": "重みの公開と運用条件",
+              "paragraphs": [
+                "混合エキスパート方式を採用し、約5600億パラメーターのうち、トークン当たり約250億が動作する。入力に応じて一部の計算モジュールを選ぶ仕組みである。運用には全体の重みを格納して分散させる必要があり、有効パラメーター数だけでは必要なメモリーを算定できない。",
+                "モデルカードにはMITライセンスが記載されている。テキスト、画像、動画を扱い、標準のコンテキストは約100万トークン。これは処理できる系列長であり、同じ上限に達するための機材は運用構成に左右される。カードは上限まで利用する一例として、メモリー141 GB級のGPUを8基使う構成を挙げる。"
+              ]
+            },
+            {
+              "heading": "文書試験が数える単位",
+              "paragraphs": [
+                "業務文書ベンチマークGDP.pdfで、開発チームによると全要件を満たした課題の割合は24.8％から38.0％になった。分母は個々の項目ではなく課題全体である。この試験で完全に通過した課題が増えたことを示すが、実際の文書では形式や長さ、合格基準が異なり得る。"
+              ]
+            },
+            {
+              "heading": "長い入力での処理量の条件",
+              "paragraphs": [
+                "同社は8基のH20‑3E GPUとDSparkの投機的デコードを用い、同じ遅延条件でコード生成を比較した。入力が128K～256Kトークンの場合、最大リクエスト処理量は旧版の2.75倍だったという。この値はその構成で処理できるリクエスト量に関するもので、個別応答や別の機材の高速化を保証する値ではない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "混合エキスパートの入力と計算を示す本サイトの解説用再構成。",
+            "steps": [
+              "テキスト・画像・動画を受け取る",
+              "トークンごとに計算モジュールを選ぶ",
+              "結果を統合して出力する"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Ant Group официально объявила о выпуске Ling‑3.3‑flash 26 декабря. В репозитории Hugging Face опубликованы отдельные файлы весов для загрузки и самостоятельного развёртывания. Масштаб остался таким же, как у Ling‑3.2‑flash. Помимо новых весов, команда сообщила результаты обработки документов и длинных запросов.",
+          "sections": [
+            {
+              "heading": "Что требуется для запуска",
+              "paragraphs": [
+                "В архитектуре со смесью экспертов из примерно 560 млрд параметров на каждый токен активируется около 25 млрд. Модель выбирает вычислительные модули для конкретного токена. Для развёртывания всё равно нужно хранить и распределять полный набор весов, поэтому число активных параметров само по себе не определяет расход памяти.",
+                "В карточке модели указаны лицензия MIT, входы в виде текста, изображений и видео и контекст около миллиона токенов. Его длина описывает предел последовательности, а требования к оборудованию зависят от способа запуска. Для использования полного контекста в карточке указан вариант с восемью GPU класса 141 ГБ памяти."
+              ]
+            },
+            {
+              "heading": "Как считали результат для документов",
+              "paragraphs": [
+                "В тесте профессиональных документов GDP.pdf команда сообщила об исполнении всех требований в 38,0% заданий против 24,8% у предыдущей модели. Знаменатель здесь — задания целиком. На практике форматы документов, их длина и критерии приёмки могут отличаться."
+              ]
+            },
+            {
+              "heading": "В каких условиях измеряли пропускную способность",
+              "paragraphs": [
+                "Для генерации кода Ant сравнила версии на восьми GPU H20‑3E с алгоритмом спекулятивного декодирования DSpark и одинаковым ограничением задержки. При входе длиной от 128 до 256 тысяч токенов компания сообщает максимальную пропускную способность в 2,75 раза выше прежней. Результат описывает число запросов, которое выдерживает эта конфигурация, и не определяет ускорение одного запроса или другого оборудования."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о вычислениях в модели со смесью экспертов.",
+            "steps": [
+              "Принять текст, изображение или видео",
+              "Выбрать вычислительные модули для токена",
+              "Объединить результаты и сформировать ответ"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "螞蟻集團於 12 月 26 日正式宣布發布 Ling‑3.3‑flash。Hugging Face 儲存庫列出分片權重，可供開發者下載並自行運行。它沿用上一版 Ling‑3.2‑flash 的參數規模，本輪交付新版權重，也公布了文件處理與長輸入推論的測試結果。",
+          "sections": [
+            {
+              "heading": "開放權重的運行條件",
+              "paragraphs": [
+                "這款模型採用混合專家架構，總參數約 5,600 億，每個詞元啟用約 250 億參數。模型根據輸入選擇部分運算模組。部署系統仍得儲存並分配完整權重，因此啟用參數量不能直接換算成所需的顯示記憶體。",
+                "模型卡標示 MIT 授權，可輸入文字、圖像和影片，原生上下文約為 100 萬詞元。這是可處理的序列長度，實際硬體需求由部署方式決定。模型卡列出使用八張單卡記憶體約 141 GB 等級的 GPU 跑滿上下文的配置。"
+              ]
+            },
+            {
+              "heading": "文件測試衡量哪些結果",
+              "paragraphs": [
+                "團隊在 GDP.pdf 專業文件測試中報告，新版有 38.0% 的任務滿足所有要求，前版為 24.8%。分母是測試集的任務，整題通過率無法當成逐欄位正確率。這個結果顯示新版在該評分規則下完成更多任務，實際文件的格式、長度和驗收標準可能不同。"
+              ]
+            },
+            {
+              "heading": "長輸入吞吐量的測試條件",
+              "paragraphs": [
+                "廠商在八張 H20‑3E GPU 上使用 DSpark 推測解碼，於相同延遲限制下比較程式碼生成。當輸入為 128K 至 256K 詞元時，最大請求吞吐量達前版的 2.75 倍。這描述特定條件下能處理的請求量，不能直接換算成單一請求或其他硬體的加速比。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現混合專家模型的輸入與運算。",
+            "steps": [
+              "接收文字、圖像或影片",
+              "依詞元選擇運算模組",
+              "合併結果並產出回應"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
