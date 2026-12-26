@@ -51321,6 +51321,365 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "ruby-410-zjit-ractor-windows",
+      "written_at": "2026-12-27",
+      "sources": [
+        {
+          "label": "Ruby Project · 4.1.0 release",
+          "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+        },
+        {
+          "label": "Phoronix · release coverage",
+          "url": "https://www.phoronix.com/news/Ruby-4.1-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Ruby 项目于 12 月 25 日发布 4.1.0。这个版本改进了运行时编译和多核并行，也让使用微软编译器构建的 Windows 版首次可以运行 YJIT。开发者可以按各自的应用负载衡量这些变化。",
+          "sections": [
+            {
+              "heading": "ZJIT 在哪些任务上更快",
+              "paragraphs": [
+                "即时编译器会在程序运行时把部分 Ruby 代码转成机器码。Ruby 4.0 引入的 ZJIT 在 4.1 可把小方法及传入的代码块嵌入调用处，减少调用开销。项目认为它已可用于生产环境。",
+                "项目引用 12 月 22 日的 rubybench 数据。排除微基准后，ZJIT 在 49 项中的 30 项快于 YJIT，但在最接近真实应用的 16 项中平均慢约 3%。这两组结果反映不同负载，不能用胜出项数推断某个应用的速度。"
+              ]
+            },
+            {
+              "heading": "Ractor 各自回收内存",
+              "paragraphs": [
+                "Ractor 是 Ruby 的并行执行单元。新版默认让各单元在自己的线程上回收本地对象，只有需要时才一起暂停。在项目的 x86‑64 Linux 测试中，16 个 Ractor 在 16 个逻辑 CPU 上共解析 32 万份 JSON 文档，五次运行的中位时间由 Ruby 4.0 的 8.27 秒降到 4.1 的 0.96 秒。该结果针对这项任务，Ractor 仍属实验性功能。"
+              ]
+            },
+            {
+              "heading": "Windows 构建的变化",
+              "paragraphs": [
+                "Ruby 官方发布了用 Microsoft Visual C++ 构建的 x64 与 Arm64 软件包，两个架构都支持 YJIT。ZJIT 的公告支持范围是 macOS、Linux 和 BSD。Windows 开发者因此多了一个即时编译选项，升级时仍需核对原生扩展与所选构建的兼容性。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示 Ractor 本地垃圾回收。",
+            "steps": [
+              "向不同 Ractor 分配工作",
+              "各单元处理本地对象",
+              "分别回收内存，必要时全局协调"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The Ruby project released 4.1.0 on December 25. The release changes how the runtime compiles code and manages parallel workers. It also brings YJIT to official Windows builds made with Microsoft’s compiler. The size of the gains depends on the application.",
+          "sections": [
+            {
+              "heading": "Where ZJIT gains speed",
+              "paragraphs": [
+                "A just-in-time compiler turns parts of a running Ruby program into machine code. ZJIT, introduced in Ruby 4.0, can now inline small methods and the code blocks passed to them, removing some call overhead. The Ruby project considers it ready for production.",
+                "The project cites December 22 rubybench data. Excluding microbenchmarks, ZJIT beat YJIT on 30 of 49 tests, yet it was about 3% slower on average on the 16 closest to real applications. The counts and averages describe different workloads and cannot predict how a particular application will behave."
+              ]
+            },
+            {
+              "heading": "Ractors collect memory separately",
+              "paragraphs": [
+                "Ractors are Ruby’s parallel execution units. By default each can now collect local objects on its own thread, with a global pause when needed. In the project’s x86‑64 Linux test, 16 Ractors parsed 320,000 JSON documents on 16 logical CPUs. The median of five runs fell from 8.27 seconds on Ruby 4.0 to 0.96 seconds on 4.1. The test measures that particular workload. Ractor remains experimental."
+              ]
+            },
+            {
+              "heading": "What ships on Windows",
+              "paragraphs": [
+                "The Ruby project now publishes Microsoft Visual C++ builds with YJIT for both x64 and Arm64. Its listed platforms for ZJIT are macOS, Linux and BSD. Windows users have another compilation option, and projects with native extensions still need to check compatibility with their chosen build."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing local collection in Ractors.",
+            "steps": [
+              "Distribute work to Ractors",
+              "Process objects on each worker",
+              "Collect locally and coordinate globally as needed"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Rubyプロジェクトは12月25日に4.1.0を公開した。実行時のコンパイルとマルチコアでの処理を改良し、MicrosoftのコンパイラーでビルドしたWindows版でYJITが使えるようになった。性能への効果はアプリケーションによって異なる。",
+          "sections": [
+            {
+              "heading": "ZJITが速くなる処理",
+              "paragraphs": [
+                "実行時コンパイラーは、動作中のRubyプログラムの一部を機械語に変換する。Ruby 4.0で導入されたZJITは、小さなメソッドと引数として渡されたブロックを呼び出し側に埋め込み、呼び出しの負担を減らせるようになった。Rubyプロジェクトは本番環境で利用できる段階に達したとしている。",
+                "公開資料が引用する12月22日のrubybenchでは、マイクロベンチマークを除く49項目中30項目でZJITがYJITを上回った一方、実際のアプリに近い16項目では平均で約3％遅かった。勝った項目数だけで個別のアプリの速度は判断できない。"
+              ]
+            },
+            {
+              "heading": "Ractorごとにメモリーを回収",
+              "paragraphs": [
+                "RactorはRubyの並列実行単位である。新版ではそれぞれが自分のスレッドでローカルなオブジェクトを回収し、必要な場合に全体を停止する。プロジェクトのx86‑64 Linux試験では、16論理CPU上の16 Ractorで合計32万件のJSON文書を解析した。5回の中央値はRuby 4.0の8.27秒から4.1の0.96秒に短縮された。結果はこの負荷に限られ、Ractorは引き続き実験的機能である。"
+              ]
+            },
+            {
+              "heading": "Windows版の提供内容",
+              "paragraphs": [
+                "Microsoft Visual C++で構築した公式ビルドではx64とArm64の双方でYJITが使える。発表が挙げるZJITの対応先はmacOS、Linux、BSDである。Windowsでのコンパイル方式の選択肢が増えたが、ネイティブ拡張は採用するビルドとの互換性を確認する必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Ractor単位のメモリー回収を示す本サイトの解説用再構成。",
+            "steps": [
+              "Ractorへ作業を配る",
+              "各単位がオブジェクトを処理",
+              "個別に回収し必要に応じて全体を調整"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект Ruby выпустил версию 4.1.0 25 декабря. Обновление меняет компиляцию во время исполнения и обработку параллельных задач. В официальных сборках Windows, созданных компилятором Microsoft, появился YJIT. Влияние изменений зависит от нагрузки.",
+          "sections": [
+            {
+              "heading": "Где ускорился ZJIT",
+              "paragraphs": [
+                "JIT-компилятор превращает часть выполняемой программы Ruby в машинный код. ZJIT, появившийся в Ruby 4.0, теперь встраивает небольшие методы и переданные им блоки в вызывающий код, сокращая накладные расходы. Проект считает его готовым к эксплуатации.",
+                "В приведённых проектом результатах rubybench на 22 декабря ZJIT обошёл YJIT в 30 из 49 испытаний без микротестов. При этом на 16 тестах, наиболее близких к реальным приложениям, он был в среднем примерно на 3% медленнее. Число побед само по себе не предсказывает скорость конкретного приложения."
+              ]
+            },
+            {
+              "heading": "Сборка мусора отдельно для каждого Ractor",
+              "paragraphs": [
+                "Ractor — единица параллельного выполнения Ruby. Теперь каждый может освобождать локальные объекты в собственном потоке, а общая пауза нужна только в отдельных случаях. В тесте проекта на x86‑64 Linux 16 Ractor разбирали 320 000 документов JSON на 16 логических процессорах. Медиана пяти запусков снизилась с 8,27 секунды на Ruby 4.0 до 0,96 секунды на 4.1. Это результат одной нагрузки. Ractor остаётся экспериментальной функцией."
+              ]
+            },
+            {
+              "heading": "Что поставляется для Windows",
+              "paragraphs": [
+                "Официальные сборки Microsoft Visual C++ для x64 и Arm64 теперь включают YJIT. Для ZJIT в анонсе указаны macOS, Linux и BSD. У пользователей Windows появился дополнительный вариант компиляции, но совместимость нативных расширений с выбранной сборкой нужно проверять отдельно."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о локальной сборке мусора в Ractor.",
+            "steps": [
+              "Распределить работу между Ractor",
+              "Обработать локальные объекты",
+              "Освободить память отдельно и при необходимости согласовать общую паузу"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Ruby 專案於 12 月 25 日發布 4.1.0。本版改善執行期間的編譯方式與多核心平行處理，使用微軟編譯器建置的 Windows 版也開始提供 YJIT。實際效果會隨應用程式的工作負載而異。",
+          "sections": [
+            {
+              "heading": "ZJIT 哪些工作跑得更快",
+              "paragraphs": [
+                "即時編譯器會在程式執行期間，把部分 Ruby 程式碼轉成機器碼。從 Ruby 4.0 引入的 ZJIT 現在可以把小方法與傳入的程式碼區塊內嵌於呼叫處，減少呼叫開銷。Ruby 專案認為它已可用於正式環境。",
+                "專案引用 12 月 22 日的 rubybench 資料。排除微型基準後，ZJIT 在 49 項中的 30 項快於 YJIT，但在最接近實際應用的 16 項中平均慢約 3%。勝出的項目數無法預測單一應用程式的表現。"
+              ]
+            },
+            {
+              "heading": "Ractor 分別回收記憶體",
+              "paragraphs": [
+                "Ractor 是 Ruby 的平行執行單元。新版預設讓各單元在自己的執行緒上回收本地物件，必要時才一起暫停。在專案的 x86‑64 Linux 測試中，16 個 Ractor 在 16 個邏輯 CPU 上共解析 32 萬份 JSON 文件。五次執行的中位數由 Ruby 4.0 的 8.27 秒降至 4.1 的 0.96 秒。這是特定工作負載的結果，Ractor 仍屬實驗性功能。"
+              ]
+            },
+            {
+              "heading": "Windows 版本的新選項",
+              "paragraphs": [
+                "以 Microsoft Visual C++ 建置的官方 x64 與 Arm64 版本均提供 YJIT。公告列出的 ZJIT 平台則為 macOS、Linux 與 BSD。Windows 使用者多了一種即時編譯選項，升級時仍需確認原生擴充套件相容性。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現 Ractor 本地記憶體回收。",
+            "steps": [
+              "派發工作至不同 Ractor",
+              "各單元處理本地物件",
+              "分別回收，必要時全域協調"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "lz4-112-linked-blocks-streaming",
+      "written_at": "2026-12-27",
+      "sources": [
+        {
+          "label": "LZ4 project · v1.12.0 release",
+          "url": "https://github.com/lz4/lz4/releases/tag/v1.12.0"
+        },
+        {
+          "label": "Phoronix · release coverage",
+          "url": "https://www.phoronix.com/news/LZ4-1.12-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "LZ4 项目于 12 月 25 日发布 1.12.0。这款无损压缩工具可把文件或数据流压成可还原的形式。本轮把重点放在管道场景，既调整压缩端默认分块，也改进解码端开始输出的时机。",
+          "sections": [
+            {
+              "heading": "小块先抵达，后续仍可引用历史",
+              "paragraphs": [
+                "旧版命令行默认使用 4 MB 的独立块，新版改为 256 KB 链接块。链接块可以利用前面已处理的数据寻找重复内容，小块因此能更早送入管道，同时保留跨块匹配的机会。需要独立解码各块的系统仍可明确选择独立块。",
+                "首字节等待如何变化"
+              ]
+            },
+            {
+              "heading": "维护者在 Zen 4、六线程、Silesia 归档的基准中记录到，快速压缩级别下首个输出字节从 21.0 毫秒降至 4.1 毫秒。这个指标描述等待首次输出的时间，不能据此推断整个归档的压缩速度。",
+              "paragraphs": [
+                "解压工具也能在首块的数据逐步抵达时开始解码。版本说明在 1 Gb/s 输入测试中给出的首字节等待为从 40 毫秒降至 3 毫秒。输入带宽、硬件与块布局都会影响实际表现。"
+              ]
+            },
+            {
+              "heading": "升级时有哪些具体变化",
+              "paragraphs": [
+                "本轮同时改变了库的缓冲区分配。旧实现可能在建立压缩或解压上下文时就预留中转空间，新版等到确实需要才分配。版本说明给出的上限是每个解压上下文最多少占用 8 MB、每个压缩上下文最多少占用 4 MB。上下文指库用来保存一次处理状态的结构。这个变化主要关系到应用同时维持多个处理上下文时的内存开销，并不是每个应用都能获得相同的整机内存降幅。",
+                "文件测试现在会检查命令行列出的每个文件，递归处理会跳过符号链接与 Windows 联接点。项目说明 1.x 动态库保持二进制兼容，同时指出，以静态方式链接且使用原地解压的程序需要用新版头文件重新编译。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示 LZ4 的流式压缩与解码。",
+            "steps": [
+              "将输入切成较小块",
+              "利用前块数据压缩",
+              "解码端接收首块并开始输出"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The LZ4 project released version 1.12.0 on December 25. LZ4 compresses files or streams without discarding data. The update targets pipelines by changing how the compressor groups input and how soon the decoder can start returning output.",
+          "sections": [
+            {
+              "heading": "Smaller blocks can use earlier data",
+              "paragraphs": [
+                "The command-line default changes from 4 MB independent blocks to 256 KB linked blocks. Linking lets the compressor look for repeated data in earlier blocks, so it can send a smaller block sooner while retaining opportunities for cross-block matches. Users with decoders that need to handle each block independently can still request independent blocks.",
+                "How long the first output takes"
+              ]
+            },
+            {
+              "heading": "On a Zen 4 system using six threads and the Silesia archive, the maintainers measured a drop from 21.0 to 4.1 milliseconds to the first compressed output byte at the fast level. This measures how soon output starts. It cannot establish how quickly the entire archive will finish.",
+              "paragraphs": [
+                "The decompressor can also start decoding the first block as data arrives. The release notes report a fall from 40 to 3 milliseconds to the first output byte in a test with 1 Gb/s input. Hardware, input bandwidth and block layout can affect results."
+              ]
+            },
+            {
+              "heading": "Other changes when upgrading",
+              "paragraphs": [
+                "The library also postpones allocation of staging buffers until they are needed. A context holds the state for one compression or decompression operation. The release notes report savings of up to 8 MB per decompression context and up to 4 MB per compression context. That matters when an application keeps many contexts open, but does not give a uniform reduction in total memory use.",
+                "File verification now tests every file argument, and recursive processing skips symbolic links and Windows junctions. The project says shared-library binary compatibility holds across 1.x. It calls for rebuilding statically linked applications that use in-place decompression against the new headers."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site of streaming compression and decoding.",
+            "steps": [
+              "Split input into smaller blocks",
+              "Use earlier data when compressing",
+              "Receive the first block and start decoding"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "LZ4プロジェクトは12月25日に1.12.0を公開した。LZ4はファイルやストリームの情報を失わずに圧縮する。本版はパイプを使う処理に向けて、圧縮時のブロック分割と、展開時に出力を開始するタイミングを変更した。",
+          "sections": [
+            {
+              "heading": "小さなブロックでも過去のデータを使える",
+              "paragraphs": [
+                "コマンドライン版の初期設定は4 MBの独立ブロックから256 KBの連結ブロックになった。連結方式では前のデータから繰り返しを探せるため、ブロックを早く送りながらブロック間の一致も利用できる。ブロック単位の独立した展開が必要な場合は従来方式も指定できる。",
+                "先頭バイトが出るまでの時間"
+              ]
+            },
+            {
+              "heading": "開発チームはZen 4、6スレッド、Silesiaアーカイブで高速レベルの圧縮を比較し、先頭出力までの時間が21.0ミリ秒から4.1ミリ秒になったと報告した。これは出力開始までの待ち時間であり、圧縮全体の処理時間を示す値ではない。",
+              "paragraphs": [
+                "展開側でも先頭ブロックの全体を待たず、途中から復号できる。リリースノートでは入力が1 Gb/sの試験で、最初の出力が40ミリ秒から3ミリ秒に早まった。実際の結果は入力帯域、機器、ブロック構成に左右される。"
+              ]
+            },
+            {
+              "heading": "更新時の互換性",
+              "paragraphs": [
+                "ライブラリーでは、中間バッファーの確保を必要になった時点まで遅らせる。コンテキストは圧縮または展開の状態を保持する構造で、リリースノートでは展開用で個々に最大8 MB、圧縮用で最大4 MBの節約を報告している。多数のコンテキストを同時に保つアプリでは効果が見込まれるが、アプリ全体のメモリーが一律に減るわけではない。",
+                "ファイル検査は指定した全ファイルを確認し、再帰処理はシンボリックリンクとWindowsのジャンクションを飛ばす。共有ライブラリーの1.x間のバイナリー互換性は維持する一方、静的リンクでインプレース展開を使うアプリは新版ヘッダーで再ビルドするようプロジェクトは案内している。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "ストリーム圧縮と展開を示す本サイトの解説用再構成。",
+            "steps": [
+              "入力を小さなブロックに分割",
+              "先行データを使って圧縮",
+              "先頭ブロックを受信しながら展開"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект LZ4 выпустил версию 1.12.0 25 декабря. LZ4 сжимает файлы и потоки без потери данных. Обновление нацелено на потоковую обработку и меняет разбиение входных данных и момент начала выдачи результата.",
+          "sections": [
+            {
+              "heading": "Меньшие блоки используют предыдущие данные",
+              "paragraphs": [
+                "По умолчанию утилита перешла с независимых блоков по 4 МБ на связанные блоки по 256 КБ. При сжатии можно искать повторы в предыдущих блоках. Это позволяет раньше отправить небольшой блок и сохранить возможность найти совпадения между блоками. Если декодеру нужны независимые блоки, их можно выбрать явно.",
+                "Как изменилось ожидание первого байта"
+              ]
+            },
+            {
+              "heading": "В быстром режиме сжатия архива Silesia на Zen 4 с шестью потоками разработчики измерили сокращение времени до первого байта с 21,0 до 4,1 мс. Это показатель задержки перед началом выдачи, а не полной длительности сжатия архива.",
+              "paragraphs": [
+                "Распаковщик тоже может начать декодирование по мере получения первого блока. В примечаниях к выпуску указано сокращение времени до первого байта с 40 до 3 мс в тесте с входным потоком 1 Гбит/с. На результат влияют оборудование, скорость поступления данных и разбиение на блоки."
+              ]
+            },
+            {
+              "heading": "Что учесть при обновлении",
+              "paragraphs": [
+                "Библиотека также откладывает выделение промежуточных буферов до момента, когда они потребуются. Контекст хранит состояние одной операции сжатия или распаковки. Примечания к выпуску указывают экономию до 8 МБ на контекст распаковки и до 4 МБ на контекст сжатия. Это существенно при множестве одновременно открытых контекстов, но уменьшение общей памяти приложения зависит от нагрузки.",
+                "Проверка файлов теперь охватывает все переданные файлы. При рекурсивной обработке пропускаются символические ссылки и точки соединения Windows. Проект сохраняет двоичную совместимость разделяемой библиотеки в серии 1.x и указывает, что статически скомпонованные приложения с распаковкой на месте нужно пересобрать с обновлёнными заголовками."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о потоковом сжатии и распаковке.",
+            "steps": [
+              "Разделить вход на меньшие блоки",
+              "Использовать предыдущие данные при сжатии",
+              "Декодировать первый блок по мере получения"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "LZ4 專案於 12 月 25 日發布 1.12.0。這款工具能在不丟失資料的情況下壓縮檔案或資料串流。這次改版調整壓縮端如何分塊，也改變解碼端何時開始輸出。",
+          "sections": [
+            {
+              "heading": "小區塊仍可利用先前的資料",
+              "paragraphs": [
+                "舊版命令列預設使用 4 MB 獨立區塊，新版改為 256 KB 連結區塊。壓縮時可從先前的資料尋找重複內容，因此區塊可更早送出，也保留跨區塊比對的機會。若解碼端必須各自解開每個區塊，仍可指定獨立區塊。",
+                "首位元組等待時間的變化"
+              ]
+            },
+            {
+              "heading": "維護者在 Zen 4、六個執行緒、Silesia 封存檔的基準中測得，快速壓縮等級下首個輸出位元組由 21.0 毫秒降至 4.1 毫秒。這個指標衡量開始輸出前的等待，不能代表整份檔案的壓縮時間。",
+              "paragraphs": [
+                "解壓縮端也可以在首個區塊逐步抵達時開始解碼。版本說明在 1 Gb/s 輸入測試中記錄到，首個輸出位元組的等待由 40 毫秒降至 3 毫秒。硬體、輸入頻寬和區塊配置都會影響實際表現。"
+              ]
+            },
+            {
+              "heading": "更新時的相容性",
+              "paragraphs": [
+                "這一版也改變函式庫配置緩衝區的時機。原先可能在建立壓縮或解壓縮的處理環境時就先保留暫存空間，新版改為實際需要才配置。處理環境是函式庫保留一次作業狀態的資料結構，版本說明估計每個解壓縮環境最多可節省 8 MB，每個壓縮環境最多可節省 4 MB。這項變化主要影響同時保留多個處理環境的應用程式，其整體記憶體用量仍取決於負載。",
+                "檔案測試現在會檢查所有指定檔案，遞迴處理會跳過符號連結與 Windows 接合點。專案表示 1.x 共用函式庫維持二進位相容，採用靜態連結並使用就地解壓縮的應用需以新版標頭檔重新編譯。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現串流壓縮與解碼。",
+            "steps": [
+              "將輸入切成較小的區塊",
+              "利用先前資料進行壓縮",
+              "接收首個區塊並開始解碼"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

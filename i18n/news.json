@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-27",
   "items": [
+    {
+      "id": "ruby-410-zjit-ractor-windows",
+      "category": "software",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-27",
+      "source": "Ruby Project / Phoronix",
+      "url": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/"
+    },
+    {
+      "id": "lz4-112-linked-blocks-streaming",
+      "category": "software",
+      "published_at": "2026-12-25",
+      "collected_at": "2026-12-27",
+      "source": "LZ4 / Phoronix",
+      "url": "https://github.com/lz4/lz4/releases/tag/v1.12.0"
+    },
     {
       "id": "anthropic-claude-opus-sonnet-56-release",
       "category": "ai",
