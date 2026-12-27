@@ -51865,6 +51865,187 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "videolan-dav1d-160-av1-thread-scheduler",
+      "written_at": "2026-12-28",
+      "sources": [
+        {
+          "label": "Jean-Baptiste Kempf · release and benchmark conditions",
+          "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+        },
+        {
+          "label": "VideoLAN · official source distribution",
+          "url": "https://download.videolan.org/videolan/dav1d/"
+        },
+        {
+          "label": "Linuxiac · release coverage",
+          "url": "https://linuxiac.com/videolan-releases-dav1d-1-6-with-faster-av1-decoding/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "VideoLAN 于 12 月 26 日发布 dav1d 1.6.0，这是 VLC、FFmpeg 等软件使用的开源 AV1 解码器。新版重写了给 CPU 线程分配任务的调度逻辑，也调整帧内处理顺序和中间数据结构。软件何时获得这些变化，取决于其发行版本何时采用新解码器。",
+          "sections": [
+            {
+              "heading": "线程为什么会空转",
+              "paragraphs": [
+                "解码器把视频帧拆成较小的任务交给线程池。旧调度器在某个线程领到任务后往往会唤醒另一个线程，后者可能只争抢一次锁、发现没有待处理任务便再次休眠。线程数量增加时，这些调度开销会挤占解码时间。",
+                "新调度器仅在有可做的工作时唤醒线程，待处理任务放在无锁结构中，并去掉了每帧的互斥锁。维护者报告，64 线程测试中，系统切换执行线程的次数降至此前约二十分之一。"
+              ]
+            },
+            {
+              "heading": "1080p 对照里的速度差异",
+              "paragraphs": [
+                "维护者用同一段 1080p 视频比较新旧调度器。新版在 32 线程时的解码速度提高约 12%，在 64 线程时约 40%，在 4 或 8 线程时约 2% 至 3%。结果描述这段视频在对应线程数下的解码吞吐，播放体验还取决于源视频、CPU 与应用采用的软件或硬件解码路径。"
+              ]
+            },
+            {
+              "heading": "为什么峰值内存也下降",
+              "paragraphs": [
+                "帧级并行解码先解析压缩数据，再重建像素。新版把环路滤波所需的掩码移到更易并行的重建阶段，使下一帧可以更早开始解析。它还压紧两个阶段间保留的块信息。维护者报告，启用帧级并行的 1080p 测试中峰值内存减少 6% 至 17%。图像缓冲区仍占较大比重，节省幅度随视频与配置变化。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示新版帧解码的两个阶段。",
+            "steps": [
+              "解析压缩数据",
+              "传递紧凑块信息",
+              "在重建阶段准备滤波掩码并生成像素"
+            ]
+          }
+        },
+        "en": {
+          "lead": "VideoLAN released dav1d 1.6.0 on December 26. VLC, FFmpeg and other software use this open-source AV1 decoder. The release changes how the decoder assigns work to CPU threads, orders frame processing and stores intermediate data. Applications gain the changes when their distributions adopt the new decoder.",
+          "sections": [
+            {
+              "heading": "Why workers woke up without work",
+              "paragraphs": [
+                "The decoder divides frames into small jobs that a pool of worker threads can pick up. Previously, a thread taking a job would wake another thread, which could contend for a lock, find no work and go straight back to sleep. On many threads that overhead can cut into decoding time.",
+                "The new scheduler wakes a worker when there is work for it, puts pending jobs in a lock-free structure and removes a lock that once existed for each frame. In the 64-thread test, the maintainers report about one twentieth as many context switches, the moments when a CPU switches between running threads."
+              ]
+            },
+            {
+              "heading": "Speed on a 1080p clip",
+              "paragraphs": [
+                "The maintainers compared the two schedulers on the same 1080p clip. They report about 12% higher decoding speed at 32 threads, about 40% at 64, and about 2% to 3% at four or eight. These are decoding throughput measurements for that clip and those thread counts. Playback also depends on the source video, CPU and whether the application takes a software or hardware decoding path."
+              ]
+            },
+            {
+              "heading": "Why peak memory falls",
+              "paragraphs": [
+                "With frame threading enabled, the decoder reads compressed information first and then reconstructs pixels. The release moves preparation of loop filter masks into the more parallel reconstruction stage, letting the next frame begin parsing sooner. It also packs the block information passed between stages more tightly. The developers report 6% to 17% lower peak memory use at 1080p with frame threading. The pictures themselves still account for much of the memory, so savings vary with video and configuration."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site of the updated frame decoding stages.",
+            "steps": [
+              "Read compressed information",
+              "Pass compact block data between stages",
+              "Prepare filter masks and reconstruct pixels"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "VideoLANは12月26日、VLCやFFmpegなどが使うオープンソースのAV1デコーダーdav1d 1.6.0を公開した。CPUスレッドへの作業割り当てを見直し、フレーム内の処理順や中間データの保持方法も変えた。各アプリが変更を利用できる時期は、新版をいつ採用するかによる。",
+          "sections": [
+            {
+              "heading": "仕事がないスレッドが起きていた理由",
+              "paragraphs": [
+                "デコーダーは映像フレームを小さな仕事に分け、スレッドプールで処理する。旧版は一つのスレッドが仕事を取ると別のスレッドを起こし、起きた側はロックを取り合った末に仕事が見つからず休止することがあった。スレッド数が増えると、この負担がデコード時間を圧迫する。",
+                "新版は実行できる仕事があるときにスレッドを起こし、保留中の仕事をロック不要の構造で扱う。フレームごとの排他ロックもなくした。保守担当者によると、64スレッドの試験では実行するスレッドを切り替える回数が従来の約20分の1になった。"
+              ]
+            },
+            {
+              "heading": "1080p映像で比べた処理速度",
+              "paragraphs": [
+                "開発者は同じ1080p映像で新旧スケジューラーを比較した。32スレッドで約12％、64スレッドで約40％速くなり、4または8スレッドでは約2～3％だった。値はその映像とスレッド数でのデコード処理量を示す。再生時の効果は映像、CPU、アプリが選ぶソフトウェア・ハードウェア処理にも左右される。"
+              ]
+            },
+            {
+              "heading": "ピーク時のメモリーを減らした仕組み",
+              "paragraphs": [
+                "フレーム並列処理では圧縮データを読み取り、後で画素を再構成する。新版はループフィルターのマスク作成を並列化しやすい再構成側に移し、次のフレームを早く読み始められるようにした。工程間のブロック情報も圧縮した。開発者が報告した1080pのフレーム並列試験では、ピークメモリーが6～17％減った。画像バッファーは依然として多くのメモリーを使い、節約幅は映像と設定で変わる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "新版のフレーム展開を示す本サイトの解説用再構成。",
+            "steps": [
+              "圧縮データを読み取る",
+              "小さくまとめたブロック情報を渡す",
+              "マスクを準備して画素を再構成する"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "26 декабря VideoLAN выпустила dav1d 1.6.0. Этот открытый декодер AV1 используется в VLC, FFmpeg и других программах. В новой версии изменились распределение работы между потоками процессора, порядок обработки кадров и хранение промежуточных данных. Приложения получат эти изменения, когда включат новый декодер в свои сборки.",
+          "sections": [
+            {
+              "heading": "Откуда брались лишние пробуждения",
+              "paragraphs": [
+                "Декодер делит кадры на небольшие задания и раздаёт их пулу потоков. Раньше поток, взявший задание, будил другой поток. Тот мог потратить время на общую блокировку, не найти работы и снова уснуть. При большом числе потоков эти операции отнимали время у декодирования.",
+                "Новый планировщик будит поток, когда для него есть задача, и хранит ожидающие задания в структуре без блокировок. Блокировку на каждый кадр убрали. По данным разработчиков, в испытании с 64 потоками число переключений между выполняемыми потоками сократилось примерно в двадцать раз."
+              ]
+            },
+            {
+              "heading": "Скорость на ролике 1080p",
+              "paragraphs": [
+                "Разработчики сравнили два планировщика на одном ролике 1080p. При 32 потоках декодирование ускорилось примерно на 12%, при 64 — на 40%, при четырёх или восьми — на 2–3%. Результаты описывают пропускную способность на этом ролике. Для воспроизведения важны также исходное видео, процессор и выбор между программным и аппаратным декодированием."
+              ]
+            },
+            {
+              "heading": "Почему снизился пиковый расход памяти",
+              "paragraphs": [
+                "При параллельной обработке кадров декодер сначала разбирает сжатые данные, затем восстанавливает пиксели. Подготовку масок фильтра перенесли на второй этап, который легче распараллелить. Следующий кадр может раньше начать первый этап. Данные о блоках между этапами стали компактнее. Разработчики сообщают о снижении пикового расхода памяти на 6–17% при параллельном декодировании 1080p. Сами изображения по-прежнему занимают существенную часть памяти, поэтому экономия зависит от видео и настроек."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта об обновлённых этапах декодирования кадра.",
+            "steps": [
+              "Прочитать сжатые данные",
+              "Передать компактные данные о блоках",
+              "Подготовить маски фильтра и восстановить пиксели"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "VideoLAN 於 12 月 26 日發布 dav1d 1.6.0。VLC、FFmpeg 等軟體使用這款開放原始碼的 AV1 解碼器。新版改寫 CPU 執行緒的派工方式，也調整影格處理順序與中間資料的儲存方式。應用程式何時受益，取決於其發行版本何時採用新版解碼器。",
+          "sections": [
+            {
+              "heading": "執行緒為什麼會白忙",
+              "paragraphs": [
+                "解碼器把影格拆成小任務，再交給執行緒池。舊排程器在某個執行緒領到工作後，往往會喚醒另一個執行緒。後者可能只競爭一次鎖，發現沒有工作便再度休眠。執行緒越多，這類額外處理越可能占去解碼時間。",
+                "新版只在有工作時喚醒執行緒，以無鎖結構存放待處理工作，也移除每個影格各自的互斥鎖。維護者指出，在 64 執行緒測試中，系統在執行緒間切換的次數約降至先前的二十分之一。"
+              ]
+            },
+            {
+              "heading": "同一段 1080p 影片的速度差異",
+              "paragraphs": [
+                "維護者使用同一段 1080p 影片比較新舊排程器。新版在 32 個執行緒時快約 12%，64 個時快約 40%，4 或 8 個時快約 2% 至 3%。數字反映該影片在各執行緒數量下的解碼吞吐量。播放時還要看影片來源、CPU，以及應用程式採用軟體或硬體解碼。"
+              ]
+            },
+            {
+              "heading": "峰值記憶體為何也下降",
+              "paragraphs": [
+                "平行處理影格時，解碼器先解析壓縮資料，再重建像素。新版把迴路濾波所需的遮罩移到較易平行處理的重建階段，使下一影格可提早開始解析。它也把兩道工序間保留的區塊資料排得更緊密。維護者在開啟影格平行處理的 1080p 測試中，測得峰值記憶體減少 6% 至 17%。影像緩衝區仍占相當大的比重，節省幅度會隨影片與設定變化。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現新版影格解碼的處理階段。",
+            "steps": [
+              "解析壓縮資料",
+              "傳遞緊密儲存的區塊資訊",
+              "準備濾波遮罩並重建像素"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

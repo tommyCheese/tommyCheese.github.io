@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-27",
+  "updated_at": "2026-12-28",
   "items": [
+    {
+      "id": "videolan-dav1d-160-av1-thread-scheduler",
+      "category": "software",
+      "published_at": "2026-12-26",
+      "collected_at": "2026-12-28",
+      "source": "VideoLAN / Linuxiac",
+      "url": "https://jbkempf.com/blog/2026/dav1d-1.6.0/"
+    },
     {
       "id": "ant-ling-33-flash-open-weights",
       "category": "ai",
