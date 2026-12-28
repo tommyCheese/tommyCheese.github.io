@@ -52046,6 +52046,183 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "apitrace-150-direct3d12-capture-replay",
+      "written_at": "2026-12-29",
+      "sources": [
+        {
+          "label": "apitrace · release and compatibility notes",
+          "url": "https://github.com/apitrace/apitrace/releases/tag/15.0"
+        },
+        {
+          "label": "Phoronix · release coverage",
+          "url": "https://www.phoronix.com/news/APITrace-15.0-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "开源图形调试项目 apitrace 于 12 月 27 日发布 15.0。开发者可以记录程序向图形接口发出的调用，并在事后重放这些调用以检查渲染问题。新版把这种工作流扩展到 Direct3D 12，同时改进多线程记录和部分旧跟踪文件的处理。",
+          "sections": [
+            {
+              "heading": "Direct3D 12 如何进入调试流程",
+              "paragraphs": [
+                "跟踪记录保存的是程序调用图形接口的过程。遇到渲染异常时，开发者可以回放相关记录，观察哪些图形操作出现在异常之前。过去常用于 OpenGL 和较早版本 Direct3D 的 apitrace 现已增加 Direct3D 12 的捕获与回放，为使用这套接口的程序提供了同样的调试入口。",
+                "Windows 还增加了通过 Direct3D 12 回放 Direct3D 9 和 11 跟踪的选项。这是用于旧记录的兼容路径，与直接捕获 Direct3D 12 调用是两项不同的功能。发布说明没有提供跨驱动或跨显卡的回放一致性数据。"
+              ]
+            },
+            {
+              "heading": "多线程记录为何需要修正",
+              "paragraphs": [
+                "不同线程可能交错创建、使用或销毁图形对象。如果跟踪中的对象生命周期顺序失真，回放时对象可能尚未建立或已经销毁，导致原应用执行时没有的错误。按项目说明，新版按实际发生顺序记录创建和销毁调用，并提供修复既有跟踪的功能，以减少这类回放失败。"
+              ]
+            },
+            {
+              "heading": "升级前要核对哪些包",
+              "paragraphs": [
+                "项目注明，预编译的 Linux x86‑64 软件包要求 Ubuntu 22.04 或同等环境，Arm64 软件包要求 Ubuntu 24.04 或同等环境。Windows 32 位软件包不再附带图形查看器，项目指向 64 位查看器来打开记录。上述门槛适用于项目发布的软件包，分发版自行构建的版本则应查各自说明。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示图形调用记录与回放。",
+            "steps": [
+              "捕获应用的图形调用",
+              "保留对象生命周期顺序",
+              "回放并检查出现异常的调用"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The open-source apitrace project released 15.0 on December 27. The tool records an application’s graphics API calls so developers can replay them and investigate rendering problems. Version 15.0 extends that workflow to Direct3D 12 and changes how it handles multithreaded capture and older traces.",
+          "sections": [
+            {
+              "heading": "Tracing a Direct3D 12 application",
+              "paragraphs": [
+                "A trace preserves the calls an application makes to its graphics API. When rendering goes wrong, replay helps a developer inspect what happened before the visible failure. apitrace has been used for OpenGL and earlier Direct3D versions. The new release can capture and replay Direct3D 12 calls directly.",
+                "On Windows it can also replay Direct3D 9 and 11 traces through Direct3D 12. That compatibility path handles older traces and is separate from native Direct3D 12 capture. The release notes give no measurements of replay consistency across drivers or GPUs."
+              ]
+            },
+            {
+              "heading": "Why the order of operations matters",
+              "paragraphs": [
+                "Different threads can interleave the creation, use and destruction of graphics objects. If their lifetimes are out of order in the trace, replay can encounter an object before it exists or after it has been destroyed. The project says version 15.0 preserves the actual order of creation and destruction calls and offers a repair tool for existing traces, reducing this source of replay failures."
+              ]
+            },
+            {
+              "heading": "Which packages changed",
+              "paragraphs": [
+                "Upstream’s prebuilt Linux x86‑64 package requires Ubuntu 22.04 or an equivalent environment, and its Arm64 package requires Ubuntu 24.04 or equivalent. The 32-bit Windows package drops the graphical viewer. The project directs users to the 64-bit viewer to open those traces. These baselines describe upstream packages. Distributions that build their own may document different requirements."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing graphics capture and replay.",
+            "steps": [
+              "Capture the application’s graphics calls",
+              "Preserve object lifetime order",
+              "Replay and inspect the calls around a failure"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "オープンソースのapitraceプロジェクトは12月27日に15.0を公開した。プログラムが描画APIを呼び出す様子を記録し、後から再生して問題を調べるツールである。新版はこの手順をDirect3D 12にも広げ、複数スレッドや既存トレースの扱いを改良した。",
+          "sections": [
+            {
+              "heading": "Direct3D 12で描画を調べる",
+              "paragraphs": [
+                "トレースにはアプリケーションが描画APIに渡した呼び出しが残る。表示が崩れたときは、再生して異常の前に実行された操作を調べられる。OpenGLや従来のDirect3Dで使われてきたapitraceが、Direct3D 12の呼び出しも直接記録し、再生できるようになった。",
+                "Windowsでは、Direct3D 9と11の記録をDirect3D 12経由で再生する選択肢もある。旧形式の記録を扱う互換経路で、Direct3D 12の直接記録とは用途が異なる。ドライバーやGPUをまたいだ再生結果の一致を示す測定値は公開されていない。"
+              ]
+            },
+            {
+              "heading": "オブジェクトの順番が重要な理由",
+              "paragraphs": [
+                "複数のスレッドが描画オブジェクトを交互に作成、使用、破棄することがある。記録の順序がずれると、再生時に未作成または破棄済みのオブジェクトを参照しかねない。プロジェクトによれば、新版は作成と破棄の呼び出しを実際の順番で記録し、既存トレースを修復する機能も設けた。"
+              ]
+            },
+            {
+              "heading": "配布パッケージの要件",
+              "paragraphs": [
+                "公式のLinux x86‑64パッケージはUbuntu 22.04相当、Arm64版はUbuntu 24.04相当が必要になった。Windowsの32ビット版からはビューアーが外れ、プロジェクトは64ビット版で記録を開くよう案内している。これらは公式ビルドの要件で、ディストリビューション独自のビルドは各配布元の条件を確認する必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "描画呼び出しの記録と再生を示す本サイトの解説用再構成。",
+            "steps": [
+              "描画APIの呼び出しを記録",
+              "オブジェクトの作成・破棄の順を保持",
+              "再生して異常前後の呼び出しを確認"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект apitrace выпустил версию 15.0 27 декабря. Инструмент с открытым кодом записывает вызовы графического API, чтобы при повторном воспроизведении разработчик мог разобраться с ошибкой отрисовки. Теперь этот процесс доступен для Direct3D 12, а запись из нескольких потоков стала надёжнее.",
+          "sections": [
+            {
+              "heading": "Как отлаживать приложение Direct3D 12",
+              "paragraphs": [
+                "В трассе сохраняются обращения приложения к графическому API. Когда изображение отображается неверно, воспроизведение помогает выяснить, какие операции предшествовали сбою. Ранее apitrace применялся для OpenGL и более ранних версий Direct3D. Теперь он напрямую записывает и воспроизводит вызовы Direct3D 12.",
+                "В Windows появился и отдельный путь воспроизведения трасс Direct3D 9 и 11 через Direct3D 12. Он предназначен для старых трасс. В примечаниях к выпуску нет измерений согласованности результатов на разных драйверах или видеокартах."
+              ]
+            },
+            {
+              "heading": "Почему порядок вызовов важен",
+              "paragraphs": [
+                "Несколько потоков могут вперемежку создавать, использовать и уничтожать графические объекты. При неверном порядке событий воспроизведение может обратиться к объекту раньше его создания или после удаления. По данным проекта, версия 15.0 записывает создание и уничтожение в фактическом порядке. Для существующих трасс добавлено исправление порядка, призванное сократить такие сбои."
+              ]
+            },
+            {
+              "heading": "Требования готовых пакетов",
+              "paragraphs": [
+                "Официальный пакет Linux x86‑64 требует Ubuntu 22.04 или эквивалентную среду, а пакет Arm64 — Ubuntu 24.04 или эквивалент. В 32-битном пакете Windows больше нет графической программы просмотра. Проект предлагает открывать записи в 64-битной версии. Это требования пакетов проекта, а собственные сборки дистрибутивов могут иметь другие условия."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о записи и воспроизведении графических вызовов.",
+            "steps": [
+              "Записать графические вызовы",
+              "Сохранить порядок создания и удаления объектов",
+              "Воспроизвести и изучить вызовы рядом со сбоем"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "開放原始碼的 apitrace 專案於 12 月 27 日發布 15.0。開發者可以記錄應用程式呼叫圖形介面的過程，事後重播並調查畫面異常。新版把這套流程延伸至 Direct3D 12，並改善多執行緒記錄與舊追蹤檔案的處理。",
+          "sections": [
+            {
+              "heading": "Direct3D 12 如何用於除錯",
+              "paragraphs": [
+                "追蹤檔案保留應用程式對圖形介面的呼叫。畫面出現問題時，開發者可以重播記錄，檢查哪些圖形操作發生在異常之前。apitrace 原可用於 OpenGL 與早期 Direct3D，新版已能直接擷取與重播 Direct3D 12 的呼叫。",
+                "Windows 也增加透過 Direct3D 12 重播 Direct3D 9 及 11 記錄的選項。這是供舊記錄使用的相容路徑，與直接擷取 Direct3D 12 呼叫的用途不同。發布說明未提供不同驅動程式或顯示卡的重播一致性數據。"
+              ]
+            },
+            {
+              "heading": "多執行緒記錄為何要修正",
+              "paragraphs": [
+                "不同執行緒可能交錯建立、使用或銷毀圖形物件。若追蹤檔案中的順序失真，重播就可能碰到尚未建立或已經銷毀的物件，出現原程式執行時沒有的錯誤。專案表示，新版會按實際發生的次序記錄建立與銷毀呼叫，也新增修復既有追蹤檔案的功能。"
+              ]
+            },
+            {
+              "heading": "升級前要核對哪些套件",
+              "paragraphs": [
+                "官方預先建置的 Linux x86‑64 套件需要 Ubuntu 22.04 或同等環境，Arm64 套件則需要 Ubuntu 24.04 或同等環境。Windows 32 位元版本已移除圖形檢視器，專案建議用 64 位元檢視器開啟記錄。這些條件適用於專案發布的套件，各發行版自行建置的版本應查閱其說明。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現圖形呼叫的擷取與重播。",
+            "steps": [
+              "擷取應用程式的圖形呼叫",
+              "保留物件建立與銷毀的次序",
+              "重播並檢查異常前後的呼叫"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

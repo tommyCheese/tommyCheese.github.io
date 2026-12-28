@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-28",
+  "updated_at": "2026-12-29",
   "items": [
+    {
+      "id": "apitrace-150-direct3d12-capture-replay",
+      "category": "software",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-29",
+      "source": "apitrace / Phoronix",
+      "url": "https://github.com/apitrace/apitrace/releases/tag/15.0"
+    },
     {
       "id": "videolan-dav1d-160-av1-thread-scheduler",
       "category": "software",
