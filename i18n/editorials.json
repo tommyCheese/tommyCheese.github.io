@@ -52223,6 +52223,183 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "sk-hynix-hbm4e-eight-high-production",
+      "written_at": "2026-12-30",
+      "sources": [
+        {
+          "label": "SK hynix · production announcement",
+          "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+        },
+        {
+          "label": "StorageReview · release coverage",
+          "url": "https://www.storagereview.com/news/sk-hynix-hbm4e-mass-production-8-high-32gb-stack"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "SK hynix 于 12 月 27 日宣布完成 HBM4E 开发，并启动八层 32 GB 型号量产。HBM 是将多层动态随机存取存储器堆叠起来的高带宽内存，常与计算芯片同封装。此次变化是将一种具体规格推进到量产阶段。",
+          "sections": [
+            {
+              "heading": "为何八层就能达到 32 GB",
+              "paragraphs": [
+                "每片 DRAM 裸片的容量为 32 Gb，换算成字节是 4 GB，八片合计 32 GB。堆叠底部另有一片 12 纳米工艺的基底芯片，负责连接存储层与主系统。DRAM 层采用厂商称为 1c 的第六代 10 纳米级工艺。",
+                "封装使用 Advanced MR‑MUF 工艺，将保护材料填入芯片间隙并固化。堆叠设计同时涉及容量、传输带宽、供电和封装。厂商表示，客户在这些要求之间权衡后，对八层规格的需求增加。"
+              ]
+            },
+            {
+              "heading": "样品、量产与客户验证",
+              "paragraphs": [
+                "厂商从 6 月起向客户提供十二层 48 GB 版本样品，并同步准备八层版本。此次公告确认八层版本开始量产。公司表示量产件可用于客户验证，即确认器件是否满足具体加速器设计的要求。公告未公布十二层版本量产时间，也未给出各客户完成验证或终端设备出货的日期。"
+              ]
+            },
+            {
+              "heading": "规格数字如何解读",
+              "paragraphs": [
+                "SK hynix 报告八层版本每个引脚的数据传输速率超过 16 Gb/s，能效较 HBM4 提升超过 20%。引脚速率衡量单条数据线路，整堆带宽还需要有效数据引脚等信息。公告未公布独立实测条件，不能用这两项数字直接估算整个加速器的速度或功耗。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示八层 HBM4E 的堆叠与数据路径。",
+            "steps": [
+              "八片 DRAM 提供存储容量",
+              "底部基底芯片连接各层",
+              "数据传送至加速器"
+            ]
+          }
+        },
+        "en": {
+          "lead": "SK hynix announced on December 27 that it had completed HBM4E development and started mass production of its eight-layer 32 GB part. High-bandwidth memory stacks layers of dynamic memory and often shares a package with a processor. This announcement moves a specific configuration into production.",
+          "sections": [
+            {
+              "heading": "How eight layers reach 32 GB",
+              "paragraphs": [
+                "Each DRAM die stores 32 gigabits, or 4 gigabytes. Eight dies therefore hold 32 GB. A separate base die made on a 12 nm process connects the memory layers to the host system. The DRAM layers use the company’s sixth-generation 10 nm-class process, called 1c.",
+                "The package uses Advanced MR‑MUF, which fills gaps between dies with a protective material and cures it. Stack design balances capacity, bandwidth, power and packaging. SK hynix says customers weighing those requirements have shifted toward the eight-layer configuration."
+              ]
+            },
+            {
+              "heading": "From samples to qualification",
+              "paragraphs": [
+                "SK hynix began supplying samples of its 12-layer 48 GB part in June while preparing the eight-layer part. This announcement confirms volume production for the eight-layer part. The company says production-grade units can support customer qualification, during which buyers check whether the device meets their accelerator design requirements. The announcement gives no volume-production date for the 12-layer part, nor a date for customer qualification or end-product shipments."
+              ]
+            },
+            {
+              "heading": "How to read the specifications",
+              "paragraphs": [
+                "SK hynix reports over 16 Gb/s per pin for the eight-layer part and over 20% greater power efficiency than HBM4. The per-pin rate applies to one data line. Evaluating total stack bandwidth also requires details such as the number of active data pins. The announcement gives no independent measurement conditions for inferring accelerator-wide speed or power use."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing the eight-layer stack and its data path.",
+            "steps": [
+              "Eight DRAM dies store data",
+              "The base die connects the layers",
+              "Data moves to the accelerator"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "SK hynixは12月27日、HBM4Eの開発を終え、8層32 GB品の量産を始めたと発表した。HBMはDRAMを積層した広帯域メモリーで、演算チップと同じパッケージに載ることが多い。今回、特定の構成が量産段階に入った。",
+          "sections": [
+            {
+              "heading": "8層で32 GBになる理由",
+              "paragraphs": [
+                "DRAMダイ1枚の32 Gbは4 GBに相当し、8枚で32 GBとなる。底部にある12 nmプロセスのベースダイがメモリー層とホスト側をつなぐ。DRAM層には同社が1cと呼ぶ第6世代の10 nm級プロセスを用いる。",
+                "パッケージにはチップ間のすき間を保護材で埋め、硬化させるAdvanced MR‑MUFを採用した。積層設計には容量、帯域、電力、実装のバランスが求められる。同社によれば、それらを考慮した顧客の需要が8層品に傾いている。"
+              ]
+            },
+            {
+              "heading": "試作品から顧客評価へ",
+              "paragraphs": [
+                "同社は6月から12層48 GB品のサンプルを提供し、並行して8層品も準備した。量産開始の対象は8層品である。同社は量産品を顧客評価に使えるとしている。顧客は自社のアクセラレーター設計に適合するかを評価する。12層品の量産日や、顧客評価の完了日、最終製品の出荷日は公表していない。"
+              ]
+            },
+            {
+              "heading": "公表した仕様の読み方",
+              "paragraphs": [
+                "同社によると、8層品はピン当たり16 Gb/sを超え、電力効率はHBM4より20％超改善した。ピン当たりの値は1本のデータ線の速度を示す。積層全体の帯域を評価するには有効データピン数なども必要になる。独立した検証条件は公表されておらず、この数値だけでアクセラレーター全体の速度や消費電力は求められない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "8層の積層構造とデータ経路を示す本サイトの解説用再構成。",
+            "steps": [
+              "8枚のDRAMにデータを格納",
+              "ベースダイが各層を接続",
+              "アクセラレーターにデータを転送"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "27 декабря SK hynix объявила о завершении разработки HBM4E и начале массового производства восьмислойной версии на 32 ГБ. HBM представляет собой стопку кристаллов динамической памяти, которую часто размещают в одном корпусе с вычислительным чипом. В серию вошла конкретная конфигурация.",
+          "sections": [
+            {
+              "heading": "Как восемь слоёв дают 32 ГБ",
+              "paragraphs": [
+                "Каждый кристалл DRAM содержит 32 Гбит, или 4 ГБ. Восемь кристаллов дают 32 ГБ. Отдельный базовый кристалл изготовлен по 12-нм техпроцессу и связывает слои памяти с системой. Для DRAM выбран техпроцесс шестого поколения класса 10 нм, который компания называет 1c.",
+                "В корпусе используется Advanced MR‑MUF: зазоры между кристаллами заполняют защитным материалом, который затем отверждают. При проектировании стопки учитывают ёмкость, полосу пропускания, питание и корпусирование. По словам компании, с учётом этих требований спрос смещается к восьми слоям."
+              ]
+            },
+            {
+              "heading": "Что следует за выпуском образцов",
+              "paragraphs": [
+                "С июня SK hynix предоставляла образцы двенадцатислойной версии на 48 ГБ и одновременно готовила восьмислойную. Объявление относится к началу серийного производства восьмислойной версии. Покупатели могут использовать серийные компоненты, чтобы проверить соответствие требованиям конкретного ускорителя. Сроки выпуска двенадцатислойных компонентов, окончания проверок и поставок готовых устройств не объявлены."
+              ]
+            },
+            {
+              "heading": "Как читать характеристики",
+              "paragraphs": [
+                "SK hynix сообщает о скорости свыше 16 Гбит/с на контакт и росте энергоэффективности более чем на 20% относительно HBM4. Скорость на контакт относится к одной линии. Для оценки общей полосы нужны дополнительные сведения, включая число активных линий. В объявлении нет независимых измерений, позволяющих оценить скорость или потребление всего ускорителя."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта о восьмислойной стопке и передаче данных.",
+            "steps": [
+              "Восемь кристаллов DRAM хранят данные",
+              "Базовый кристалл связывает слои",
+              "Данные передаются ускорителю"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "SK hynix 於 12 月 27 日宣布完成 HBM4E 開發，並啟動八層 32 GB 型號量產。HBM 是將多層動態隨機存取記憶體堆疊起來的高頻寬記憶體，常與運算晶片整合在同一封裝。這次有一種具體規格進入量產階段。",
+          "sections": [
+            {
+              "heading": "八層如何提供 32 GB",
+              "paragraphs": [
+                "每片 DRAM 裸晶容量為 32 Gb，也就是 4 GB，八片合計 32 GB。堆疊底部另有一片以 12 奈米製程製造的基底晶片，負責連接記憶體層與主系統。DRAM 層使用廠商稱為 1c 的第六代 10 奈米級製程。",
+                "封裝採用 Advanced MR‑MUF，將保護材料填入晶片間的縫隙並固化。堆疊設計須兼顧容量、頻寬、供電與封裝。廠商指出，客戶權衡這些需求後，對八層規格的需求增加。"
+              ]
+            },
+            {
+              "heading": "從送樣到客戶驗證",
+              "paragraphs": [
+                "廠商自 6 月起提供十二層 48 GB 版本樣品，同時準備八層版本。本次公告確認八層版本開始量產。廠商表示，量產元件可供客戶驗證，以確認是否符合特定加速器設計的要求。公告未給出十二層版本量產、各客戶完成驗證或終端設備出貨的日期。"
+              ]
+            },
+            {
+              "heading": "如何解讀規格數字",
+              "paragraphs": [
+                "SK hynix 表示，八層版測得每個接腳的傳輸速率超過 16 Gb/s，能效較 HBM4 提升超過 20%。單一接腳速率對應一條資料線，整個堆疊的頻寬還需要有效資料接腳數等資訊。公告未公布可獨立核對的量測條件，無法用這兩項數字估算整部加速器的速度或耗電量。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現八層堆疊及資料路徑。",
+            "steps": [
+              "八片 DRAM 提供儲存容量",
+              "基底晶片連接各層",
+              "資料傳送至加速器"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

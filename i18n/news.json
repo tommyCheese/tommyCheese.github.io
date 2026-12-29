@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-29",
+  "updated_at": "2026-12-30",
   "items": [
+    {
+      "id": "sk-hynix-hbm4e-eight-high-production",
+      "category": "semiconductors",
+      "published_at": "2026-12-27",
+      "collected_at": "2026-12-30",
+      "source": "SK hynix / StorageReview",
+      "url": "https://news.skhynix.com/en/mass-production-hbm4e/"
+    },
     {
       "id": "apitrace-150-direct3d12-capture-replay",
       "category": "software",
