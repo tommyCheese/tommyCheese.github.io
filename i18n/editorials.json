@@ -52400,6 +52400,191 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "moonshot-kimi-k32-flash-api-release",
+      "written_at": "2026-12-31",
+      "sources": [
+        {
+          "label": "Moonshot AI · Kimi API guide",
+          "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"
+        },
+        {
+          "label": "Moonshot AI · initial release announcement",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash?query=getting-started"
+        },
+        {
+          "label": "IT之家 · December 28 API launch coverage",
+          "url": "https://m.ithome.com/html/1048778.htm"
+        },
+        {
+          "label": "Moonshot AI · official model repository",
+          "url": "https://huggingface.co/moonshotai"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "月之暗面在 12 月 22 日把 Kimi K3.2 Flash 引入网页、移动应用、Kimi Work 和 Kimi Code，当时开放平台 API 仍在计划中。IT之家在 12 月 28 日报道接口正式上线，官方开发文档现已提供调用说明。这次开放让开发者可以把同一模型接入自己的程序和自动化流程。",
+          "sections": [
+            {
+              "heading": "应用端之后开放托管接口",
+              "paragraphs": [
+                "开发文档列出的模型标识是 kimi-k3.2-flash。服务由月之暗面托管，模型支持文本、图片和视频输入，公布的上下文窗口约为 100 万词元。上下文窗口描述可处理的序列范围，实际请求仍应遵守接口的输入和输出限制。",
+                "公司在首发公告中还预告将开放权重。截至 12 月 31 日，已核对的 API 文档和官方模型仓库未确认该型号的可下载权重。因此目前可核验的交付是托管服务，自行部署仍需等待权重及许可的具体公告。"
+              ]
+            },
+            {
+              "heading": "默认推理档位如何影响请求",
+              "paragraphs": [
+                "接口始终开启思考，可选 low、medium、high、xhigh 和 max 五档。省略设置时使用 max。官方文档指出，最高档可能延长思考过程，并建议对高频或延迟敏感任务明确选用较低档位。对一批相似文档做抽取时，比较档位应同时看输出是否正确、等候时间和词元用量。"
+              ]
+            },
+            {
+              "heading": "如何理解适用范围",
+              "paragraphs": [
+                "约 100 万词元的窗口使同一请求可以容纳更多材料，图像和视频输入也扩大了可送入模型的数据类型。月之暗面在首发文中将 Flash 定位于速度和成本敏感的任务，并表示 K3.1 Pro 在更困难的任务中仍较强。选择档位或模型时，应以自己的输入、评分标准和延迟要求比较。现有上线证据并未给出所有工作负载的速度或准确率保证。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解释性重绘，展示托管请求的配置与执行。",
+            "steps": [
+              "准备文本或多模态输入",
+              "选择推理强度并发送请求",
+              "读取响应并按实际任务评估"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Moonshot AI brought Kimi K3.2 Flash to the web, mobile app, Kimi Work and Kimi Code on December 22, when public API access was still planned. ITHome reported that the API went live on December 28. The developer guide now documents how to call the model from another application or automated workflow.",
+          "sections": [
+            {
+              "heading": "Hosted access follows the app release",
+              "paragraphs": [
+                "The developer guide lists the model ID as kimi-k3.2-flash. Moonshot hosts the service, which accepts text, images and video. The advertised context window is about one million tokens. That describes the length of the sequence the model can handle. Individual calls still need to fit the API’s input and output limits.",
+                "Moonshot also announced plans to release model weights. As of December 31, the API guide and official model repository did not confirm downloadable weights for this model. Developers can verify hosted access now. Self-hosting still depends on a separate release of the weights and their terms."
+              ]
+            },
+            {
+              "heading": "What the default effort means",
+              "paragraphs": [
+                "Thinking is always enabled. The API offers low, medium, high, xhigh and max, with max used when the setting is omitted. The guide warns that max can lengthen reasoning and suggests lower settings for frequent or latency-sensitive tasks. In a batch document extraction workflow, quality, response time and token use all matter when comparing settings."
+              ]
+            },
+            {
+              "heading": "Choosing where to use Flash",
+              "paragraphs": [
+                "The large context can accommodate more material in one call, and image and video input broaden the kinds of material it accepts. Moonshot describes Flash as designed for speed and cost-sensitive work and says K3.1 Pro remains stronger on harder tasks. Comparisons are most informative with the application’s own input, quality criteria and latency budget. API availability establishes no general guarantee of speed or accuracy."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Explanatory redraw by this site showing a hosted model request.",
+            "steps": [
+              "Prepare text or multimodal inputs",
+              "Choose a reasoning level and submit",
+              "Read the response and assess it on the intended task"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Moonshot AIは12月22日にKimi K3.2 Flashをウェブ、モバイルアプリ、Kimi Work、Kimi Codeに導入した。当時は開発者向けAPIを公開する予定だった。IT之家は12月28日にAPIが稼働したと報じ、公式文書にはアプリケーションや自動処理から呼び出す方法が掲載されている。",
+          "sections": [
+            {
+              "heading": "アプリの提供後にAPIが開通",
+              "paragraphs": [
+                "開発者文書に記載されたモデルIDはkimi-k3.2-flash。Moonshot側が運用するサービスで、テキスト、画像、動画を入力できる。コンテキストは公称約100万トークンで、処理できる系列の長さを表す。個々のリクエストはAPIの入出力上限に従う。",
+                "同社は初回発表で重みの公開も予告した。12月31日現在、API文書と公式モデルリポジトリからは、このモデルの重みのダウンロード提供を確認できなかった。現在確認できるのはホスティング型サービスで、自前運用には重みと利用条件の公開が必要になる。"
+              ]
+            },
+            {
+              "heading": "推論の初期設定と応答",
+              "paragraphs": [
+                "思考は常時有効で、low、medium、high、xhigh、maxの5段階を選べる。指定しない場合はmaxになる。公式文書によると、最高設定では推論が長引くことがあり、高頻度や応答速度を重視する処理には低い設定を案内している。文書を一括で処理するなら、抽出の正しさ、待ち時間、トークン数を一緒に比較できる。"
+              ]
+            },
+            {
+              "heading": "Flashの用途をどう判断するか",
+              "paragraphs": [
+                "長いコンテキストには一度に多くの資料を入れられ、画像と動画にも対応する。同社はFlashを速度や費用を重視する用途向けと位置づけ、難しい課題ではK3.1 Proが引き続き強いとしている。モデルや設定を比べるときは実際の入力、品質基準、応答時間を使うとよい。APIの提供開始は幅広い負荷での速度や精度を保証するものではない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "ホスティング型モデルの呼び出しを示す本サイトの解説用再構成。",
+            "steps": [
+              "テキストや画像などの入力を用意",
+              "推論の強さを選んで送信",
+              "応答を実際の課題で評価"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "22 декабря Moonshot AI добавила Kimi K3.2 Flash в веб-версию, мобильное приложение, Kimi Work и Kimi Code. Тогда доступ через API ещё планировался. IT之家 сообщило о запуске API 28 декабря. В официальной документации описано, как вызывать модель из приложений и автоматизированных процессов.",
+          "sections": [
+            {
+              "heading": "Облачный API после запуска в приложениях",
+              "paragraphs": [
+                "В документации указан идентификатор kimi-k3.2-flash. Moonshot обслуживает модель на своей платформе. Она принимает текст, изображения и видео, а заявленное окно контекста составляет около миллиона токенов. Это длина обрабатываемой последовательности, при этом отдельные запросы подчиняются ограничениям API на ввод и вывод.",
+                "Компания также обещала опубликовать веса. На 31 декабря документация API и официальный репозиторий не подтверждали доступность весов для скачивания. Сейчас подтверждён облачный доступ. Самостоятельное развёртывание зависит от отдельной публикации весов и условий их использования."
+              ]
+            },
+            {
+              "heading": "Что означает настройка по умолчанию",
+              "paragraphs": [
+                "Режим рассуждения всегда включён. Доступны low, medium, high, xhigh и max. При отсутствии настройки используется max. Документация предупреждает, что на максимальном уровне рассуждение может занять больше времени, и рекомендует более низкие уровни для частых запросов и задач, чувствительных к задержкам. При пакетном извлечении данных из документов стоит сравнивать качество результата, задержку и расход токенов."
+              ]
+            },
+            {
+              "heading": "Когда уместна Flash",
+              "paragraphs": [
+                "Большое окно позволяет поместить больше материалов в один запрос, а поддержка изображений и видео расширяет набор входных данных. Moonshot позиционирует Flash для задач, где важны скорость и расходы, и говорит, что K3.1 Pro сильнее на сложных задачах. Подходящую модель и уровень лучше сравнивать на собственных данных с учётом требований к качеству и задержке. Сам запуск API не устанавливает универсальной скорости или точности."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема сайта об обращении к облачной модели.",
+            "steps": [
+              "Подготовить текстовые или мультимодальные данные",
+              "Выбрать уровень рассуждения и отправить запрос",
+              "Оценить ответ на целевой задаче"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "月之暗面在 12 月 22 日將 Kimi K3.2 Flash 推向網頁、行動應用程式、Kimi Work 與 Kimi Code，當時開放平台 API 仍在規劃中。IT之家在 12 月 28 日報導介面正式上線，官方開發文件現已說明如何從其他程式或自動化流程呼叫模型。",
+          "sections": [
+            {
+              "heading": "應用程式推出後開放託管介面",
+              "paragraphs": [
+                "開發文件列出的模型識別碼是 kimi-k3.2-flash。服務由月之暗面託管，模型可接收文字、圖像和影片，公布的上下文視窗約為 100 萬詞元。視窗表示模型可處理的序列長度，個別呼叫仍須符合介面的輸入與輸出限制。",
+                "廠商首發時也宣布將開放權重。截至 12 月 31 日，已查閱的 API 文件與官方模型儲存庫未確認此型號可下載的權重。目前可核實的是託管服務，自行部署仍有賴公布權重與相應條款。"
+              ]
+            },
+            {
+              "heading": "推理強度的預設值如何影響請求",
+              "paragraphs": [
+                "介面一律開啟思考，提供 low、medium、high、xhigh 和 max 五檔。省略設定時使用 max。官方文件指出，最高檔可能拉長思考過程，建議在高頻或對延遲敏感的任務中指定較低檔位。若要批次擷取多份文件的欄位，可同時比較結果正確性、等待時間和詞元用量。"
+              ]
+            },
+            {
+              "heading": "如何判斷 Flash 的適用範圍",
+              "paragraphs": [
+                "約 100 萬詞元的視窗可讓同一請求容納更多資料，圖像與影片支援也擴大了輸入種類。月之暗面將 Flash 定位在重視速度與成本的工作，並指出 K3.1 Pro 在較困難的任務仍較強。選擇檔位或模型時，應按自身輸入、評分標準與延遲要求比較。API 上線並未提供涵蓋所有工作負載的速度或準確度保證。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站解說性重繪，呈現託管模型請求的設定與執行。",
+            "steps": [
+              "準備文字或多模態輸入",
+              "選擇推理強度並送出",
+              "讀取回應並依實際任務評估"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

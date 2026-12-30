@@ -1,6 +1,14 @@
 {
-  "updated_at": "2026-12-30",
+  "updated_at": "2026-12-31",
   "items": [
+    {
+      "id": "moonshot-kimi-k32-flash-api-release",
+      "category": "ai",
+      "published_at": "2026-12-28",
+      "collected_at": "2026-12-31",
+      "source": "Moonshot AI / IT之家",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"
+    },
     {
       "id": "sk-hynix-hbm4e-eight-high-production",
       "category": "semiconductors",
