@@ -52585,6 +52585,372 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "alibaba-qwen-image-35-hosted-editing",
+      "written_at": "2027-01-01",
+      "sources": [
+        {
+          "label": "Alibaba Cloud · Model Studio model card",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5"
+        },
+        {
+          "label": "Alibaba Cloud · image editing guide",
+          "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-edit-guide"
+        },
+        {
+          "label": "Alibaba Cloud · launch demonstrations",
+          "url": "https://www.alibabacloud.com/blog/qwen-image-3-5-from-generation-to-the-100th-edit_603950"
+        },
+        {
+          "label": "Latent Space · release coverage",
+          "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "阿里云于 2026 年 12 月 30 日在 Model Studio 上线 Qwen-Image-3.5，把文字生成图像、参考图合成和多轮编辑放进同一套托管服务。实际变化在于，开发者可以在请求中选择优先保留未修改的区域，或直接输出带透明通道的图像。上线资料确认了远程调用方式，本次查阅的资料未提供可下载权重。",
+          "sections": [
+            {
+              "heading": "把上一轮输出交给下一轮",
+              "paragraphs": [
+                "如果每次用同一段文字重新生成整张图，很难保住前次输出的细节。多轮编辑把上一版图像与当前修改指令作为输入，例如只改一枚印章的底色。官方指南用同一张书展海报说明这套流程，先调整夜景和日程，再单独改印章，展示最后一步如何保留原有标题、日期和布局。",
+                "一致性编辑默认关闭，而且必须有输入图像。阿里展示了超过 100 轮的案例，其中一段演示为手写信逐字补写，共 158 轮。轮数指连续修改同一张图的次数，能说明这个演示的长度。官方资料没有公布跨不同输入图和指令的成功率，读者无法据此推算未修改区域始终保真的概率。"
+              ]
+            },
+            {
+              "heading": "参考图和透明图是两种不同需求",
+              "paragraphs": [
+                "同一次请求最多可提交 10 张参考图，用来向模型提供人物、物件或场景线索。这是输入数量上限，实际生成的比例、角度和照明仍要逐张核对。透明输出中的 Alpha 通道给每个像素记录不透明度，使图像可叠在不同底色上。接口文档要求把强制透明输出与一致性编辑分开选择，两种设置不能在同一请求中同时启用。"
+              ]
+            },
+            {
+              "heading": "托管交付对使用者意味着什么",
+              "paragraphs": [
+                "调用者通过云服务发送文字和图像，拿回生成结果，由服务商负责模型推理。如果工作流程必须把参考素材留在自己的环境里，此次 API 上线本身没有提供本地部署途径。需要长期迭代同一素材的团队，可以把文档中的模式限制和自己素材上的累计变化一并纳入验收。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重绘的解释图，概括多轮编辑的调用流程。",
+            "steps": [
+              "提交上一版图片和本轮指令",
+              "选择一致性编辑",
+              "检查输出再提交下一轮"
+            ]
+          }
+        },
+        "en": {
+          "lead": "Alibaba Cloud added Qwen-Image-3.5 to Model Studio on December 30, 2026. The hosted model generates images from text, combines visual references and edits previous results. Developers can ask it to preserve untouched areas or request an image with a transparency channel. The launch materials document remote inference and provide no downloadable weights.",
+          "sections": [
+            {
+              "heading": "Passing the previous result to the next edit",
+              "paragraphs": [
+                "Regenerating an entire image from the same text makes it difficult to keep details from a previous result. In iterative editing, the client sends the last image with an instruction for the next change. Alibaba's guide illustrates this with a book fair poster: it changes the scene and schedule, then recolors a stamp while keeping the heading, date and layout.",
+                "Consistent editing is off by default and requires an input image. Alibaba shows sequences exceeding 100 rounds, including a handwritten letter built up one character at a time over 158 edits. Each round represents an edit to the preceding image. The launch materials provide no success rate over a representative set of images and instructions, so those examples cannot establish how often untouched areas will stay identical."
+              ]
+            },
+            {
+              "heading": "References and transparency answer different needs",
+              "paragraphs": [
+                "A single request accepts up to 10 references, which can provide clues about subjects, objects or settings. That limit measures input count. Proportions, perspective and lighting still need to be checked in the output. An alpha channel records opacity per pixel so an image can be placed on different backgrounds. The API documentation requires choosing between forced transparent output and consistent editing in a single request."
+              ]
+            },
+            {
+              "heading": "What hosted delivery means for users",
+              "paragraphs": [
+                "The client sends text and images to a cloud service and receives generated results. The provider runs inference. This API release offers no way to deploy the model locally for workflows that must keep references in their own environment. Teams editing the same asset over time can assess both the documented mode constraints and how details change over successive edits on their own material."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial diagram of an iterative editing request.",
+            "steps": [
+              "Send the last image and next instruction",
+              "Enable consistent editing",
+              "Inspect the result before the next round"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Alibaba Cloudは2026年12月30日、Model StudioでQwen-Image-3.5の提供を始めた。テキストによる画像生成、参照画像の合成、複数回の編集を一つのサービスで扱う。編集対象外の部分を優先して維持するモードと、透過情報付きで画像を書き出すモードがある。公開資料にはクラウドでの推論方法が掲載されており、ダウンロードできる重みは示されていない。",
+          "sections": [
+            {
+              "heading": "前回の画像を次の編集に渡す",
+              "paragraphs": [
+                "同じ文章から画像全体を生成し直すと、前回の出力の細部を保ちにくい。複数回の編集では、直前の画像と今回の変更指示を入力にする。公式ガイドの書籍フェアのポスター例では、まず夜景と予定欄を変更し、次に見出しや日付、配置を残してスタンプの色だけを変える。",
+                "一貫性を保つ設定は初期状態では無効で、入力画像が必要だ。公式発表は100回を超える編集例を示している。手書きの手紙に文字を一つずつ加えた例は158回だった。回数は同じ画像を順次編集した長さを表す。さまざまな素材や指示で未編集部分が維持される確率を示す成功率は公開されていない。"
+              ]
+            },
+            {
+              "heading": "参照画像の追加と透過出力",
+              "paragraphs": [
+                "1リクエストで最大10枚の参照画像を渡せる。これは人物や物、場所の手掛かりの数であり、合成結果の比率、遠近感、光の整合性は画像ごとに確かめる必要がある。アルファチャンネルは画素ごとの不透明度を記録するため、さまざまな背景に画像を重ねられる。APIでは、透過出力の強制と一貫性編集を同じリクエストで同時に指定できない。"
+              ]
+            },
+            {
+              "heading": "クラウド提供が意味すること",
+              "paragraphs": [
+                "利用者がテキストと画像を送信し、サービス事業者が推論して生成結果を返す。参照素材を自社の環境だけで扱う必要がある場合、このAPIでローカル実行はできない。同じ素材を継続して編集する場合は、モードの制約と、自分の素材に対して複数回の変更で生じる差を合わせて評価できる。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトが再構成した、複数回の編集リクエストを示す説明図。",
+            "steps": [
+              "直前の画像と変更指示を送る",
+              "一貫性編集を有効にする",
+              "結果を確認して次の編集へ進む"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Alibaba Cloud добавила Qwen-Image-3.5 в Model Studio 30 декабря 2026 года. Облачный сервис объединяет генерацию из текста, композицию по референсам и последовательную правку. Разработчик может выбрать режим сохранения нетронутых участков либо запросить вывод с каналом прозрачности. В материалах запуска описаны удалённые вызовы, а скачиваемые веса не представлены.",
+          "sections": [
+            {
+              "heading": "Как связаны последовательные правки",
+              "paragraphs": [
+                "При повторной генерации целого изображения из того же текста сложно сохранить детали предыдущего результата. При последовательном редактировании клиент передаёт предыдущую картинку и инструкцию для следующего изменения. В руководстве Alibaba сначала меняются фон и программа на афише книжной ярмарки, а затем только цвет штампа. Заголовок, дата и расположение элементов при второй операции сохраняются.",
+                "Для режима сохранения деталей нужен входной файл. По умолчанию режим выключен. Alibaba показывает цепочки длиной более 100 правок, в том числе письмо, в которое за 158 шагов по одному добавляли знаки. Число шагов описывает длину демонстрации. Опубликованные материалы не содержат доли успешных правок на разнообразных изображениях и инструкциях, поэтому по примерам нельзя оценить общую надёжность сохранения деталей."
+              ]
+            },
+            {
+              "heading": "Референсы и прозрачность решают разные задачи",
+              "paragraphs": [
+                "За один запрос можно передать до 10 референсов с людьми, предметами или сценами. Это ограничение числа входов. Пропорции, ракурс и освещение на выходе требуют проверки. Альфа-канал хранит непрозрачность каждого пикселя, что позволяет накладывать результат на разные фоны. Документация API требует выбрать между принудительным прозрачным выводом и режимом сохранения деталей в одном запросе."
+              ]
+            },
+            {
+              "heading": "Что означает облачная поставка",
+              "paragraphs": [
+                "Клиент отправляет текст и изображения облачному сервису, а вычисления выполняет поставщик. API не даёт возможности развернуть модель локально, если исходные изображения должны оставаться внутри собственной среды. При работе над одним материалом в несколько этапов можно отдельно проверить ограничения режимов и накопление изменений на собственных изображениях."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема редакции показывает последовательное редактирование.",
+            "steps": [
+              "Передать предыдущую картинку и правку",
+              "Включить сохранение деталей",
+              "Проверить выход перед следующим шагом"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "阿里雲於 2026 年 12 月 30 日在 Model Studio 上線 Qwen-Image-3.5，把文字生成圖像、參考圖合成及多輪編輯整合進同一套代管服務。開發者可以在請求中選擇優先保留未修改區域，或直接輸出附帶透明度資訊的影像。上線資料確認了遠端呼叫方式，本次查閱的資料未提供可下載權重。",
+          "sections": [
+            {
+              "heading": "把上一輪輸出交給下一輪",
+              "paragraphs": [
+                "每次用同一段文字重新生成整張圖，很難保住前次輸出的細節。多輪編輯會把上一版圖像和本輪修改指示當作輸入，例如只改一枚印章的底色。官方指南用同一張書展海報說明流程，先改夜景與活動時程，之後單獨改印章，展示最後一步如何保留標題、日期與原先的配置。",
+                "一致性編輯預設關閉，且須有輸入圖像。阿里展示了超過 100 輪的案例，其中一段示範是為手寫信逐字補寫，共 158 輪。輪數指連續修改同一張圖的次數，用來描述案例長度。官方資料未公布涵蓋不同素材及指令的成功率，讀者無法用這些示範估計未修改區域始終保真的機率。"
+              ]
+            },
+            {
+              "heading": "參考圖與透明圖解決不同需求",
+              "paragraphs": [
+                "同一次請求最多可提供 10 張參考圖，將人物、物件或場景特徵傳給模型。這是輸入數量的上限，輸出中各物件的比例、視角與光線仍要逐張確認。透明輸出中的 Alpha 色版記錄每個像素的不透明度，使影像能疊在不同底色上。介面文件規定，單次請求不能同時開啟強制透明輸出與一致性編輯。"
+              ]
+            },
+            {
+              "heading": "代管交付對使用者的影響",
+              "paragraphs": [
+                "使用者將文字和圖像傳給雲端服務，再取得生成結果，推論由服務商負責。如果工作流程必須把參考素材留在自己的環境中，這次 API 上線未提供本機部署途徑。需要連續修改同一素材的團隊，可以把文件中的模式限制及自有素材經多輪編輯後的變化一併納入驗收。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重繪的解說圖，概括多輪編輯的呼叫流程。",
+            "steps": [
+              "送出上一版圖片和本輪指示",
+              "選擇一致性編輯",
+              "檢查輸出再送出下一輪"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "catalog": "news",
+      "id": "box64-046-large-page-compatibility",
+      "written_at": "2027-01-01",
+      "sources": [
+        {
+          "label": "Box64 · project release notes",
+          "url": "https://box86.org/2026/12/new-box64-v0-4-6-release/"
+        },
+        {
+          "label": "Box64 · v0.4.6 release tag",
+          "url": "https://github.com/ptitSeb/box64/releases/tag/v0.4.6"
+        },
+        {
+          "label": "Phoronix · independent coverage",
+          "url": "https://www.phoronix.com/news/Box64-0.4.6-Released"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Box64 项目于 2026 年 12 月 30 日发布 0.4.6。这个开源兼容层让面向 x86-64 编译的 Linux 程序在其他架构上运行。此次最容易感知的变化是，在一些使用 16 KiB 内存页的系统上，原来需要绕道运行的应用可以直接启动。项目还更新了翻译器，并增加了把翻译功能交给其他程序调用的构建方式。",
+          "sections": [
+            {
+              "heading": "为什么页面大小会影响启动",
+              "paragraphs": [
+                "内存页是操作系统映射虚拟内存的基本单位。某些 x86-64 软件对 4 KiB 页的边界或内存保护行为有特定假设。当宿主 Linux 按 16 KiB 管理内存时，原软件发出的映射请求可能无法按原先的粒度实现。Box64 此前已有初步支持，这一版扩大了可处理的情况。",
+                "项目以 Apple Silicon 上的 Linux 为例，称 Steam 可以直接在默认 16 KiB 页内核上运行，无需再为此启动微型虚拟机。这套办法针对常见行为做兼容处理，仍未完整模拟 4 KiB 内存页。项目博客展示的一款游戏还要切换图形兼容后端，天空也有轻微渲染异常，因此示例适合用来说明可运行的边界。"
+              ]
+            },
+            {
+              "heading": "更少重复的指令转换",
+              "paragraphs": [
+                "动态翻译器会在程序运行时把一段 x86-64 指令改写成宿主处理器可以执行的指令。项目重构了 RISC-V 和 LoongArch 后端对寄存器高位的跟踪。原先这些后端可能重复把高 32 位清零以满足 x86-64 的语义，新逻辑只在值需要清零时处理。项目没有给出足以量化不同程序总体加速幅度的对照测试。"
+              ]
+            },
+            {
+              "heading": "新构建方式适用在哪里",
+              "paragraphs": [
+                "Box64EC 让 ARM64EC 版 Wine 或 Proton 调用这套翻译能力来执行 x64 代码，项目也提供把 Box64 构建成程序库的选项。这些接口给移植和兼容工作多了一条路径。是否能实际使用仍取决于宿主内核、目标程序、依赖库和图形后端等，个别程序启动成功也无法说明所有工作负载都会更快。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重绘的解释图，概括程序经过的两层兼容处理。",
+            "steps": [
+              "读取 x86-64 程序",
+              "动态翻译指令",
+              "适配宿主内存映射"
+            ]
+          }
+        },
+        "en": {
+          "lead": "The Box64 project released version 0.4.6 on December 30, 2026. This open-source compatibility layer runs Linux software compiled for x86-64 on other architectures. The clearest practical change is that some programs can now start directly on 16 KiB Linux kernels. The release also improves instruction translation and adds ways for other software to use the translator.",
+          "sections": [
+            {
+              "heading": "Why memory pages affect startup",
+              "paragraphs": [
+                "A page is the basic unit an operating system uses to map virtual memory. Some x86-64 programs assume the boundaries or protection behavior associated with 4 KiB pages. A host using 16 KiB pages cannot always honor those assumptions at the same granularity. Box64 had limited support for larger pages before this release, which handles more of those cases.",
+                "The project says Steam can run directly with Box64 on the default 16 KiB Linux kernel on Apple Silicon, without a micro-VM for that purpose. The change handles common cases without fully emulating 4 KiB pages. One game shown in the project post still needed a different graphics backend and displayed minor sky artifacts."
+              ]
+            },
+            {
+              "heading": "Translating fewer redundant operations",
+              "paragraphs": [
+                "The dynamic translator turns blocks of x86-64 instructions into instructions the host processor can run. The RISC-V and LoongArch backends now track the upper bits of registers so that they only clear the upper 32 bits when required by x86-64 behavior. The project gives no comparative results establishing an overall speedup across applications."
+              ]
+            },
+            {
+              "heading": "Where the new builds fit",
+              "paragraphs": [
+                "Box64EC lets ARM64EC builds of Wine or Proton use the translator for x64 code, and Box64 can also be built as a library. These options give developers more ways to integrate the compatibility layer. Actual behavior still depends on the host kernel, application, libraries and graphics backend. A successful launch in one configuration cannot predict performance or compatibility in others."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial diagram of the two layers of compatibility handling.",
+            "steps": [
+              "Read the x86-64 program",
+              "Translate its instructions",
+              "Adapt memory mappings to the host"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Box64プロジェクトは2026年12月30日、バージョン0.4.6を公開した。Box64はx86-64向けにコンパイルされたLinuxソフトウェアを別のアーキテクチャで動かすオープンソースの互換レイヤーだ。今回の主な変化は、16 KiBのページを使うLinux上で一部のアプリケーションを直接起動できるようになったことだ。命令変換の改修と、新しい組み込み方法も加わった。",
+          "sections": [
+            {
+              "heading": "メモリーページと起動の関係",
+              "paragraphs": [
+                "ページは、OSが仮想メモリーを割り当てる際の基本単位だ。一部のx86-64ソフトウェアは、4 KiBページの境界や保護の挙動を前提とする。ホストが16 KiB単位で管理していると、同じ細かさで要求を満たせないことがある。従来も大きなページへの限定的な対応はあり、今回その範囲が広がった。",
+                "開発元によると、Apple Silicon上のLinuxでは標準の16 KiBカーネルのまま、マイクロ仮想マシンを介さずSteamを起動できる。一般的なケースを互換処理で吸収する仕組みで、4 KiBページを完全に再現するものではない。ブログで紹介されたゲームの一つでは描画バックエンドを切り替える必要があり、空の描画にも小さな乱れが残った。"
+              ]
+            },
+            {
+              "heading": "命令変換で減らした処理",
+              "paragraphs": [
+                "動的変換器はx86-64の命令列をホストCPU向けに実行時に書き換える。RISC-VとLoongArchの処理ではレジスターの上位ビットを追跡し、x86-64の動作を保つうえで必要な場合だけ上位32ビットをゼロにする。アプリケーション全体の高速化を示す比較測定値は公開されていない。"
+              ]
+            },
+            {
+              "heading": "新しいビルドの使いどころ",
+              "paragraphs": [
+                "Box64ECを通じてARM64EC版のWineやProtonからx64コードを実行できるほか、Box64をライブラリーとして組み込むこともできる。利用できるかどうかはホストのカーネル、アプリケーション、依存ライブラリー、描画バックエンドに左右される。ある環境で起動しても、別の環境での互換性や処理速度は個別に確認する必要がある。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "当サイトが再構成した、二種類の互換処理を示す説明図。",
+            "steps": [
+              "x86-64プログラムを読む",
+              "命令を変換する",
+              "ホストのメモリーマッピングに合わせる"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "Проект Box64 выпустил версию 0.4.6 30 декабря 2026 года. Этот открытый слой совместимости запускает приложения Linux, собранные для x86-64, на других архитектурах. Главное изменение для пользователей — возможность напрямую запускать некоторые приложения на ядрах со страницами 16 КиБ. Также обновилась трансляция инструкций и появились новые способы встраивания Box64.",
+          "sections": [
+            {
+              "heading": "Почему размер страницы влияет на запуск",
+              "paragraphs": [
+                "Страница — базовая единица отображения виртуальной памяти в операционной системе. Некоторые приложения x86-64 рассчитывают на границы страниц размером 4 КиБ и соответствующие правила защиты памяти. Хост со страницами 16 КиБ может не обеспечить такую же детализацию. Предыдущие версии поддерживали крупные страницы ограниченно, теперь обрабатывается больше случаев.",
+                "По данным проекта, на Linux для Apple Silicon Steam можно запустить на штатном ядре со страницами 16 КиБ без отдельной микровиртуальной машины. Реализованы обходные решения для частых случаев, полной эмуляции страниц 4 КиБ здесь нет. Для одной из игр в блоге потребовался другой графический бэкенд, а при отрисовке неба сохранились небольшие артефакты."
+              ]
+            },
+            {
+              "heading": "Меньше повторной работы в трансляторе",
+              "paragraphs": [
+                "Динамический транслятор преобразует блоки инструкций x86-64 в инструкции процессора хоста. В реализациях для RISC-V и LoongArch теперь отслеживаются старшие биты регистров. Старшие 32 бита обнуляются только тогда, когда этого требует семантика x86-64. Проект не опубликовал сопоставимых результатов, по которым можно оценить ускорение приложений в целом."
+              ]
+            },
+            {
+              "heading": "Где пригодятся новые варианты сборки",
+              "paragraphs": [
+                "Box64EC позволяет сборкам Wine или Proton для ARM64EC использовать транслятор для кода x64. Box64 также можно собрать как библиотеку для встраивания в другие программы. Совместимость зависит от ядра хоста, приложения, библиотек и графического бэкенда. Удачный запуск в одной конфигурации ничего не говорит о скорости или совместимости в остальных."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Пояснительная схема редакции показывает два уровня обработки для совместимости.",
+            "steps": [
+              "Чтение программы x86-64",
+              "Трансляция инструкций",
+              "Адаптация отображения памяти к хосту"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Box64 專案於 2026 年 12 月 30 日發布 0.4.6。這套開放原始碼相容層讓為 x86-64 編譯的 Linux 程式在其他架構上執行。這次最容易感受到的變化是，在部分採用 16 KiB 記憶體分頁的系統上，原先需要透過其他途徑執行的應用程式可以直接啟動。專案也更新了轉譯器，並新增讓其他程式呼叫轉譯功能的建置方式。",
+          "sections": [
+            {
+              "heading": "為什麼分頁大小影響啟動",
+              "paragraphs": [
+                "分頁是作業系統對應虛擬記憶體的基本單位。某些 x86-64 程式假設 4 KiB 分頁具有特定邊界或記憶體保護行為。當主機 Linux 以 16 KiB 為單位管理記憶體時，原程式提出的要求可能無法維持相同粒度。Box64 原先已有初步支援，這一版擴大了可處理的情況。",
+                "專案以 Apple Silicon 上的 Linux 為例，表示 Steam 可以用預設的 16 KiB 分頁核心直接執行，無需為此啟動微型虛擬機。這套方式處理常見的相容情境，仍未完整模擬 4 KiB 分頁。專案部落格展示的一款遊戲需要切換繪圖後端，天空畫面仍有輕微異常，顯示相容性還需視程式而定。"
+              ]
+            },
+            {
+              "heading": "減少命令轉譯的重複工作",
+              "paragraphs": [
+                "動態轉譯器會在程式執行時，把一段 x86-64 指令改寫成主機處理器可執行的指令。專案重構了 RISC-V 和 LoongArch 後端對暫存器高位元的追蹤。原先這些後端可能反覆把高 32 位元清零以維持 x86-64 的語意，新邏輯只在必要時處理。專案未提供足以量化各類應用程式整體加速幅度的比較數據。"
+              ]
+            },
+            {
+              "heading": "新的建置方式適用於哪些情況",
+              "paragraphs": [
+                "Box64EC 讓 ARM64EC 版 Wine 或 Proton 使用這套轉譯能力來執行 x64 程式碼，也可以把 Box64 建置成程式庫供其他程式整合。實際表現仍取決於主機核心、目標程式、相依程式庫與繪圖後端。單一程式能啟動，只能說明該組態下可以執行，其他工作負載仍需另外確認。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重繪的解說圖，概括程式經過的兩層相容處理。",
+            "steps": [
+              "讀取 x86-64 程式",
+              "動態轉譯指令",
+              "配合主機的記憶體對應"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {

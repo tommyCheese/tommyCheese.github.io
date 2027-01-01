@@ -1,6 +1,22 @@
 {
-  "updated_at": "2026-12-31",
+  "updated_at": "2027-01-01",
   "items": [
+    {
+      "id": "alibaba-qwen-image-35-hosted-editing",
+      "category": "ai",
+      "published_at": "2026-12-30",
+      "collected_at": "2027-01-01",
+      "source": "Alibaba Cloud / Latent Space",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/qwen-image-3-5"
+    },
+    {
+      "id": "box64-046-large-page-compatibility",
+      "category": "software",
+      "published_at": "2026-12-30",
+      "collected_at": "2027-01-01",
+      "source": "Box64 / Phoronix",
+      "url": "https://box86.org/2026/12/new-box64-v0-4-6-release/"
+    },
     {
       "id": "moonshot-kimi-k32-flash-api-release",
       "category": "ai",
