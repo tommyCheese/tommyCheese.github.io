@@ -52951,6 +52951,187 @@
           }
         }
       }
+    },
+    {
+      "catalog": "news",
+      "id": "anthropic-claude-sift-data-disclosure",
+      "written_at": "2027-01-02",
+      "sources": [
+        {
+          "label": "Anthropic · incident notice",
+          "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+        },
+        {
+          "label": "Reuters · disclosure and vendor audit",
+          "url": "https://www.streetinsider.com/Reuters/Anthropic%2Bto%2Baudit%2Bdata%2Bpractices,%2Bvendor%2Bties%2Bafter%2Bprivacy%2Bincidents/27531858.html"
+        },
+        {
+          "label": "Axios · follow-up reporting",
+          "url": "https://www.axios.com/2027/01/01/anthropics-data-tracking-scandal-claude"
+        }
+      ],
+      "locales": {
+        "zh-CN": {
+          "lead": "Anthropic 于 2026 年 12 月 31 日披露，Claude 把聊天、项目和产物的标题误传给反欺诈供应商 Sift，少数情况下还可能传出移动设备位置。Sift 原本用于识别虚假账号和欺诈。公告列出了涉及的产品、时间和数据类型，让用户有依据判断自己使用的入口是否落在此次披露的范围。",
+          "sections": [
+            {
+              "heading": "标题为什么也可能含有敏感信息",
+              "paragraphs": [
+                "标题通常由 Claude 根据对话生成，用户也能自行编辑。有些标题可能直接复用提示词，因此一条看似简短的标题也可能暴露咨询主题、项目名称或用户输入的原话。Anthropic 表示完整对话未被分享。",
+                "公司还披露，含预填提示词的页面地址可能带入提示词，Claude Console 页面地址也可能带入搜索文字、筛选条件或共享 Playground 提示词的开头。公司称 API 请求与响应未被分享。"
+              ]
+            },
+            {
+              "heading": "不同入口对应不同时间段",
+              "paragraphs": [
+                "标题传输涉及 2024 年 6 月至 2026 年 12 月的 Claude 网页端和桌面端，公告覆盖各订阅方案。Claude Code 网页版的区间是 2026 年 1 月至 5 月，桌面版是 1 月至 12 月。Claude Duet 的网页和桌面入口则是 9 月至 12 月。Anthropic 将终端版 Claude Code 和 Claude API 等入口列为标题未被分享的范围。移动端的位置问题另有条件，涉及 2025 年 9 月至 2026 年 7 月发布的版本，且用户必须曾授予定位权限。"
+              ]
+            },
+            {
+              "heading": "刷新或更新应用能解决什么",
+              "paragraphs": [
+                "Anthropic 建议网页用户刷新已打开的页面、桌面用户重启应用，并建议移动用户使用 1.260709 或以上版本。更新与重启针对后续使用，历史记录的删除由 Anthropic 和 Sift 处理。公司称 Sift 正协助删除相关历史数据，并将审查与其他供应商共享的数据。公告没有给出受影响账号总数或删除完成日期，使用范围和补救进度应分别判断。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重绘的解释图，概括这次披露的数据流与补救步骤。",
+            "steps": [
+              "Claude 生成或读取标题",
+              "部分标题误传给 Sift",
+              "修复传输并处理历史数据"
+            ]
+          }
+        },
+        "en": {
+          "lead": "On December 31, 2026, Anthropic disclosed that Claude had mistakenly sent chat, project and artifact titles to Sift, a supplier it uses to detect fake accounts and fraud. In limited cases, older mobile apps may also have shared device location. Anthropic's notice identifies the products, periods and types of data involved so users can check whether their own way of using Claude fell within the disclosed scope.",
+          "sections": [
+            {
+              "heading": "Why titles can carry sensitive information",
+              "paragraphs": [
+                "Claude usually generates chat titles from the conversation, and users can edit them. Some titles can repeat a prompt word for word. Even a short label can reveal a question, a project name or the user's own wording. Anthropic says full conversations were not shared. ",
+                "It also says addresses containing a prefilled prompt may have carried that text, while Claude Console addresses may have included search text, usage filters or the beginning of a prompt from a shared Playground link. The company says API requests and responses were not shared."
+              ]
+            },
+            {
+              "heading": "The dates depend on how Claude was accessed",
+              "paragraphs": [
+                "The notice covers Claude on the web and desktop across all plans from June 2024 through December 2026. The period is January through May 2026 for Claude Code on the web, January through December for Claude Code in Claude Desktop, and September through December for Claude Duet on the web and desktop. Anthropic lists the Claude Code terminal client and the Claude API among the services whose titles were not shared. Potential location sharing concerns mobile app versions released from September 2025 to July 2026, where users had granted location access."
+              ]
+            },
+            {
+              "heading": "What an update or restart can accomplish",
+              "paragraphs": [
+                "Anthropic advises refreshing open web tabs, restarting Claude Desktop and using mobile version 1.260709 or later. Those steps apply to future use. Anthropic says Sift is helping delete the relevant historical data and that the company will review what it shares with its other vendors. The notice gives neither an affected account count nor a date for completing deletion."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Editorial diagram of the disclosed data flow and remediation.",
+            "steps": [
+              "Claude generates or reads a title",
+              "Some titles are mistakenly sent to Sift",
+              "Correct the transfer and address historical data"
+            ]
+          }
+        },
+        "ja": {
+          "lead": "Anthropicは2026年12月31日、Claudeの会話、プロジェクト、成果物のタイトルが不正対策事業者Siftに誤送信されていたと発表した。Siftは偽アカウントや不正行為の検出を担う。旧モバイルアプリからも一部で端末の位置情報が送られた可能性がある。告知には利用経路ごとの期間とデータの種類が記載されている。",
+          "sections": [
+            {
+              "heading": "短いタイトルから分かること",
+              "paragraphs": [
+                "会話のタイトルは通常Claudeが生成し、ユーザーが直接編集することもできる。入力文がそのままタイトルに入る場合があり、短い見出しでも相談内容やプロジェクト名が分かり得る。Anthropicによると、会話全体は共有されていない。",
+                "入力文をあらかじめ含むページのアドレスにはその文面が、Claude Consoleのアドレスには検索語や絞り込み条件、共有Playgroundの入力文の冒頭が含まれた可能性がある。同社はAPIの要求と応答は共有していないと説明する。"
+              ]
+            },
+            {
+              "heading": "利用経路ごとに期間が違う",
+              "paragraphs": [
+                "Claudeのウェブ版とデスクトップ版は全プランで2024年6月から2026年12月までが対象。Claude Codeはウェブ版が2026年1月から5月、デスクトップ版が1月から12月、Claude Duetはウェブとデスクトップで9月から12月だった。端末で使うClaude CodeとClaude APIなどのタイトルは共有されていないと同社は説明する。位置情報は2025年9月から2026年7月に公開されたモバイル版が対象で、ユーザーが位置情報へのアクセスを許可していた場合に限られる。"
+              ]
+            },
+            {
+              "heading": "更新や再起動で対応できる範囲",
+              "paragraphs": [
+                "Anthropicはウェブページの再読み込み、デスクトップアプリの再起動、モバイル版1.260709以降の利用を案内した。これらは今後の利用に向けた対処だ。過去のデータについてはSiftが削除に協力しており、Anthropicは他の事業者に渡すデータも監査するという。影響を受けたアカウントの数や削除の完了日は告知に記載されていない。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "公表されたデータの流れと対応を当サイトが再構成した説明図。",
+            "steps": [
+              "Claudeがタイトルを生成・取得",
+              "一部がSiftに誤送信",
+              "送信を修正し過去データに対応"
+            ]
+          }
+        },
+        "ru": {
+          "lead": "31 декабря 2026 года Anthropic сообщила, что Claude по ошибке передавал заголовки чатов, проектов и артефактов компании Sift, которая помогает выявлять поддельные аккаунты и мошенничество. В отдельных случаях старые мобильные приложения могли отправлять и местоположение устройства. В уведомлении указаны продукты, типы данных и периоды передачи.",
+          "sections": [
+            {
+              "heading": "Что может раскрыть короткий заголовок",
+              "paragraphs": [
+                "Обычно заголовок чата формирует Claude, но пользователь может изменить его. Иногда заголовок дословно повторяет запрос и раскрывает тему беседы или название проекта. По словам Anthropic, полные разговоры не передавались. ",
+                "Адреса страниц с заранее заполненным запросом могли содержать его текст. Адреса в Claude Console могли включать поисковые фразы, фильтры или начало запроса из ссылки Playground. Компания сообщила, что запросы и ответы API не передавались."
+              ]
+            },
+            {
+              "heading": "Периоды зависят от способа доступа",
+              "paragraphs": [
+                "Веб-версия и настольный Claude затронуты на всех тарифах с июня 2024 года по декабрь 2026 года. Для Claude Code в браузере указан период с января по май 2026 года, в настольном приложении — с января по декабрь. Для Claude Duet на обеих платформах — с сентября по декабрь. Anthropic относит терминальную версию Claude Code и Claude API к сервисам, чьи заголовки не передавались. Риск передачи местоположения касался мобильных версий, выпущенных с сентября 2025 по июль 2026 года, при выданном разрешении на геолокацию."
+              ]
+            },
+            {
+              "heading": "Что даст обновление приложения",
+              "paragraphs": [
+                "Anthropic рекомендует обновить открытые вкладки, перезапустить Claude Desktop и использовать мобильную версию 1.260709 или новее. Это относится к дальнейшей работе. По словам компании, Sift помогает удалить ранее полученные данные, а Anthropic проверит обмен данными с другими поставщиками. Число затронутых аккаунтов и срок завершения удаления в уведомлении не указаны."
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "Схема редакции показывает раскрытый маршрут данных и меры по исправлению.",
+            "steps": [
+              "Claude формирует или читает заголовок",
+              "Часть заголовков по ошибке получает Sift",
+              "Исправление передачи и удаление прежних данных"
+            ]
+          }
+        },
+        "zh-TW": {
+          "lead": "Anthropic 於 2026 年 12 月 31 日揭露，Claude 將對話、專案與產物的標題誤傳至反詐欺供應商 Sift，少數情況下也可能傳送行動裝置位置。Sift 原本協助偵測假帳號與詐欺。官方公告列出不同使用管道的資料類型和時間範圍，讓使用者判斷自己的使用方式是否在這次揭露範圍內。",
+          "sections": [
+            {
+              "heading": "短標題也可能透露敏感資訊",
+              "paragraphs": [
+                "對話標題通常由 Claude 產生，也可由使用者編輯。部分標題可能逐字採用提示詞，因此即使很短，也可能透露諮詢主題、專案名稱或使用者輸入的原句。Anthropic 表示，完整對話未被分享。",
+                "帶有預填提示詞的頁面網址可能包含該段文字，Claude Console 的網址也可能帶有搜尋文字、使用篩選條件或共享 Playground 提示詞的開頭。公司表示 API 的請求和回應未被分享。"
+              ]
+            },
+            {
+              "heading": "各使用管道對應不同期間",
+              "paragraphs": [
+                "公告涵蓋 2024 年 6 月至 2026 年 12 月的 Claude 網頁版和桌面版各訂閱方案。Claude Code 網頁版涉及 2026 年 1 至 5 月，桌面版則是 1 至 12 月。Claude Duet 網頁和桌面入口涉及 9 至 12 月。Anthropic 將終端機版 Claude Code 和 Claude API 等列為標題未被分享的管道。位置資料另有條件，涉及 2025 年 9 月至 2026 年 7 月發布的行動版本，且使用者須曾授予定位權限。"
+              ]
+            },
+            {
+              "heading": "重新整理或更新能處理什麼",
+              "paragraphs": [
+                "Anthropic 建議重新整理網頁、重新啟動 Claude Desktop，並使用 1.260709 或以上的行動版本。這些措施針對後續使用。Anthropic 表示 Sift 正協助刪除相關歷史資料，公司也會審查與其他供應商分享的資料。公告未交代受影響的帳號總數或刪除完成日期，應分開看待事件範圍和補救進度。"
+              ]
+            }
+          ],
+          "visual": {
+            "caption": "本站重繪的解說圖，概括此次揭露的資料流向與補救步驟。",
+            "steps": [
+              "Claude 產生或讀取標題",
+              "部分標題誤傳給 Sift",
+              "修正傳輸並處理歷史資料"
+            ]
+          }
+        }
+      }
     }
   ],
   "legacy_ids": {
